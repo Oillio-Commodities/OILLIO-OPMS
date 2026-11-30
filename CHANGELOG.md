@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V30NOV2026C — IOI list 30 Nov 2026 (30 Nov 2026)
+- IOI list of 30 Nov 2026 (FOB; Jan'27 shipment; "subject to reconfirmation"; supplier terms ignored). The email is time-stamped 15:15 MY (Joel sent the screenshot at 20:43); stamped 15:15. No 30 Nov base-oil screenshot received yet, so the gap vs projection is pending. Flexibag CP10 1,085 w/o heating pad (1,090 with); CP8 1,095 / 1,100; CP6 1,175 / 1,180. Per unit CP10 / CP8 / CP6: 20L White 21.25 / 21.40 / 22.85; 5L x 4 White 22.20 / 22.40 / 23.80; 25L Yellow 25.95 / 26.15 / 27.95; 20L Yellow 20.80 / 21.00 / 22.40; 20L Green 21.00 / 21.20; 18L Yellow 18.90 / 19.10; 5L x 4 PET 21.50 / 21.70 / 23.15; 20kg BIB 22.25 / 22.45.
+- Move vs the 26 Nov IOI list (list-to-list, CP10 USD/MT): Flexibag DOWN 5.00; 20L White DOWN 2.78; 5L x 4 White DOWN 5.56; 25L Yellow DOWN 4.44; 20L Yellow DOWN 5.56; 20L Green DOWN 5.56; 18L Yellow DOWN 6.17; 5L x 4 PET DOWN 5.56; 20kg BIB DOWN 5.00. CP8 and CP6 flexibag also DOWN 5. No IOI list was loaded for 27 Nov.
+- Tested: all 27 rows match the list (0 differences); admin and staff, no page errors. List id 30NOV26.
+
+---
+
 ## V30NOV2026B — KLK Alami list 30 Nov 2026 (Port Klang, Dec 2026 shipment) (30 Nov 2026)
 - KLK Alami full list of 30 Nov 2026 (92 SKUs, FOB price per MT as printed; supplier terms ignored), received 16:47 MY. Replaces the 27 Nov list. No 30 Nov base-oil screenshot received yet, so the gap vs projection is pending. Examples: CP10 20L Yellow Jerry Can 1,173.52; 25L 1,168.62; 20L White 1,176.24; CP10 Flexibag 1,089.77 (pad 1,096.06); RBD Palm Oil 36-39 Flexibag 1,084.77; RBD Palm Stearin Flexibag 1,039.77; PFAD Flexibag 945.09; CP6 1L x 12 PET 1,324.73; Shortening 36-39 1,167.00.
 - Move vs the 27 Nov list (list-to-list, USD/MT): CP10, CP6, RBD Palm Oil, Butter Oil Substitute, Vegetable Ghee all DOWN about 15 (15.1 to 16.3); Palm Stearin DOWN about 20 (20.1 to 20.4); PFAD DOWN about 10 (10.1 to 10.4); Shortenings DOWN 15.2 to 20.2; Margarine All Purpose DOWN 9.0, Pastry DOWN 13.9. The even size of the moves suggests KLK passed on a base-oil fall (CP10 about -15, stearin about -20, PFAD about -10) with premiums unchanged.
