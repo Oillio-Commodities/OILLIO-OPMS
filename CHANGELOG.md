@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V30NOV2026D — KLK (Pasir Gudang) regular list 30 Nov 2026; Low 3MCPD & GE not quoted (30 Nov 2026)
+- KLK (Pasir Gudang) regular flexibag prices of 30 Nov 2026 (FOB Pasir Gudang, supplier terms ignored), without heating pad (pad +10): CP10 1,091; CP8 1,110; CP6 1,151; RBD Palm Oil 1,086; RBD Palm Stearin 1,047. Received about 20:48 MY (Joel's message time; the KLK screenshot carries no time). No 30 Nov base-oil screenshot received yet, so gap vs projection is pending.
+- KLK sent NO Low 3MCPD & GE prices today. The list is treated as partial: the 12 Low CP10 / CP8 / CP6 rows and the Low Palm Oil / Stearin rows are not on it, keep their last price (27 Nov list) moving with the base oil, and are not flagged. Joel asked to be consulted before Low is changed; a proposal (Low = regular + recent average premium: CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141, tagged as estimated) is awaiting his decision. Nothing applied.
+- Move vs the 27 Nov regular list (list-to-list, USD/MT): CP10 DOWN 21; CP8 DOWN 20; CP6 DOWN 19; RBD Palm Oil DOWN 19; RBD Palm Stearin DOWN 25.
+- Tested: the 10 listed rows match the list (0 differences); admin and staff, no page errors. List id 30NOV26.
+
+---
+
 ## V30NOV2026C — IOI list 30 Nov 2026 (30 Nov 2026)
 - IOI list of 30 Nov 2026 (FOB; Jan'27 shipment; "subject to reconfirmation"; supplier terms ignored). The email is time-stamped 15:15 MY (Joel sent the screenshot at 20:43); stamped 15:15. No 30 Nov base-oil screenshot received yet, so the gap vs projection is pending. Flexibag CP10 1,085 w/o heating pad (1,090 with); CP8 1,095 / 1,100; CP6 1,175 / 1,180. Per unit CP10 / CP8 / CP6: 20L White 21.25 / 21.40 / 22.85; 5L x 4 White 22.20 / 22.40 / 23.80; 25L Yellow 25.95 / 26.15 / 27.95; 20L Yellow 20.80 / 21.00 / 22.40; 20L Green 21.00 / 21.20; 18L Yellow 18.90 / 19.10; 5L x 4 PET 21.50 / 21.70 / 23.15; 20kg BIB 22.25 / 22.45.
 - Move vs the 26 Nov IOI list (list-to-list, CP10 USD/MT): Flexibag DOWN 5.00; 20L White DOWN 2.78; 5L x 4 White DOWN 5.56; 25L Yellow DOWN 4.44; 20L Yellow DOWN 5.56; 20L Green DOWN 5.56; 18L Yellow DOWN 6.17; 5L x 4 PET DOWN 5.56; 20kg BIB DOWN 5.00. CP8 and CP6 flexibag also DOWN 5. No IOI list was loaded for 27 Nov.
