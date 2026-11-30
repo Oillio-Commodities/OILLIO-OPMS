@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V30NOV2026B — KLK Alami list 30 Nov 2026 (Port Klang, Dec 2026 shipment) (30 Nov 2026)
+- KLK Alami full list of 30 Nov 2026 (92 SKUs, FOB price per MT as printed; supplier terms ignored), received 16:47 MY. Replaces the 27 Nov list. No 30 Nov base-oil screenshot received yet, so the gap vs projection is pending. Examples: CP10 20L Yellow Jerry Can 1,173.52; 25L 1,168.62; 20L White 1,176.24; CP10 Flexibag 1,089.77 (pad 1,096.06); RBD Palm Oil 36-39 Flexibag 1,084.77; RBD Palm Stearin Flexibag 1,039.77; PFAD Flexibag 945.09; CP6 1L x 12 PET 1,324.73; Shortening 36-39 1,167.00.
+- Move vs the 27 Nov list (list-to-list, USD/MT): CP10, CP6, RBD Palm Oil, Butter Oil Substitute, Vegetable Ghee all DOWN about 15 (15.1 to 16.3); Palm Stearin DOWN about 20 (20.1 to 20.4); PFAD DOWN about 10 (10.1 to 10.4); Shortenings DOWN 15.2 to 20.2; Margarine All Purpose DOWN 9.0, Pastry DOWN 13.9. The even size of the moves suggests KLK passed on a base-oil fall (CP10 about -15, stearin about -20, PFAD about -10) with premiums unchanged.
+- Tested: all 92 rows match the list (0 differences); admin and staff, no page errors. List id 30NOV26.
+
+---
+
 ## V30NOV2026A — Apical list 30 Nov 2026 (FOB Jakarta / Port Klang, ETD Feb 2027) (30 Nov 2026)
 - Apical supplier list of 30 Nov 2026 loaded, received 14:13 MY (supplier's own terms ignored; Oillio terms apply). No 30 Nov base-oil screenshot received yet: if Joel saves a higher CP10 after 14:13, the +move / double-check prompt applies from that save. USD/MT, Jakarta: Shortening 36/39 1,150; 38/40 & 40/42 1,150; 43/47 1,150; 46/48 1,145; 48/52 1,130; Spread Fat 1,290; RCNO 2,140; HCNO 2,205; HPS Flakes 20ft 1,215, 40ft 1,230; Jerry Can IV56 (CP10) 1,330, IV58 (CP8) 1,340. Port Klang: HPKS 2,520; HPKO 38/40 2,065, 40/42 2,070; HPL 1,945; CBR 1,875; Low GE & 3MCPD Shortening 36/39 1,175, 38/42 1,180, 43/48 1,185 (also used for 46/48), 48/52 1,185.
 - Move vs the 27 Nov list (list-to-list, USD/MT): all shortenings (five Jakarta lines) UP 20; Low GE & 3MCPD shortenings UP 20; HPS 20ft / 40ft UP 20; Spread Fat UP 5; Jerry Can CP10 / CP8 UP 5; CBR UP 10; RCNO, HCNO, HPKS, HPKO (both), HPL unchanged. Gap vs projection to be reported once the 30 Nov base oil is known.
