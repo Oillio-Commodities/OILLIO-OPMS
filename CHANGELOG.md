@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V30NOV2026A — Apical list 30 Nov 2026 (FOB Jakarta / Port Klang, ETD Feb 2027) (30 Nov 2026)
+- Apical supplier list of 30 Nov 2026 loaded, received 14:13 MY (supplier's own terms ignored; Oillio terms apply). No 30 Nov base-oil screenshot received yet: if Joel saves a higher CP10 after 14:13, the +move / double-check prompt applies from that save. USD/MT, Jakarta: Shortening 36/39 1,150; 38/40 & 40/42 1,150; 43/47 1,150; 46/48 1,145; 48/52 1,130; Spread Fat 1,290; RCNO 2,140; HCNO 2,205; HPS Flakes 20ft 1,215, 40ft 1,230; Jerry Can IV56 (CP10) 1,330, IV58 (CP8) 1,340. Port Klang: HPKS 2,520; HPKO 38/40 2,065, 40/42 2,070; HPL 1,945; CBR 1,875; Low GE & 3MCPD Shortening 36/39 1,175, 38/42 1,180, 43/48 1,185 (also used for 46/48), 48/52 1,185.
+- Move vs the 27 Nov list (list-to-list, USD/MT): all shortenings (five Jakarta lines) UP 20; Low GE & 3MCPD shortenings UP 20; HPS 20ft / 40ft UP 20; Spread Fat UP 5; Jerry Can CP10 / CP8 UP 5; CBR UP 10; RCNO, HCNO, HPKS, HPKO (both), HPL unchanged. Gap vs projection to be reported once the 30 Nov base oil is known.
+- Tested: all 22 rows match the list (0 differences); admin and staff, no page errors. List id 30NOV26.
+
+---
+
 ## V27NOV2026E — KLK MOQ note on the KLK (Pasir Gudang) tab (27 Nov 2026)
 - New standing note at the top of the KLK tab (everyone, admin and staff): "MOQ (KLK requirement, per 27 Nov list): regular flexibag (CP10 / CP8 / CP6 / RBD Palm Oil / RBD Palm Stearin) 5 FCL; Low 3MCPD & GE flexibag 10 FCL. Dec-26 shipment, 20ft, FOB Pasir Gudang." The text sits in one place in the code (SUP_NOTES) so it can be updated when KLK changes its requirement; other suppliers can get a note the same way.
 - KLK Alami: the 27 Nov list loaded in V27NOV2026C stays as is (confirmed by Joel as the latest).
