@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V30NOV2026E — KLK (Pasir Gudang) Low 3MCPD & GE estimated for 30 Nov (30 Nov 2026)
+- Per Joel (20:52): KLK did not quote Low 3MCPD & GE on 30 Nov, so Low is ESTIMATED = today's regular + the average Low premium of the 24-27 Nov lists: CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141. Flexibag without heating pad (pad +10; Low CP10 / CP8 / CP6 rail and double pad keep their usual increments): Low CP10 1,161 (pad 1,167.31); Low CP8 1,172 (1,178.31); Low CP6 1,206 (1,212.31); Low RBD Palm Oil 1,153 (1,163); Low RBD Palm Stearin 1,188 (1,198). For reference the system price before this (27 Nov Low moved by base) was CP10 1,169.
+- A warning shows at the top of the KLK tab (admin and staff) while the 30 Nov list is the current one: Low prices are estimates, confirm with KLK before quoting. It disappears automatically when the next KLK list is loaded.
+- Observed premium of Low over regular (flexibag, USD/MT): 24 Nov CP10 +75 / CP8 +65 / CP6 +65 / RBD PO +75 / Stearin +144; 25 Nov +64 / +57 / +50 / +59 / +138; 26 Nov +76 / +65 / +58 / +70 / +146; 27 Nov +67 / +59 / +49 / +64 / +136.
+- Tested: all 26 KLK Pasir Gudang rows match; warning shows on the KLK tab only (not Apical / KLK Alami), admin and staff, no page errors.
+
+---
+
 ## V30NOV2026D — KLK (Pasir Gudang) regular list 30 Nov 2026; Low 3MCPD & GE not quoted (30 Nov 2026)
 - KLK (Pasir Gudang) regular flexibag prices of 30 Nov 2026 (FOB Pasir Gudang, supplier terms ignored), without heating pad (pad +10): CP10 1,091; CP8 1,110; CP6 1,151; RBD Palm Oil 1,086; RBD Palm Stearin 1,047. Received about 20:48 MY (Joel's message time; the KLK screenshot carries no time). No 30 Nov base-oil screenshot received yet, so gap vs projection is pending.
 - KLK sent NO Low 3MCPD & GE prices today. The list is treated as partial: the 12 Low CP10 / CP8 / CP6 rows and the Low Palm Oil / Stearin rows are not on it, keep their last price (27 Nov list) moving with the base oil, and are not flagged. Joel asked to be consulted before Low is changed; a proposal (Low = regular + recent average premium: CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141, tagged as estimated) is awaiting his decision. Nothing applied.
