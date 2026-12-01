@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V1DEC2026G — 1 Dec 2026
+**Customer profiles are now private per user.**
+- User 0 sees every customer. Users 1, 2, 3 and 4 see only the customers they created / own.
+- New customers are owned by whoever saves them. User 0 can change the **Owner** on any customer (dropdown in the customer form) and sees an owner tag on each customer in the list.
+- Existing customers have no owner yet, so only User 0 sees them until assigned.
+- **Needs one-time SQL in Supabase:** `alter table customers add column if not exists owner_id integer;` Until it is run, users 1-4 see an empty customer list and cannot save customers.
+- Note: this limits what each user sees inside the app; it is not a database-level lock.
+
 ## V1DEC2026F — 1 Dec 2026
 - Customer profiles no longer store the confirm-screen additive or its extra price. Additives are entered fresh for each quote, so an old extra can never carry into a later quote.
 

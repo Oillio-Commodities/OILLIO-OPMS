@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V1DEC2026F';
+  var _v='V1DEC2026G';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -2015,11 +2015,13 @@ function el(id){return document.getElementById(id);}
   var _custCache = [];
 
   function _loadAllCustomers(callback) {
-    fetch(_SB_URL + '/rest/v1/customers?select=*&order=name.asc', {
+    // Privacy: user 0 sees every customer; users 1-4 see only the customers they own (owner_id = their user number)
+    var _own = (window.USER_ID === 0) ? '' : '&owner_id=eq.' + (parseInt(window.USER_ID, 10) || 0);
+    fetch(_SB_URL + '/rest/v1/customers?select=*&order=name.asc' + _own, {
       headers: _SB_HEADERS, cache: 'no-store'
     })
     .then(function(r) { return r.json(); })
-    .then(function(rows) { _custCache = rows || []; if (callback) callback(_custCache); })
+    .then(function(rows) { _custCache = Array.isArray(rows) ? rows : []; if (window.USER_ID !== 0) _custCache = _custCache.filter(function(c) { return c.owner_id === window.USER_ID; }); if (callback) callback(_custCache); })
     .catch(function() { if (callback) callback([]); });
   }
 
@@ -2116,7 +2118,7 @@ function el(id){return document.getElementById(id);}
     panel.innerHTML = list.map(function(c) {
       var sel = c.id === _custEditId ? 'background:#e8f5e9;border-left:3px solid #1a7a4a' : 'background:#fff;border-left:3px solid transparent';
       return '<div onclick="svOpenCustomer(' + c.id + ')" style="cursor:pointer;padding:8px 10px;margin-bottom:4px;border-radius:6px;' + sel + '">' +
-        '<div style="font-weight:700;font-size:.8rem">' + (c.name||'') + '</div>' +
+        '<div style="font-weight:700;font-size:.8rem">' + (c.name||'') + (window.USER_ID === 0 ? ' <span style="font-weight:600;font-size:.62rem;color:' + (c.owner_id == null ? '#c0392b' : '#555') + ';background:#eee;border-radius:8px;padding:1px 6px">' + (c.owner_id == null ? 'Unassigned' : 'User ' + c.owner_id) + '</span>' : '') + '</div>' +
         '<div style="font-size:.68rem;color:var(--mut)">' + [c.country, c.port].filter(Boolean).join(' • ') + '</div>' +
         (function() { var d = _daysAgo(_custLastQuoted(c)); return '<div style="font-size:.64rem;color:' + (d === null ? '#999' : d >= 60 ? '#c0392b' : '#1a7a4a') + '">' + (d === null ? 'never quoted' : 'last quoted ' + (d === 0 ? 'today' : d + ' day' + (d === 1 ? '' : 's') + ' ago')) + '</div>'; })() +
         '</div>';
@@ -2148,6 +2150,7 @@ function el(id){return document.getElementById(id);}
     html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">';
     html += '<div class="field"><label>Customer Name</label><input type="text" id="ceName" value="' + (c.name||'').replace(/"/g,'&quot;') + '" placeholder="e.g. ABC Trading Co."></div>';
     html += '<div class="field"><label>Notes</label><input type="text" id="ceNotes" value="' + (c.notes||'').replace(/"/g,'&quot;') + '" placeholder="optional"></div>';
+    if (window.USER_ID === 0) html += '<div class="field"><label>Owner (who can see this customer)</label><select id="ceOwner">' + [['', 'Unassigned (only you)'], [0, 'User 0 (you)'], [1, 'User 1'], [2, 'User 2'], [3, 'User 3'], [4, 'User 4']].map(function(o) { var cur = c.owner_id == null ? (isNew ? 0 : '') : c.owner_id; return '<option value="' + o[0] + '"' + (String(cur) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
     html += '<div class="field"><label>Country</label><input type="text" id="ceCountry" value="' + (c.country||'').replace(/"/g,'&quot;') + '" placeholder="e.g. Nigeria"></div>';
     html += '<div class="field"><label>Port</label><input type="text" id="cePort" value="' + (c.port||'').replace(/"/g,'&quot;') + '" placeholder="e.g. Lagos"></div>';
     html += '</div>';
@@ -2238,6 +2241,9 @@ function el(id){return document.getElementById(id);}
       products: _custEditProducts.filter(function(p) { return p.supplier && p.product; }),
       updated_at: new Date().toISOString()
     };
+    var _oe = document.getElementById('ceOwner');
+    if (_oe) payload.owner_id = _oe.value === '' ? null : parseInt(_oe.value, 10);
+    else if (!_custEditId) payload.owner_id = parseInt(window.USER_ID, 10) || 0;
     var dup = _custDup(payload.name, _custEditId);
     if (dup && !confirm('A customer called "' + dup.name + '" already exists (' + (dup.products||[]).length + ' products).\n\nOK = save this as a separate customer anyway\nCancel = go back and open the existing one instead')) return;
     var low = payload.products.filter(function(p) { return p.mgn != null && p.mgn < 2.5; });
@@ -2253,7 +2259,7 @@ function el(id){return document.getElementById(id);}
         if (noteEl) { noteEl.textContent = '✓ Saved'; noteEl.style.color = '#1a7a4a'; }
         _loadAllCustomers(function() { _populateCustList(); svRenderCustList(); });
       })
-      .catch(function() { showToast('⚠ Save failed'); });
+      .catch(function(st) { showToast(st === 400 ? '⚠ Save failed — the database needs the owner column (tell Joel)' : '⚠ Save failed'); });
   }
 
   function svLoadCustomerToQuote() {
@@ -4515,13 +4521,14 @@ function svSaveCartCustomer(nm,prods){
   var ex=_custFind(nm);
   var pt=(SV_FR.mode==='port'&&SV_FR.port)?SV_FR.port:null;
   var payload={name:nm,products:prods,updated_at:new Date().toISOString()};
+  if(!ex)payload.owner_id=parseInt(window.USER_ID,10)||0;
   if(pt){payload.country=pt.country||'';payload.port=pt.port||'';}else if(ex){payload.country=ex.country||'';payload.port=ex.port||'';payload.notes=ex.notes||'';}
   if(ex)prods.forEach(function(p){var o=(ex.products||[]).filter(function(x){return x.supplier===p.supplier&&x.product===p.product;})[0];if(o){['hist','lastFob','lastQuoted'].forEach(function(k){if(o[k]!=null)p[k]=o[k];});}});
   var go=function(){
     var req=ex?fetch(_SB_URL+'/rest/v1/customers?id=eq.'+ex.id,{method:'PATCH',headers:_SB_HEADERS,body:JSON.stringify(payload)})
              :fetch(_SB_URL+'/rest/v1/customers',{method:'POST',headers:Object.assign({},_SB_HEADERS,{'Prefer':'return=representation'}),body:JSON.stringify(payload)});
     req.then(function(r){if(!r.ok)return Promise.reject(r.status);showToast('\u2713 '+nm+' saved ('+prods.length+' product'+(prods.length>1?'s':'')+') \u2014 find it under the Customers tab');_loadAllCustomers(function(){_populateCustList();svRenderCustList();});})
-       .catch(function(){showToast('\u26A0 Save failed \u2014 check the connection');});
+       .catch(function(st){showToast(st===400?'\u26A0 Save failed \u2014 the database needs the owner column (tell Joel)':'\u26A0 Save failed \u2014 check the connection');});
   };
   if(ex&&!confirm('"'+ex.name+'" already exists with '+((ex.products||[]).length)+' saved product(s).\n\nOK = replace its saved products with this cart\nCancel = keep the old profile'))return;
   go();
