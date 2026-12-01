@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V1DEC2026A';
+  var _v='V1DEC2026B';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -2393,6 +2393,19 @@ function calcP(sku,oilOvr,addOvr,mgnOvr,modeOvr,portOvr){
   var cm=(oil+pmt+fmt_+add)*fac,cs=_isFx?cm*w:cm*w/1000;
   return{oil:oil,oilS:_isFx?oil*w:oil*w/1000,pkgS:sku.pkg,pkgM:pmt,ff:ff,mf:mf,fm_:fmt_,fs_:fs_,add:add,mgn:mgn,fm:fm,fs:fs,cm:cm,cs:cs};}
 function calcKlkP(sku,oilOvr,addOvr,mgnOvr,modeOvr,portOvr){return calcP(sku,oilOvr,addOvr,mgnOvr,modeOvr,portOvr);}
+// Quote-level ADDITIVE (optional): name shown on WhatsApp/PDF; mt = extra USD/MT added AFTER margin (final price only, amount not shown separately)
+var QADD={name:'',mt:0};
+function _qaMt(){var v=parseFloat(QADD.mt);return (isFinite(v)&&v>0)?v:0;}
+function calcItemP(item){
+  var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+  var a=_qaMt();if(!a)return p;
+  var w=item.sku.net_wt||0,fx=isFlex(item.sku.type||item.sku.packing||''),u=fx?a*w:a*w/1000;
+  var q={};for(var k in p)q[k]=p[k];
+  q.fm=p.fm+a;q.fs=p.fs+u;
+  if(p.cm!=null)q.cm=p.cm+a;if(p.cs!=null)q.cs=p.cs+u;
+  if(p.fm_!=null&&item.supplier==='apical'){q.fm_=p.fm_+a;q.fs_=p.fs_+u;}
+  q.addon=a;return q;}
+function _qaLabel(){return String(QADD.name||'').trim();}
 
 var NW=Date.now();
 function fc(iso){if(!iso)return'stale';var d=(NW-Date.parse(iso))/86400000;return d<=30?'fresh':'stale';} /* freight older than 1 month = outdated */
@@ -2711,7 +2724,7 @@ function updItemFcl(id,v){
   for(var i=0;i<QITEMS.length;i++){if(QITEMS[i].id===id){QITEMS[i].fcl=f;break;}}
   rQuote();}
 function rmItem(id){QITEMS=QITEMS.filter(function(x){return x.id!==id;});rQuote();rSum();}
-function clearQuote(){if(QITEMS.length>0&&!confirm('Clear all quote items?'))return;QITEMS=[];rQuote();rSum();}
+function clearQuote(){if(QITEMS.length>0&&!confirm('Clear all quote items?'))return;QITEMS=[];QADD={name:'',mt:0};rQuote();rSum();}
 function rQuote(){
   try{if(SV_SUP==='compare')_cmpPortsList();_cmpPill();}catch(e){}
   var sec=el('quoteSection');
@@ -2738,7 +2751,7 @@ function rQuote(){
   for(var i=0;i<QITEMS.length;i++){
     (function(item,idx){
       var _fr=_frRateI(item),_frName=_frNm(_frF(item))+(_frStale(_frF(item))?' \u26A0 OUTDATED':'');
-      var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+      var p=calcItemP(item);
       var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
       var ipm2=item.priceMode||'fob';var showIF=true;var showIC=_fr>0;var frCtn=showIC?round4(_fr/(item.sku.sku_fcl||1)):0;var frPortLabel=_frName||'Manual';var isCif=showIC;
       var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -2883,7 +2896,7 @@ function buildTableHTML(forWindow){
   var gFob=0,gFr=0,gMt=0,gFcl=0;
   for(var i=0;i<QITEMS.length;i++){
     var item=QITEMS[i];
-    var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+    var p=calcItemP(item);
     var tu=item.fcl*(item.sku.sku_fcl||1),tm=round4(tu*item.sku.net_wt/1000);
     var _frI=_frRateI(item);
     var frUnit=hasFr?round4(_frI/(item.sku.sku_fcl||1)):0;
@@ -2943,12 +2956,13 @@ function renderVTable(){
   if(oilLabel)sub.push('Oil: <b>'+oilLabel+'</b>');
   if(cust)sub.push('Attn: <b>'+cust+'</b>');
   if(sd)sub.push('Shipment: <b>'+sd+'</b>');
+  if(_qaLabel())sub.push('Additive: <b>'+escHtml(_qaLabel())+'</b>');
 
   var gFob=0,gCif=0,gMt=0,gFcl=0;
   var itemsData=[];
   for(var i=0;i<QITEMS.length;i++){
     var item=QITEMS[i];
-    var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+    var p=calcItemP(item);
     var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
     var isCif=item.mode==='CIF'&&item.port;
     var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -3074,12 +3088,13 @@ function buildTxtTable(){
   if(cust)r+='To        : '+cust+NL;
   r+='Date      : '+ds+NL;
   if(sd)r+='Shipment  : '+sd+NL;
+  if(_qaLabel())r+='Additive  : '+_qaLabel()+NL;
   if(hasFr)r+='Freight   : '+_frName+(_fr>0&&!_frMixed()?' (USD '+Math.round(_fr)+'/FCL)':'')+NL;
   r+=NL;
   var gFob=0,gFr=0,gMt=0,gFcl=0;
   for(var i=0;i<QITEMS.length;i++){
     var item=QITEMS[i];
-    var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+    var p=calcItemP(item);
     var tu=item.fcl*(item.sku.sku_fcl||1),tm=round4(tu*item.sku.net_wt/1000);
     var _frI=_frRateI(item),_frNI=_frNm(_frF(item));
     var frUnit=hasFr?round4(_frI/(item.sku.sku_fcl||1)):0;
@@ -3142,7 +3157,7 @@ function buildRpt(){
   var gFob=0,gCif=0,gMt=0;
   for(var i=0;i<QITEMS.length;i++){
     var item=QITEMS[i];
-    var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+    var p=calcItemP(item);
     var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
     var isCif=item.mode==='CIF'&&item.port;
     var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -3294,7 +3309,7 @@ function renderFm(){
     html_+='<div class="q-cards-wrap">';
     for(var i=0;i<QITEMS.length;i++){
       var item=QITEMS[i];
-      var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+      var p=calcItemP(item);
       var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
       var isCif=item.mode==='CIF'&&item.port;
       var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -3694,6 +3709,7 @@ function doPrint(){if(_svBlockSim('the PDF report'))return;
       // ── META ──
       y+=9;doc.setFontSize(8.5);
       var meta=[['Date:',dateStr],['Reference No:',refNo],['To:',cust2||''],['Shipment Period:',sd||'To be advised'],['Incoterms:',hasFr?'FOB (with Freight)':'FOB']];
+      if(_qaLabel())meta.push(['Additive:',_qaLabel()]);
       if(hasFr)meta.push(['Freight:',_frName+(_fr>0&&!_frMixed()?' (USD '+Math.round(_fr)+'/FCL)':'')]);
       meta.forEach(function(r){
         doc.setFont('helvetica','bold');doc.setTextColor.apply(doc,DK);doc.text(r[0],margin,y);
@@ -3714,7 +3730,7 @@ function doPrint(){if(_svBlockSim('the PDF report'))return;
       var gFob=0,gFr=0,gTotal=0;
       QITEMS.forEach(function(item,itemIdx){
         var _fr=_frRateI(item),_frName=_frNm(_frF(item)),hasFr=_fr>0;
-        var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+        var p=calcItemP(item);
         var lc=item.sku.sku_fcl||1,nw=item.sku.net_wt||20,lc_=lc*item.fcl;
         var fob_sku=round4(p.fs),fob_tot=round4(fob_sku*lc_);
         var frU=hasFr?round4(_fr/lc):0,total_sku=round4(fob_sku+frU),total_tot=round4(fob_tot+(hasFr?_fr*item.fcl:0));
@@ -3826,7 +3842,7 @@ function doPrint(){if(_svBlockSim('the PDF report'))return;
       // Log this quote generation
       try{
         var _items=QITEMS.map(function(it){
-          var p2=it.supplier==='apical'?calcApicalItemP(it):it.supplier==='klk'?calcKlkP(it.sku,it.oilPrice,it.add||0,it.mgn||0,it.mode,it.port):calcP(it.sku,it.oilPrice,it.add,it.mgn,it.mode,it.port);
+          var p2=calcItemP(it);
           var lc2=it.sku.sku_fcl||1,frU2=round4(_frRateI(it)/lc2);
           return itemDisplayName(it)+' x'+it.fcl+'FCL FOB:USD'+round4(p2.fs)+' Fr:USD'+frU2;
         }).join(' | ');
@@ -3907,6 +3923,7 @@ function openPrintPreview(){if(_svBlockSim('the PDF report'))return;
   if(oilLabel)sub2.push('Oil: '+oilLabel);
   if(cust)sub2.push('Attn: '+cust);
   if(delVal)sub2.push('Delivery: '+delVal);
+  if(_qaLabel())sub2.push('Additive: '+_qaLabel());
 
   // Build PORTRAIT CARDS - fits mobile screen width perfectly for screenshots
   var html_='';
@@ -3921,7 +3938,7 @@ function openPrintPreview(){if(_svBlockSim('the PDF report'))return;
   var gFob=0,gCif=0,gMt=0,gFcl=0;
   for(var i=0;i<QITEMS.length;i++){
     var item=QITEMS[i];
-    var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+    var p=calcItemP(item);
     var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
     var isCif=item.mode==='CIF'&&item.port;
     var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -4689,7 +4706,7 @@ function copyAsImage(){if(_svBlockSim('copying the quote'))return;
   var gFob=0,gCif=0,gMt=0,gFcl=0;
   for(var i=0;i<QITEMS.length;i++){
     var item=QITEMS[i];
-    var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+    var p=calcItemP(item);
     var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
     var isCif=item.mode==='CIF'&&item.port;
     var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -4849,7 +4866,7 @@ function saveAsPDF(){
       var gFob=0,gCif=0,gMt=0,gFcl=0;
       for(var i=0;i<QITEMS.length;i++){
         var item=QITEMS[i];
-        var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+        var p=calcItemP(item);
         var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
         var isCif=item.mode==='CIF'&&item.port;
         var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -5054,7 +5071,7 @@ function generatePDF(){if(_svBlockSim('the PDF report'))return;
     for(var i=0;i<QITEMS.length;i++){
       var item=QITEMS[i];
       // Use item's OWN locked values — not affected by current calculator inputs
-      var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
+      var p=calcItemP(item);
       var tu=item.fcl*item.sku.sku_fcl,tm=isFlex(item.sku.type)?tu*item.sku.net_wt:tu*item.sku.net_wt/1000;
       var isCif=item.mode==='CIF'&&item.port;
       var _sv_fr_=_frRateI(item);var _showFr_=_sv_fr_>0;var frCtn=_showFr_?round4(_sv_fr_/(item.sku.sku_fcl||1)):0;var _cifCtn=round4(p.fs+frCtn);var _cifMT=item.sku.net_wt>0?(isFlex(item.sku.type)?round4(_cifCtn/item.sku.net_wt):round4(_cifCtn/item.sku.net_wt*1000)):0;var tfob=round4(tu*p.fs),tcif=_showFr_?round4(tu*_cifCtn):null;
@@ -10215,7 +10232,7 @@ function setSupplierUser(s){
     }
     h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.76rem"><thead><tr style="background:#1a6b1a;color:#fff"><th style="padding:6px;text-align:left">#</th><th style="padding:6px;text-align:left">Product / Oil</th><th style="padding:6px;text-align:left">Packaging</th><th style="padding:6px;text-align:right">Oillio margin</th><th style="padding:6px;text-align:right">FOB / carton</th>'+(hasFr?'<th style="padding:6px;text-align:right">+Freight / carton</th><th style="padding:6px;text-align:right">Total / carton</th>':'')+'<th style="padding:6px;text-align:right">FOB / MT</th><th style="padding:6px;text-align:right">FCL</th></tr></thead><tbody>';
     QITEMS.forEach(function(item,i){
-      var p;try{p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);}catch(e){p={fs:0,fm:0};}
+      var p;try{p=calcItemP(item);}catch(e){p={fs:0,fm:0};}
       var fr=_frRateI(item),frU=fr>0?round4(fr/(item.sku.sku_fcl||1)):0;
       var _mg=parseFloat(item.mgn!=null?item.mgn:SV_CFG.margin),_pre='Item '+(i+1)+': ';
       if(!String(itemDisplayName(item)||'').trim()&&!String(item.oilName||'').trim())miss.push(_pre+'product / oil name');
@@ -10255,16 +10272,39 @@ function setSupplierUser(s){
     if(miss.length)h='<div style="background:#fdecea;border:2px solid #c0392b;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:.8rem;color:#922"><b>&#9888; Missing / incomplete ('+miss.length+'):</b><ul style="margin:5px 0 0 18px;padding:0">'+miss.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>'+h;
     return h;
   }
+  function addBox(){
+    var nm=esc(QADD.name||''),mt=_qaMt()||'';
+    var chip=function(t){return '<button type="button" class="cfmChip" data-t="'+esc(t)+'" style="background:#eef6ee;border:1px solid #9bc79b;color:#1a6b1a;border-radius:14px;padding:3px 10px;font-size:.72rem;cursor:pointer">+ '+esc(t)+'</button>';};
+    return '<div id="cfmAdd" style="border:2px solid #9bc79b;border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#f7fbf7">'
+      +'<div style="font-weight:800;color:#1a6b1a;font-size:.84rem;margin-bottom:6px">Additives &mdash; required? <span style="font-weight:400;color:#666;font-size:.74rem">(optional, leave blank if none)</span></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 130px;gap:8px">'
+      +'<label style="font-size:.72rem;color:#444;text-transform:none;letter-spacing:0">Which additive(s)<input id="cfmAddName" type="text" value="'+nm+'" placeholder="e.g. Vitamin A &amp; D, Antioxidant, RSPO MB" style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.82rem;margin-top:2px"></label>'
+      +'<label style="font-size:.72rem;color:#444;text-transform:none;letter-spacing:0">Extra USD / MT<input id="cfmAddMt" type="number" min="0" step="0.01" value="'+mt+'" placeholder="0" style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.82rem;margin-top:2px"></label>'
+      +'</div>'
+      +'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+chip('Vitamin')+chip('Antioxidant')+chip('RSPO MB')+'</div>'
+      +'<div style="margin-top:6px;font-size:.72rem;color:#555">Extra USD/MT is added on top of your price (1,000 + 10 = 1,010/MT) and every SKU price is recalculated. Customer sees the additive name and final prices only, on WhatsApp and PDF.</div>'
+      +'<div id="cfmAddWarn" style="display:none;margin-top:6px;font-size:.74rem;font-weight:700;color:#c0392b"></div></div>';
+  }
   function ask(kind,go){
     if(!QITEMS||!QITEMS.length){go();return;}
     var old=document.getElementById('cfmOv');if(old)old.remove();
     var ov=document.createElement('div');ov.id='cfmOv';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px';
     var label=kind==='copy'?'Copy message':'Save PDF';
     var _body=build(kind),_bad=(window._cfmMissing||[]).length>0||(window._cfmOutdated||[]).length>0;
-    ov.innerHTML='<div style="background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.4)"><div style="padding:14px 18px;border-bottom:1px solid #ddd;font-weight:800;color:#1a6b1a;font-size:1rem">&#9888; Please confirm before you proceed</div><div style="padding:14px 18px;overflow:auto;flex:1">'+_body+'<div style="margin-top:10px;font-size:.74rem;color:#555">Check the product name, packaging, margin, prices, port/country and delivery period. If anything is wrong, go back and change it first.</div></div><div style="padding:12px 18px;border-top:1px solid #ddd;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button id="cfmBack" style="background:#fff;color:#c0392b;border:2px solid #c0392b;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">&#8592; No, go back</button><button id="cfmOk" style="background:'+(_bad?'#b45309':'#1a6b1a')+';color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">'+(_bad?'&#9888; Proceed anyway &amp; ':'&#10003; Yes, confirm &amp; ')+label+'</button></div></div>';
+    ov.innerHTML='<div style="background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.4)"><div style="padding:14px 18px;border-bottom:1px solid #ddd;font-weight:800;color:#1a6b1a;font-size:1rem">&#9888; Please confirm before you proceed</div><div style="padding:14px 18px;overflow:auto;flex:1">'+addBox()+'<div id="cfmBody">'+_body+'</div><div style="margin-top:10px;font-size:.74rem;color:#555">Check the product name, packaging, margin, prices, port/country and delivery period. If anything is wrong, go back and change it first.</div></div><div style="padding:12px 18px;border-top:1px solid #ddd;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button id="cfmBack" style="background:#fff;color:#c0392b;border:2px solid #c0392b;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">&#8592; No, go back</button><button id="cfmOk" style="background:'+(_bad?'#b45309':'#1a6b1a')+';color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">'+(_bad?'&#9888; Proceed anyway &amp; ':'&#10003; Yes, confirm &amp; ')+label+'</button></div></div>';
     document.body.appendChild(ov);
+    function syncAdd(){
+      var n=document.getElementById('cfmAddName'),m=document.getElementById('cfmAddMt'),w=document.getElementById('cfmAddWarn');
+      QADD.name=(n.value||'').trim();var v=parseFloat(m.value);QADD.mt=(isFinite(v)&&v>0)?v:0;
+      var bad=QADD.mt>0&&!QADD.name;w.style.display=bad?'block':'none';w.textContent=bad?'Extra price entered but no additive name \u2014 please type which additive.':'';
+      var b=document.getElementById('cfmBody');if(b)b.innerHTML=build(kind);
+      try{rQuote();rReport();}catch(e){}
+    }
+    document.getElementById('cfmAddName').oninput=syncAdd;document.getElementById('cfmAddMt').oninput=syncAdd;
+    Array.prototype.forEach.call(ov.querySelectorAll('.cfmChip'),function(c){c.onclick=function(){var n=document.getElementById('cfmAddName');n.value=(n.value.trim()?n.value.trim()+' + ':'')+c.getAttribute('data-t');syncAdd();n.focus();};});
+    syncAdd();
     document.getElementById('cfmBack').onclick=function(){ov.remove();};
-    document.getElementById('cfmOk').onclick=function(){var ak=document.getElementById('qbAck');if(ak&&!ak.checked){var w=document.getElementById('qbAckWrap');if(w){w.style.borderColor='#c0392b';w.style.background='#fdecea';w.scrollIntoView({block:'center'});}try{showToast('Please tick the check-with-supplier box first');}catch(e){}return;}ov.remove();go();};
+    document.getElementById('cfmOk').onclick=function(){if(QADD.mt>0&&!QADD.name){var nn=document.getElementById('cfmAddName');nn.style.borderColor='#c0392b';nn.focus();try{showToast('Please type which additive the extra price is for');}catch(e){}return;}var ak=document.getElementById('qbAck');if(ak&&!ak.checked){var w=document.getElementById('qbAckWrap');if(w){w.style.borderColor='#c0392b';w.style.background='#fdecea';w.scrollIntoView({block:'center'});}try{showToast('Please tick the check-with-supplier box first');}catch(e){}return;}ov.remove();go();};
   }
   window.copyReport=function(){if(_svBlockSim('copying the WhatsApp message'))return;ask('copy',function(){_copyOrig();try{svRecordQuote();}catch(e){}});};
   window.doPrint=function(){if(_svBlockSim('the PDF report'))return;ask('pdf',function(){_printOrig();try{svRecordQuote();}catch(e){}});};
