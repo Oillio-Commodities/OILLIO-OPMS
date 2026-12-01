@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V1DEC2026I — KLK (Pasir Gudang) list 1 Dec 2026 (1 Dec 2026)
+- Loaded the KLK 1 Dec list: regular CP10 1,086 / CP8 1,105 / CP6 1,146 / RBD Palm Oil 1,081 / RBD Palm Stearin 1,040 (MOQ 5 FCL, valid 21:00); Low 3MCPD & GE CP10 1,155 / CP8 1,165 / CP6 1,195 / RBD Palm Oil 1,145 / RBD Palm Stearin 1,181 (MOQ 10 FCL, valid 18:00). All 26 prices checked against the app.
+- Low 3MCPD & GE are now real KLK quotes, so the "estimates" warning is gone.
+- Recorded as received 15:07 MY, after the 13:39 base-oil save (CP10 1,040): no market-move adjustment.
+
 ## 1 Dec 2026 — Base oil auto-sync (no app change)
 - Added a GitHub job (`.github/workflows/oilbase.yml`) that copies the saved daily base oil from the database into a small file on the `oilbase-data` branch every 15 minutes (08:00-19:59 MY, Mon-Fri). Read-only; one tiny file; branch never grows. Lets the assistant read the saved base oil without screenshots.
 
