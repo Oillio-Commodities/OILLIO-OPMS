@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V1DEC2026D';
+  var _v='V1DEC2026E';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -875,24 +875,12 @@ document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' '
     </div>
   </div>
   <div class="panel">
-    <div class="ph">&#x2697; Step 3 &mdash; Additive &amp; Margin</div>
+    <div class="ph">&#x2697; Step 3 &mdash; Margin</div>
     <div class="pb">
       <div class="irow">
         <div class="field"><label>Margin (%) <span class="u2-note" style="display:none;font-size:.62rem;font-weight:400;text-transform:none;color:var(--mut)">(min 2.5%)</span></label><input type="number" id="margin" value="0" min="0" step="0.01" oninput="updBanner();rTable();rSum()" onchange="_mgFloor()"></div>
       </div>
-      <div class="field" style="margin-top:4px">
-        <label>Additive Type <span style="font-size:.67rem;color:var(--mut);font-weight:400;text-transform:none">(optional)</span></label>
-        <div class="sw"><select id="additiveSel" onchange="onAdditiveSelChange()">
-          <option value="">-- None / Not specified --</option>
-          <option>TBHQ</option><option>BHA + TBHQ</option><option>BHA</option>
-          <option>Vit A</option><option>Vit D</option><option>Vit A + Vit D</option>
-          <option>Anti Foaming</option><option>Anti Clouding</option>
-          <option>Vit A + Antioxidant</option><option>Vit A + Antioxidant + Anti Foaming</option>
-          <option>Vit A + Anti Clouding</option>
-          <option>Vit A + Antioxidant + Anti Foaming + Anti Clouding</option>
-        </select></div>
-      </div>
-      <div class="note"><span>&#x2139;</span><span>Final/MT = (Oil + Pkg/MT + Freight/MT + Add) &times; (1 + Margin%)</span></div>
+      <div class="note"><span>&#x2139;</span><span>Final/MT = (Oil + Pkg/MT + Freight/MT) &times; (1 + Margin%)</span></div>
     </div>
   </div>
   <div class="panel">
@@ -2690,9 +2678,7 @@ function itemDisplayName(item){
   if(item.xName)base+=' [Additive: '+item.xName+']';
   return base;}
 
-function onAdditiveSelChange(){
-  S.additiveType=el('additiveSel').value;
-  rSum();}
+
 
 function setPriceMode(m){
   PRICE_MODE=m;
