@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V1DEC2026E';
+  var _v='V1DEC2026F';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -4376,7 +4376,7 @@ function showNewCustForm(editId){
   var c=editId?CUSTOMERS.find(function(x){return x.id===editId;}):null;
   var isEdit=!!c;
   var items=c?(c.items||[]):QITEMS.map(function(it){
-    return {oilName:it.oilName,sku:it.sku,fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',xName:it.xName||'',xMt:it.xMt||0,mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
+    return {oilName:it.oilName,sku:it.sku,fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
   });
 
   var itemRows=items.map(function(it,i){
@@ -4432,7 +4432,7 @@ function saveCustFromForm(editId, isEdit){
   }else{
     // Capture current cart items (oil price NOT saved — will be recalculated on load)
     var items=QITEMS.map(function(it){
-      return {oilName:it.oilName,sku:JSON.parse(JSON.stringify(it.sku)),fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',xName:it.xName||'',xMt:it.xMt||0,mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
+      return {oilName:it.oilName,sku:JSON.parse(JSON.stringify(it.sku)),fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
     });
     CUSTOMERS.push({
       id:'c'+Date.now(),
@@ -4484,7 +4484,7 @@ function loadCustProfile(id){
       sku:JSON.parse(JSON.stringify(it.sku)),
       fcl:it.fcl,
       add:it.add,
-      additiveType:it.additiveType||'',xName:it.xName||'',xMt:it.xMt||0,
+      additiveType:it.additiveType||'',
       mgn:it.mgn,
       mode:it.mode,
       port:it.port?JSON.parse(JSON.stringify(it.port)):null,

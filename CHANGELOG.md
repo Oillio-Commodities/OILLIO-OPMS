@@ -5,6 +5,9 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V1DEC2026F — 1 Dec 2026
+- Customer profiles no longer store the confirm-screen additive or its extra price. Additives are entered fresh for each quote, so an old extra can never carry into a later quote.
+
 ## V1DEC2026E — 1 Dec 2026
 - Removed the **Additive Type** dropdown from the Oil Calculator (Step 3 is now just Margin). Additives are now entered only on the quotation confirm screen. Prices and formulas unchanged.
 
