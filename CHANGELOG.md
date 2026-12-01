@@ -5,6 +5,9 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V1DEC2026D — 1 Dec 2026
+- Removed the admin-only **Additive (USD/MT)** box from the Oil Calculator (Step 3). Replaced by the Additives step on the quotation confirm screen, which works for all users. Older quotes with a stored additive cost still calculate as before.
+
 ## V1DEC2026C — 1 Dec 2026
 **Additives step reworked per Joel's feedback.**
 - Additive is now asked **per item** on the confirm screen (mixed quotes: each item has its own additive name and extra USD/MT).
