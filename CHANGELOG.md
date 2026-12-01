@@ -5,6 +5,15 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V1DEC2026C — 1 Dec 2026
+**Additives step reworked per Joel's feedback.**
+- Additive is now asked **per item** on the confirm screen (mixed quotes: each item has its own additive name and extra USD/MT).
+- Extra is added to the **supplier FOB first, then the margin is applied on the total** (e.g. extra 10 + 5% margin = +10.50/MT).
+- Each item shows **Before and After** price (per MT and per SKU) so the user can check it.
+- Extra price without an additive name still blocks proceeding.
+- WhatsApp, PDF and preview show the additive name beside the item name, and final prices only.
+- Clearing the quote clears the additives.
+
 ## V1DEC2026B — 1 Dec 2026
 **New: Additives step on the quotation confirm screen (oil & fat).**
 - When you press **Copy message** or **Save PDF**, the confirm screen now starts with an **Additives** box (optional, leave blank if none).

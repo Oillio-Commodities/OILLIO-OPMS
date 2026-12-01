@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V1DEC2026B';
+  var _v='V1DEC2026C';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -2393,19 +2393,12 @@ function calcP(sku,oilOvr,addOvr,mgnOvr,modeOvr,portOvr){
   var cm=(oil+pmt+fmt_+add)*fac,cs=_isFx?cm*w:cm*w/1000;
   return{oil:oil,oilS:_isFx?oil*w:oil*w/1000,pkgS:sku.pkg,pkgM:pmt,ff:ff,mf:mf,fm_:fmt_,fs_:fs_,add:add,mgn:mgn,fm:fm,fs:fs,cm:cm,cs:cs};}
 function calcKlkP(sku,oilOvr,addOvr,mgnOvr,modeOvr,portOvr){return calcP(sku,oilOvr,addOvr,mgnOvr,modeOvr,portOvr);}
-// Quote-level ADDITIVE (optional): name shown on WhatsApp/PDF; mt = extra USD/MT added AFTER margin (final price only, amount not shown separately)
-var QADD={name:'',mt:0};
-function _qaMt(){var v=parseFloat(QADD.mt);return (isFinite(v)&&v>0)?v:0;}
-function calcItemP(item){
-  var p=item.supplier==='apical'?calcApicalItemP(item):item.supplier==='klk'?calcKlkP(item.sku,item.oilPrice,item.add||0,item.mgn||0,item.mode,item.port):calcP(item.sku,item.oilPrice,item.add,item.mgn,item.mode,item.port);
-  var a=_qaMt();if(!a)return p;
-  var w=item.sku.net_wt||0,fx=isFlex(item.sku.type||item.sku.packing||''),u=fx?a*w:a*w/1000;
-  var q={};for(var k in p)q[k]=p[k];
-  q.fm=p.fm+a;q.fs=p.fs+u;
-  if(p.cm!=null)q.cm=p.cm+a;if(p.cs!=null)q.cs=p.cs+u;
-  if(p.fm_!=null&&item.supplier==='apical'){q.fm_=p.fm_+a;q.fs_=p.fs_+u;}
-  q.addon=a;return q;}
-function _qaLabel(){return String(QADD.name||'').trim();}
+// Per-item ADDITIVE (optional): item.xName = additive name (shown on WhatsApp/PDF), item.xMt = extra USD/MT added to the supplier FOB BEFORE the margin
+function _xMt(item){var v=parseFloat(item&&item.xMt);return (isFinite(v)&&v>0)?v:0;}
+function calcItemP(item,skipX){
+  var x=skipX?0:_xMt(item),it=item;
+  if(x){it={};for(var k in item)it[k]=item[k];it.add=(item.add||0)+x;}
+  return it.supplier==='apical'?calcApicalItemP(it):it.supplier==='klk'?calcKlkP(it.sku,it.oilPrice,it.add||0,it.mgn||0,it.mode,it.port):calcP(it.sku,it.oilPrice,it.add,it.mgn,it.mode,it.port);}
 
 var NW=Date.now();
 function fc(iso){if(!iso)return'stale';var d=(NW-Date.parse(iso))/86400000;return d<=30?'fresh':'stale';} /* freight older than 1 month = outdated */
@@ -2695,6 +2688,7 @@ function _docNote(item){return (item&&item.docNote)?'FOB Pasir Gudang. Price is 
 function itemDisplayName(item){
   var base=skuDisplayName(item.sku);
   if(item.additiveType)base+=' ['+item.additiveType+']';
+  if(item.xName)base+=' [Additive: '+item.xName+']';
   return base;}
 
 function onAdditiveSelChange(){
@@ -2724,7 +2718,7 @@ function updItemFcl(id,v){
   for(var i=0;i<QITEMS.length;i++){if(QITEMS[i].id===id){QITEMS[i].fcl=f;break;}}
   rQuote();}
 function rmItem(id){QITEMS=QITEMS.filter(function(x){return x.id!==id;});rQuote();rSum();}
-function clearQuote(){if(QITEMS.length>0&&!confirm('Clear all quote items?'))return;QITEMS=[];QADD={name:'',mt:0};rQuote();rSum();}
+function clearQuote(){if(QITEMS.length>0&&!confirm('Clear all quote items?'))return;QITEMS=[];rQuote();rSum();}
 function rQuote(){
   try{if(SV_SUP==='compare')_cmpPortsList();_cmpPill();}catch(e){}
   var sec=el('quoteSection');
@@ -2956,7 +2950,6 @@ function renderVTable(){
   if(oilLabel)sub.push('Oil: <b>'+oilLabel+'</b>');
   if(cust)sub.push('Attn: <b>'+cust+'</b>');
   if(sd)sub.push('Shipment: <b>'+sd+'</b>');
-  if(_qaLabel())sub.push('Additive: <b>'+escHtml(_qaLabel())+'</b>');
 
   var gFob=0,gCif=0,gMt=0,gFcl=0;
   var itemsData=[];
@@ -3088,7 +3081,6 @@ function buildTxtTable(){
   if(cust)r+='To        : '+cust+NL;
   r+='Date      : '+ds+NL;
   if(sd)r+='Shipment  : '+sd+NL;
-  if(_qaLabel())r+='Additive  : '+_qaLabel()+NL;
   if(hasFr)r+='Freight   : '+_frName+(_fr>0&&!_frMixed()?' (USD '+Math.round(_fr)+'/FCL)':'')+NL;
   r+=NL;
   var gFob=0,gFr=0,gMt=0,gFcl=0;
@@ -3709,7 +3701,6 @@ function doPrint(){if(_svBlockSim('the PDF report'))return;
       // ── META ──
       y+=9;doc.setFontSize(8.5);
       var meta=[['Date:',dateStr],['Reference No:',refNo],['To:',cust2||''],['Shipment Period:',sd||'To be advised'],['Incoterms:',hasFr?'FOB (with Freight)':'FOB']];
-      if(_qaLabel())meta.push(['Additive:',_qaLabel()]);
       if(hasFr)meta.push(['Freight:',_frName+(_fr>0&&!_frMixed()?' (USD '+Math.round(_fr)+'/FCL)':'')]);
       meta.forEach(function(r){
         doc.setFont('helvetica','bold');doc.setTextColor.apply(doc,DK);doc.text(r[0],margin,y);
@@ -3923,7 +3914,6 @@ function openPrintPreview(){if(_svBlockSim('the PDF report'))return;
   if(oilLabel)sub2.push('Oil: '+oilLabel);
   if(cust)sub2.push('Attn: '+cust);
   if(delVal)sub2.push('Delivery: '+delVal);
-  if(_qaLabel())sub2.push('Additive: '+_qaLabel());
 
   // Build PORTRAIT CARDS - fits mobile screen width perfectly for screenshots
   var html_='';
@@ -4402,7 +4392,7 @@ function showNewCustForm(editId){
   var c=editId?CUSTOMERS.find(function(x){return x.id===editId;}):null;
   var isEdit=!!c;
   var items=c?(c.items||[]):QITEMS.map(function(it){
-    return {oilName:it.oilName,sku:it.sku,fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
+    return {oilName:it.oilName,sku:it.sku,fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',xName:it.xName||'',xMt:it.xMt||0,mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
   });
 
   var itemRows=items.map(function(it,i){
@@ -4458,7 +4448,7 @@ function saveCustFromForm(editId, isEdit){
   }else{
     // Capture current cart items (oil price NOT saved — will be recalculated on load)
     var items=QITEMS.map(function(it){
-      return {oilName:it.oilName,sku:JSON.parse(JSON.stringify(it.sku)),fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
+      return {oilName:it.oilName,sku:JSON.parse(JSON.stringify(it.sku)),fcl:it.fcl,add:it.add,additiveType:it.additiveType||'',xName:it.xName||'',xMt:it.xMt||0,mgn:it.mgn,mode:it.mode,port:it.port?JSON.parse(JSON.stringify(it.port)):null,priceMode:it.priceMode||'fob'};
     });
     CUSTOMERS.push({
       id:'c'+Date.now(),
@@ -4510,7 +4500,7 @@ function loadCustProfile(id){
       sku:JSON.parse(JSON.stringify(it.sku)),
       fcl:it.fcl,
       add:it.add,
-      additiveType:it.additiveType||'',
+      additiveType:it.additiveType||'',xName:it.xName||'',xMt:it.xMt||0,
       mgn:it.mgn,
       mode:it.mode,
       port:it.port?JSON.parse(JSON.stringify(it.port)):null,
@@ -10272,19 +10262,28 @@ function setSupplierUser(s){
     if(miss.length)h='<div style="background:#fdecea;border:2px solid #c0392b;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:.8rem;color:#922"><b>&#9888; Missing / incomplete ('+miss.length+'):</b><ul style="margin:5px 0 0 18px;padding:0">'+miss.map(function(m){return '<li>'+esc(m)+'</li>';}).join('')+'</ul></div>'+h;
     return h;
   }
-  function addBox(){
-    var nm=esc(QADD.name||''),mt=_qaMt()||'';
-    var chip=function(t){return '<button type="button" class="cfmChip" data-t="'+esc(t)+'" style="background:#eef6ee;border:1px solid #9bc79b;color:#1a6b1a;border-radius:14px;padding:3px 10px;font-size:.72rem;cursor:pointer">+ '+esc(t)+'</button>';};
-    return '<div id="cfmAdd" style="border:2px solid #9bc79b;border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#f7fbf7">'
-      +'<div style="font-weight:800;color:#1a6b1a;font-size:.84rem;margin-bottom:6px">Additives &mdash; required? <span style="font-weight:400;color:#666;font-size:.74rem">(optional, leave blank if none)</span></div>'
-      +'<div style="display:grid;grid-template-columns:1fr 130px;gap:8px">'
-      +'<label style="font-size:.72rem;color:#444;text-transform:none;letter-spacing:0">Which additive(s)<input id="cfmAddName" type="text" value="'+nm+'" placeholder="e.g. Vitamin A &amp; D, Antioxidant, RSPO MB" style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.82rem;margin-top:2px"></label>'
-      +'<label style="font-size:.72rem;color:#444;text-transform:none;letter-spacing:0">Extra USD / MT<input id="cfmAddMt" type="number" min="0" step="0.01" value="'+mt+'" placeholder="0" style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.82rem;margin-top:2px"></label>'
-      +'</div>'
-      +'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">'+chip('Vitamin')+chip('Antioxidant')+chip('RSPO MB')+'</div>'
-      +'<div style="margin-top:6px;font-size:.72rem;color:#555">Extra USD/MT is added on top of your price (1,000 + 10 = 1,010/MT) and every SKU price is recalculated. Customer sees the additive name and final prices only, on WhatsApp and PDF.</div>'
-      +'<div id="cfmAddWarn" style="display:none;margin-top:6px;font-size:.74rem;font-weight:700;color:#c0392b"></div></div>';
+  function xPrices(it){
+    var p0=calcItemP(it,true),p1=calcItemP(it),x=_xMt(it);
+    if(!x)return '<span style="color:#777">No additive price &mdash; price unchanged: USD '+fmt(p0.fm,2)+'/MT &middot; '+fmt(p0.fs,2)+'/SKU</span>';
+    return '<b>Before:</b> USD '+fmt(p0.fm,2)+'/MT &middot; '+fmt(p0.fs,2)+'/SKU &nbsp;&rarr;&nbsp; <b style="color:#1a6b1a">After: USD '+fmt(p1.fm,2)+'/MT &middot; '+fmt(p1.fs,2)+'/SKU</b><br><span style="color:#777">(extra '+fmt(x,2)+' + '+fmt(it.mgn!=null?it.mgn:0,2)+'% margin = +'+fmt(p1.fm-p0.fm,2)+'/MT)</span>';
   }
+  function addBox(){
+    var chip=function(i,t){return '<button type="button" class="cfmChip" data-i="'+i+'" data-t="'+esc(t)+'" style="background:#eef6ee;border:1px solid #9bc79b;color:#1a6b1a;border-radius:14px;padding:3px 10px;font-size:.72rem;cursor:pointer">+ '+esc(t)+'</button>';};
+    var h='<div id="cfmAdd" style="border:2px solid #9bc79b;border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#f7fbf7">'
+      +'<div style="font-weight:800;color:#1a6b1a;font-size:.84rem;margin-bottom:2px">Additives &mdash; required? <span style="font-weight:400;color:#666;font-size:.74rem">(optional, leave blank if none)</span></div>'
+      +'<div style="font-size:.72rem;color:#555;margin-bottom:6px">Extra USD/MT is added to the supplier FOB, then the margin is applied on the total. Customer sees the additive name and final prices only.</div>';
+    QITEMS.forEach(function(it,i){
+      h+='<div style="border-top:'+(i?'1px dashed #b7d6b7':'0')+';padding:7px 0 4px">'
+        +'<div style="font-weight:700;font-size:.78rem;color:#222;margin-bottom:4px">#'+(i+1)+' '+esc(skuDisplayName(it.sku))+(it.oilName&&it.oilName!==skuDisplayName(it.sku)?' <span style="font-weight:400;color:#777">('+esc(it.oilName)+')</span>':'')+'</div>'
+        +'<div style="display:grid;grid-template-columns:1fr 120px;gap:8px">'
+        +'<input class="cfmXn" data-i="'+i+'" type="text" value="'+esc(it.xName||'')+'" placeholder="Additive, e.g. Vitamin A &amp; D, Antioxidant, RSPO MB" style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.82rem">'
+        +'<input class="cfmXm" data-i="'+i+'" type="number" min="0" step="0.01" value="'+(_xMt(it)||'')+'" placeholder="Extra USD/MT" style="width:100%;box-sizing:border-box;padding:7px;border:1px solid #bbb;border-radius:6px;font-size:.82rem"></div>'
+        +'<div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap">'+chip(i,'Vitamin')+chip(i,'Antioxidant')+chip(i,'RSPO MB')+'</div>'
+        +'<div id="cfmXp'+i+'" style="margin-top:5px;font-size:.76rem;line-height:1.35">'+xPrices(it)+'</div></div>';
+    });
+    return h+'<div id="cfmAddWarn" style="display:none;margin-top:6px;font-size:.74rem;font-weight:700;color:#c0392b"></div></div>';
+  }
+  function xBad(){var b=[];QITEMS.forEach(function(it,i){if(_xMt(it)>0&&!String(it.xName||'').trim())b.push(i);});return b;}
   function ask(kind,go){
     if(!QITEMS||!QITEMS.length){go();return;}
     var old=document.getElementById('cfmOv');if(old)old.remove();
@@ -10294,17 +10293,18 @@ function setSupplierUser(s){
     ov.innerHTML='<div style="background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.4)"><div style="padding:14px 18px;border-bottom:1px solid #ddd;font-weight:800;color:#1a6b1a;font-size:1rem">&#9888; Please confirm before you proceed</div><div style="padding:14px 18px;overflow:auto;flex:1">'+addBox()+'<div id="cfmBody">'+_body+'</div><div style="margin-top:10px;font-size:.74rem;color:#555">Check the product name, packaging, margin, prices, port/country and delivery period. If anything is wrong, go back and change it first.</div></div><div style="padding:12px 18px;border-top:1px solid #ddd;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button id="cfmBack" style="background:#fff;color:#c0392b;border:2px solid #c0392b;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">&#8592; No, go back</button><button id="cfmOk" style="background:'+(_bad?'#b45309':'#1a6b1a')+';color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">'+(_bad?'&#9888; Proceed anyway &amp; ':'&#10003; Yes, confirm &amp; ')+label+'</button></div></div>';
     document.body.appendChild(ov);
     function syncAdd(){
-      var n=document.getElementById('cfmAddName'),m=document.getElementById('cfmAddMt'),w=document.getElementById('cfmAddWarn');
-      QADD.name=(n.value||'').trim();var v=parseFloat(m.value);QADD.mt=(isFinite(v)&&v>0)?v:0;
-      var bad=QADD.mt>0&&!QADD.name;w.style.display=bad?'block':'none';w.textContent=bad?'Extra price entered but no additive name \u2014 please type which additive.':'';
+      Array.prototype.forEach.call(ov.querySelectorAll('.cfmXn'),function(n){var it=QITEMS[+n.getAttribute('data-i')];if(it)it.xName=(n.value||'').trim();});
+      Array.prototype.forEach.call(ov.querySelectorAll('.cfmXm'),function(m){var it=QITEMS[+m.getAttribute('data-i')];if(it){var v=parseFloat(m.value);it.xMt=(isFinite(v)&&v>0)?v:0;}});
+      QITEMS.forEach(function(it,i){var e=document.getElementById('cfmXp'+i);if(e)e.innerHTML=xPrices(it);});
+      var bad=xBad(),w=document.getElementById('cfmAddWarn');w.style.display=bad.length?'block':'none';w.textContent=bad.length?'Extra price entered but no additive name for item '+bad.map(function(i){return '#'+(i+1);}).join(', ')+' \u2014 please type which additive.':'';
       var b=document.getElementById('cfmBody');if(b)b.innerHTML=build(kind);
       try{rQuote();rReport();}catch(e){}
     }
-    document.getElementById('cfmAddName').oninput=syncAdd;document.getElementById('cfmAddMt').oninput=syncAdd;
-    Array.prototype.forEach.call(ov.querySelectorAll('.cfmChip'),function(c){c.onclick=function(){var n=document.getElementById('cfmAddName');n.value=(n.value.trim()?n.value.trim()+' + ':'')+c.getAttribute('data-t');syncAdd();n.focus();};});
+    Array.prototype.forEach.call(ov.querySelectorAll('.cfmXn,.cfmXm'),function(n){n.oninput=syncAdd;});
+    Array.prototype.forEach.call(ov.querySelectorAll('.cfmChip'),function(c){c.onclick=function(){var i=c.getAttribute('data-i'),n=ov.querySelector('.cfmXn[data-i="'+i+'"]');n.value=(n.value.trim()?n.value.trim()+' + ':'')+c.getAttribute('data-t');syncAdd();n.focus();};});
     syncAdd();
     document.getElementById('cfmBack').onclick=function(){ov.remove();};
-    document.getElementById('cfmOk').onclick=function(){if(QADD.mt>0&&!QADD.name){var nn=document.getElementById('cfmAddName');nn.style.borderColor='#c0392b';nn.focus();try{showToast('Please type which additive the extra price is for');}catch(e){}return;}var ak=document.getElementById('qbAck');if(ak&&!ak.checked){var w=document.getElementById('qbAckWrap');if(w){w.style.borderColor='#c0392b';w.style.background='#fdecea';w.scrollIntoView({block:'center'});}try{showToast('Please tick the check-with-supplier box first');}catch(e){}return;}ov.remove();go();};
+    document.getElementById('cfmOk').onclick=function(){var xb=xBad();if(xb.length){var nn=ov.querySelector('.cfmXn[data-i="'+xb[0]+'"]');nn.style.borderColor='#c0392b';nn.focus();try{showToast('Please type which additive the extra price is for');}catch(e){}return;}var ak=document.getElementById('qbAck');if(ak&&!ak.checked){var w=document.getElementById('qbAckWrap');if(w){w.style.borderColor='#c0392b';w.style.background='#fdecea';w.scrollIntoView({block:'center'});}try{showToast('Please tick the check-with-supplier box first');}catch(e){}return;}ov.remove();go();};
   }
   window.copyReport=function(){if(_svBlockSim('copying the WhatsApp message'))return;ask('copy',function(){_copyOrig();try{svRecordQuote();}catch(e){}});};
   window.doPrint=function(){if(_svBlockSim('the PDF report'))return;ask('pdf',function(){_printOrig();try{svRecordQuote();}catch(e){}});};
