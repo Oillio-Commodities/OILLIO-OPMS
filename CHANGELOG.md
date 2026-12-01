@@ -5,6 +5,9 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## 1 Dec 2026 — Base oil auto-sync (no app change)
+- Added a GitHub job (`.github/workflows/oilbase.yml`) that copies the saved daily base oil from the database into a small file on the `oilbase-data` branch every 15 minutes (08:00-19:59 MY, Mon-Fri). Read-only; one tiny file; branch never grows. Lets the assistant read the saved base oil without screenshots.
+
 ## V1DEC2026H — Apical list 1 Dec 2026 (1 Dec 2026)
 - Loaded the Apical 1 Dec list (22 prices, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 1 Dec). Checked: all 22 prices match the app exactly (admin and staff).
 - Recorded as received 14:34 MY, after the 13:39 base-oil save (CP10 1,040), so no market-move adjustment is applied.

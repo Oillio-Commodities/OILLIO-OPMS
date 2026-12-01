@@ -1,0 +1,45 @@
+# Copies the saved daily base oil from Supabase into a small JSON file on the
+# "oilbase-data" branch, so it can be read without screenshots.
+# Read-only against Supabase (same public key the app already uses). One tiny file, one commit
+# (force-pushed, so the branch never grows). Runs every 15 min, 08:00-19:59 Malaysia time, Mon-Fri.
+name: Sync base oil
+on:
+  schedule:
+    - cron: '*/15 0-11 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: oilbase
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SB_URL: https://oqljeueohqyzhslceakj.supabase.co
+      SB_KEY: sb_publishable_pzlKbPZl6jjMU2f9ta7mYQ_FRXW2ama
+    steps:
+      - name: Read base oil from Supabase
+        run: |
+          set -euo pipefail
+          mkdir -p out && cd out
+          curl -fsS --max-time 30 -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" "$SB_URL/rest/v1/ref_prices?id=eq.1&select=*" > ref.json
+          curl -fsS --max-time 30 -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" "$SB_URL/rest/v1/oil_base_log?select=*&order=saved_at.desc&limit=120" > log.json
+          jq -e 'type=="array" and length>=1' ref.json > /dev/null
+          jq -e 'type=="array"' log.json > /dev/null
+          jq -n --slurpfile r ref.json --slurpfile l log.json '{ref:$r[0][0], log:$l[0]}' > oilbase.json
+      - name: Publish to oilbase-data branch (only if changed)
+        run: |
+          set -euo pipefail
+          cd out
+          REMOTE="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          mkdir ../prev && cd ../prev && git init -q
+          if git fetch -q --depth 1 "$REMOTE" oilbase-data 2>/dev/null; then git show FETCH_HEAD:oilbase.json > old.json 2>/dev/null || echo '{}' > old.json; else echo '{}' > old.json; fi
+          cd ../out
+          if [ "$(jq -S . oilbase.json | md5sum)" = "$(jq -S "del(.fetched_at)" ../prev/old.json | md5sum)" ]; then echo "No change"; exit 0; fi
+          jq --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '. + {fetched_at:$t}' oilbase.json > oilbase.stamped.json && mv oilbase.stamped.json oilbase.json
+          git init -q && git checkout -q -b oilbase-data
+          git add oilbase.json
+          git -c user.name="oilbase-bot" -c user.email="oilbase-bot@users.noreply.github.com" commit -q -m "Base oil snapshot"
+          git push -q --force "$REMOTE" oilbase-data
+          echo "Published"
