@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V1DEC2026A — Dairies: F&B Nutrition list 30 Nov 2026 (Jan'27 shipment) (1 Dec 2026)
+- F&B Nutrition updated price list (email of 30 Nov 18:38, forwarded 1 Dec; FOB Port Klang; supplier's payment / T&C terms ignored, Oillio terms apply) loaded as the current list: valid till 15 Dec 2026, Jan'27 shipment only (the email body says "Dec'26" but its subject and validity footer say Jan'27). The previous list (3 Nov, Dec'26 shipment) is kept in the price history, so "vs prev list" and the change log now show the moves.
+- 33 of 37 prices moved; 4 unchanged (SCM 1.5% 390g x 24 USA and ME 12.20, EC 10% ASEAN 22.80, Premium 5.6% 400g x 24 Other 15.00). Per carton, USD: ASEAN SCM 1.5%: 390g x 48 22.80 (+0.30), 1kg x 24 27.30 (+0.80), 2.5kg x 8 pouch 22.20 (+0.40); 1.8%: 23.40 (+0.40), 27.80 (+0.50), 23.00 (+0.70). USA SCM 1.5% 12.20 (=), 1.8% 12.60 (+0.10), 2.3% 13.40 (+0.40). Middle East (no TiO2) SCM 1.5%: 12.20 (=) / 23.20 (+0.50) / 27.30 (+1.10); 1.8%: 12.60 (+0.10) / 23.70 (+0.50) / 27.80 (+0.60); 2.3%: 13.40 (+0.40) / 26.00 (+1.80) / 30.00 (+1.80). Other markets SCM 1.5%: 390g x 24 12.10 (+0.10), x 48 23.10 (+0.60), 1kg 27.20 (+1.00), 2.5kg pouch 22.10 (+1.10), 25kg BIB 25.50 (+1.00); 1.8%: 12.50 (-0.10), 23.60 (+0.60), 27.70 (+0.50), 22.90 (+0.90), 26.30 (+1.30). Evaporated Other: EC 380g x 48 22.80 (+0.20); 3% 170g x 48 13.00 (+0.60), 400g x 48 23.00 (+0.50), 400g x 24 13.00 (+0.50); Premium 5.6% 400g x 48 28.70 (+0.50), 400g x 24 15.00 (=), 170g x 48 15.40 (+0.40, hard open), 954g x 12 HDPE bottle 16.70 (-2.30).
+- Easy-open unchanged (+0.60 x 24, +1.20 x 48, none for 1kg). MOQ 3 FCL per pack unchanged. 5.6% 170g x 48 loading now 1,020 ctn per the supplier (was 2,200 / 1,020 to be confirmed); flag text updated.
+- Tested: Dairies opens for admin and staff, banner reads "Supplier list 30 Nov 2026 ... valid till 15 Dec 2026 · Jan'27 shipment only"; list history has 4 lists (29 Sep, 15 Oct, 3 Nov, 30 Nov); every price checked against the PDF; no page errors.
+
+---
+
 ## V30NOV2026E — KLK (Pasir Gudang) Low 3MCPD & GE estimated for 30 Nov (30 Nov 2026)
 - Per Joel (20:52): KLK did not quote Low 3MCPD & GE on 30 Nov, so Low is ESTIMATED = today's regular + the average Low premium of the 24-27 Nov lists: CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141. Flexibag without heating pad (pad +10; Low CP10 / CP8 / CP6 rail and double pad keep their usual increments): Low CP10 1,161 (pad 1,167.31); Low CP8 1,172 (1,178.31); Low CP6 1,206 (1,212.31); Low RBD Palm Oil 1,153 (1,163); Low RBD Palm Stearin 1,188 (1,198). For reference the system price before this (27 Nov Low moved by base) was CP10 1,169.
 - A warning shows at the top of the KLK tab (admin and staff) while the 30 Nov list is the current one: Low prices are estimates, confirm with KLK before quoting. It disappears automatically when the next KLK list is loaded.

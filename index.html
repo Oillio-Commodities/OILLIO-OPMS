@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V30NOV2026E';
+  var _v='V1DEC2026A';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -10322,7 +10322,7 @@ window._ETG_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyYAAADmCAMAAAAX
 var MK=['ASEAN','USA','ME','OTH'];
 var MK_LBL={ASEAN:'ASEAN',USA:'USA',ME:'Middle East',OTH:'Other markets'};
 var MK_NOTE={ASEAN:'',USA:'',ME:'Middle East prices are SCM WITHOUT TiO2.',OTH:''};
-var DAIRY_INFO={id:'03NOV26',date:'3 Nov 2026',validTill:'15 Nov 2026',shipMonth:'December 2026',shipFor:"Dec'26 shipment only",origin:'FOB Port Klang, Malaysia',supplier:'F&B Nutrition',
+var DAIRY_INFO={id:'30NOV26',date:'30 Nov 2026',validTill:'15 Dec 2026',shipMonth:'January 2027',shipFor:"Jan'27 shipment only",origin:'FOB Port Klang, Malaysia',supplier:'F&B Nutrition',
   eo:{24:0.60,48:1.20},supMargin:5,minMarginLvl2:2.5};
 // type: can | pouch | bib | bottle | tin | sachet | gusset | bag.  P = FOB USD/ctn by market (null = no price from supplier yet).
 // prev = same prices on the previous list (29 Sep 2026) - used for the "change vs previous list" column.
@@ -10333,30 +10333,30 @@ var ROWS=[
  {id:'s13b',f:'scm',spec:'1.3% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{}},
  {id:'s13c',f:'scm',spec:'1.3% protein',pk:'2.5kg x 8 pouch',u:8,g:2500,c20:856,t:'pouch',P:{}},
  // SCM 1.5%
- {id:'s15z',f:'scm',spec:'1.5% protein',pk:'390g x 24',u:24,g:390,c20:2550,t:'can',P:{USA:12.20,ME:12.20,OTH:12.00},nl:1},
- {id:'s15a',f:'scm',spec:'1.5% protein',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',P:{ASEAN:22.50,ME:22.70,OTH:22.50}},
- {id:'s15b',f:'scm',spec:'1.5% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ASEAN:26.50,ME:26.20,OTH:26.20}},
- {id:'s15c',f:'scm',spec:'1.5% protein',pk:'2.5kg x 8 pouch',u:8,g:2500,c20:856,t:'pouch',P:{ASEAN:21.80,OTH:21.00}},
- {id:'s15d',f:'scm',spec:'1.5% protein',pk:'25kg x 1 BIB',u:1,g:25000,c20:768,t:'bib',P:{OTH:24.50}},
+ {id:'s15z',f:'scm',spec:'1.5% protein',pk:'390g x 24',u:24,g:390,c20:2550,t:'can',P:{USA:12.20,ME:12.20,OTH:12.10},nl:1},
+ {id:'s15a',f:'scm',spec:'1.5% protein',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',P:{ASEAN:22.80,ME:23.20,OTH:23.10}},
+ {id:'s15b',f:'scm',spec:'1.5% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ASEAN:27.30,ME:27.30,OTH:27.20}},
+ {id:'s15c',f:'scm',spec:'1.5% protein',pk:'2.5kg x 8 pouch',u:8,g:2500,c20:856,t:'pouch',P:{ASEAN:22.20,OTH:22.10}},
+ {id:'s15d',f:'scm',spec:'1.5% protein',pk:'25kg x 1 BIB',u:1,g:25000,c20:768,t:'bib',P:{OTH:25.50}},
  // SCM 1.8%
- {id:'s18z',f:'scm',spec:'1.8% protein',pk:'390g x 24',u:24,g:390,c20:2550,t:'can',P:{USA:12.50,ME:12.50,OTH:12.60},nl:1},
- {id:'s18a',f:'scm',spec:'1.8% protein',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',P:{ASEAN:23.00,ME:23.20,OTH:23.00}},
- {id:'s18b',f:'scm',spec:'1.8% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ASEAN:27.30,ME:27.20,OTH:27.20}},
- {id:'s18c',f:'scm',spec:'1.8% protein',pk:'2.5kg x 8 pouch',u:8,g:2500,c20:856,t:'pouch',P:{ASEAN:22.30,OTH:22.00}},
- {id:'s18d',f:'scm',spec:'1.8% protein',pk:'25kg x 1 BIB',u:1,g:25000,c20:768,t:'bib',P:{OTH:25.00}},
+ {id:'s18z',f:'scm',spec:'1.8% protein',pk:'390g x 24',u:24,g:390,c20:2550,t:'can',P:{USA:12.60,ME:12.60,OTH:12.50},nl:1},
+ {id:'s18a',f:'scm',spec:'1.8% protein',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',P:{ASEAN:23.40,ME:23.70,OTH:23.60}},
+ {id:'s18b',f:'scm',spec:'1.8% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ASEAN:27.80,ME:27.80,OTH:27.70}},
+ {id:'s18c',f:'scm',spec:'1.8% protein',pk:'2.5kg x 8 pouch',u:8,g:2500,c20:856,t:'pouch',P:{ASEAN:23.00,OTH:22.90}},
+ {id:'s18d',f:'scm',spec:'1.8% protein',pk:'25kg x 1 BIB',u:1,g:25000,c20:768,t:'bib',P:{OTH:26.30}},
  // SCM 2.3%
- {id:'s23z',f:'scm',spec:'2.3% protein',pk:'390g x 24',u:24,g:390,c20:2550,t:'can',P:{USA:13.00,ME:13.00}},
- {id:'s23a',f:'scm',spec:'2.3% protein',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',P:{ME:24.20}},
- {id:'s23b',f:'scm',spec:'2.3% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ME:28.20}},
+ {id:'s23z',f:'scm',spec:'2.3% protein',pk:'390g x 24',u:24,g:390,c20:2550,t:'can',P:{USA:13.40,ME:13.40}},
+ {id:'s23a',f:'scm',spec:'2.3% protein',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',P:{ME:26.00}},
+ {id:'s23b',f:'scm',spec:'2.3% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ME:30.00}},
  // Evaporated
- {id:'e10a',f:'evap',spec:'EC 10% fat / 21% total solids (with sweetness)',pk:'380g x 48',u:48,g:380,c20:1020,t:'can',P:{ASEAN:22.80,OTH:22.60}},
- {id:'e3a',f:'evap',spec:'3% protein / 8% fat / 25% solids',pk:'170g x 48',u:48,g:170,c20:2200,t:'can',P:{OTH:12.40}},
- {id:'e3b',f:'evap',spec:'3% protein / 8% fat / 25% solids',pk:'400g x 24',u:24,g:400,c20:2020,t:'can',P:{OTH:12.50}},
- {id:'e3c',f:'evap',spec:'3% protein / 8% fat / 25% solids',pk:'400g x 48',u:48,g:400,c20:1020,t:'can',P:{OTH:22.50}},
- {id:'e56a',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'170g x 48',u:48,g:170,c20:2200,t:'can',P:{OTH:15.00},flag:'Loading to be confirmed by supplier (2,200 vs 1,020)'},
+ {id:'e10a',f:'evap',spec:'EC 10% fat / 21% total solids (with sweetness)',pk:'380g x 48',u:48,g:380,c20:1020,t:'can',P:{ASEAN:22.80,OTH:22.80}},
+ {id:'e3a',f:'evap',spec:'3% protein / 8% fat / 25% solids',pk:'170g x 48',u:48,g:170,c20:2200,t:'can',P:{OTH:13.00}},
+ {id:'e3b',f:'evap',spec:'3% protein / 8% fat / 25% solids',pk:'400g x 24',u:24,g:400,c20:2020,t:'can',P:{OTH:13.00}},
+ {id:'e3c',f:'evap',spec:'3% protein / 8% fat / 25% solids',pk:'400g x 48',u:48,g:400,c20:1020,t:'can',P:{OTH:23.00}},
+ {id:'e56a',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'170g x 48',u:48,g:170,c20:1020,t:'can',P:{OTH:15.40},flag:'Hard open. Loading 1,020 ctn per supplier 30 Nov list (earlier list showed 2,200) - confirm with supplier'},
  {id:'e56b',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'400g x 24',u:24,g:400,c20:2020,t:'can',P:{OTH:15.00}},
- {id:'e56c',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'400g x 48',u:48,g:400,c20:1020,t:'can',P:{OTH:28.20}},
- {id:'e56d',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'954g x 12 HDPE bottle (hard open)',u:12,g:954,c20:1484,t:'bottle',P:{OTH:19.00}},
+ {id:'e56c',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'400g x 48',u:48,g:400,c20:1020,t:'can',P:{OTH:28.70}},
+ {id:'e56d',f:'evap',spec:'5.6% protein / 8% fat / 25-26% solids (Premium)',pk:'954g x 12 HDPE bottle (hard open)',u:12,g:954,c20:1484,t:'bottle',P:{OTH:16.70}},
  // Milk powder - no price from supplier yet
  {id:'p1',f:'pwd',spec:'Instant full cream',pk:'150 x 20g sachet',u:150,g:20,c20:2323,c40:5651,t:'sachet',P:{}},
  {id:'p2',f:'pwd',spec:'Instant full cream',pk:'48 x 250g gusset',u:48,g:250,c20:710,c40:1729,t:'gusset',P:{}},
@@ -10368,7 +10368,7 @@ var ROWS=[
 // ---- PRICE HISTORY: one entry per supplier list that is no longer current (oldest first). ----
 // DRILL for a new supplier list: (1) copy the CURRENT list's prices into HIST as a new entry (literal values), (2) update DAIRY_INFO and the P prices in ROWS.
 // The change log below is computed from consecutive lists, so every change is recorded with date, old price, new price.
-var HIST=[{id:'29SEP26',date:'29 Sep 2026',valid:"Nov'26 shipment",P:{"s15z|USA":12.2,"s15z|ME":12.2,"s15z|OTH":12,"s15a|ASEAN":22.5,"s15a|ME":22.7,"s15a|OTH":22.5,"s15b|ASEAN":26.5,"s15b|ME":26.2,"s15b|OTH":26.2,"s15c|ASEAN":21.8,"s15c|OTH":21,"s15d|OTH":24.5,"s18z|USA":12.5,"s18z|ME":12.5,"s18z|OTH":12.6,"s18a|ASEAN":23,"s18a|ME":23.2,"s18a|OTH":23,"s18b|ASEAN":27.3,"s18b|ME":27.2,"s18b|OTH":27.2,"s18c|ASEAN":22.3,"s18c|OTH":22,"s18d|OTH":25,"s23z|USA":13,"s23z|ME":13,"s23a|ME":24.2,"s23b|ME":28.2,"e10a|ASEAN":22.8,"e10a|OTH":22.6,"e3a|OTH":12.4,"e3b|OTH":12.5,"e3c|OTH":22.5,"e56a|OTH":15,"e56b|OTH":15,"e56c|OTH":28.2,"e56d|OTH":19}},{id:'15OCT26',date:'15 Oct 2026',valid:"30 Oct 2026 (Nov'26 shipment)",P:{"s15z|USA":12.2,"s15z|ME":12.2,"s15z|OTH":12,"s15a|ASEAN":22.5,"s15a|ME":22.7,"s15a|OTH":22.5,"s15b|ASEAN":26.5,"s15b|ME":26.2,"s15b|OTH":26.2,"s15c|ASEAN":21.8,"s15c|OTH":21,"s15d|OTH":24.5,"s18z|USA":12.5,"s18z|ME":12.5,"s18z|OTH":12.6,"s18a|ASEAN":23,"s18a|ME":23.2,"s18a|OTH":23,"s18b|ASEAN":27.3,"s18b|ME":27.2,"s18b|OTH":27.2,"s18c|ASEAN":22.3,"s18c|OTH":22,"s18d|OTH":25,"s23z|USA":13,"s23z|ME":13,"s23a|ME":24.2,"s23b|ME":28.2,"e10a|ASEAN":22.8,"e10a|OTH":22.6,"e3a|OTH":12.4,"e3b|OTH":12.5,"e3c|OTH":22.5,"e56a|OTH":15,"e56b|OTH":15,"e56c|OTH":28.2,"e56d|OTH":19}}];
+var HIST=[{id:'29SEP26',date:'29 Sep 2026',valid:"Nov'26 shipment",P:{"s15z|USA":12.2,"s15z|ME":12.2,"s15z|OTH":12,"s15a|ASEAN":22.5,"s15a|ME":22.7,"s15a|OTH":22.5,"s15b|ASEAN":26.5,"s15b|ME":26.2,"s15b|OTH":26.2,"s15c|ASEAN":21.8,"s15c|OTH":21,"s15d|OTH":24.5,"s18z|USA":12.5,"s18z|ME":12.5,"s18z|OTH":12.6,"s18a|ASEAN":23,"s18a|ME":23.2,"s18a|OTH":23,"s18b|ASEAN":27.3,"s18b|ME":27.2,"s18b|OTH":27.2,"s18c|ASEAN":22.3,"s18c|OTH":22,"s18d|OTH":25,"s23z|USA":13,"s23z|ME":13,"s23a|ME":24.2,"s23b|ME":28.2,"e10a|ASEAN":22.8,"e10a|OTH":22.6,"e3a|OTH":12.4,"e3b|OTH":12.5,"e3c|OTH":22.5,"e56a|OTH":15,"e56b|OTH":15,"e56c|OTH":28.2,"e56d|OTH":19}},{id:'15OCT26',date:'15 Oct 2026',valid:"30 Oct 2026 (Nov'26 shipment)",P:{"s15z|USA":12.2,"s15z|ME":12.2,"s15z|OTH":12,"s15a|ASEAN":22.5,"s15a|ME":22.7,"s15a|OTH":22.5,"s15b|ASEAN":26.5,"s15b|ME":26.2,"s15b|OTH":26.2,"s15c|ASEAN":21.8,"s15c|OTH":21,"s15d|OTH":24.5,"s18z|USA":12.5,"s18z|ME":12.5,"s18z|OTH":12.6,"s18a|ASEAN":23,"s18a|ME":23.2,"s18a|OTH":23,"s18b|ASEAN":27.3,"s18b|ME":27.2,"s18b|OTH":27.2,"s18c|ASEAN":22.3,"s18c|OTH":22,"s18d|OTH":25,"s23z|USA":13,"s23z|ME":13,"s23a|ME":24.2,"s23b|ME":28.2,"e10a|ASEAN":22.8,"e10a|OTH":22.6,"e3a|OTH":12.4,"e3b|OTH":12.5,"e3c|OTH":22.5,"e56a|OTH":15,"e56b|OTH":15,"e56c|OTH":28.2,"e56d|OTH":19}},{id:'03NOV26',date:'3 Nov 2026',valid:"15 Nov 2026 (Dec'26 shipment)",P:{"s15z|USA":12.2,"s15z|ME":12.2,"s15z|OTH":12.0,"s15a|ASEAN":22.5,"s15a|ME":22.7,"s15a|OTH":22.5,"s15b|ASEAN":26.5,"s15b|ME":26.2,"s15b|OTH":26.2,"s15c|ASEAN":21.8,"s15c|OTH":21.0,"s15d|OTH":24.5,"s18z|USA":12.5,"s18z|ME":12.5,"s18z|OTH":12.6,"s18a|ASEAN":23.0,"s18a|ME":23.2,"s18a|OTH":23.0,"s18b|ASEAN":27.3,"s18b|ME":27.2,"s18b|OTH":27.2,"s18c|ASEAN":22.3,"s18c|OTH":22.0,"s18d|OTH":25.0,"s23z|USA":13.0,"s23z|ME":13.0,"s23a|ME":24.2,"s23b|ME":28.2,"e10a|ASEAN":22.8,"e10a|OTH":22.6,"e3a|OTH":12.4,"e3b|OTH":12.5,"e3c|OTH":22.5,"e56a|OTH":15.0,"e56b|OTH":15.0,"e56c|OTH":28.2,"e56d|OTH":19.0}}];
 function curSnap(){var o={};ROWS.forEach(function(r){MK.forEach(function(k){if(r.P[k]!=null)o[r.id+'|'+k]=r.P[k];});});return o;}
 function allLists(){return HIST.concat([{id:DAIRY_INFO.id,date:DAIRY_INFO.date,valid:DAIRY_INFO.validTill,P:curSnap()}]);}
 function prevCovers(r){var L=allLists();return L.length>=2&&covers(L[L.length-2],r.f)&&covers(L[L.length-1],r.f);}
