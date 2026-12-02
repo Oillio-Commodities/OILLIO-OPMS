@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V2DEC2026B — Apical list 2 Dec 2026 (2 Dec 2026)
+- Loaded the Apical 2 Dec list (22 prices, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 2 Dec). All 22 prices match the app (admin and staff).
+- Recorded as received 14:04 MY, after the 2 Dec base-oil save (13:23 / 13:27, CP10 1,045), so no market-move adjustment. Base oil read from the automatic base-oil sync.
+- Gap vs projection (1 Dec list moved by the base oil: CP10 +5, PK stearin -25): shortenings 36/39 and 38/40 DOWN 5, 43/47 to 48/52 in line, HPS UP 5, RCNO and HCNO DOWN 10, HPKS UP 25 (Apical did not pass on the PK stearin fall), all other lines in line.
+
 ## V2DEC2026A — IOI list 1 Dec 2026 (2 Dec 2026)
 - Loaded the IOI list of 1 Dec (Jan'27 shipment, subject to reconfirmation): Flexibag CP10 1,077.50 (no pad; pad +5), CP8 1,087.50, CP6 1,167.50 USD/MT, and 8 packed SKUs per unit (e.g. 20L White Jerry Can 21.10 / 21.30 / 22.70; 20KG BIB 22.10 / 22.30).
 - Applied at the 1 Dec base oil (CP10 1,040), as instructed, so no market-move adjustment. All 27 prices checked against the app (admin and staff).
