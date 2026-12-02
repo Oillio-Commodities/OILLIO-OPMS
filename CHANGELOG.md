@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## KLK Alami 23 Nov list re-checked against the original sheet (2 Dec 2026) - no app change
+- Joel re-sent the 23 Nov KLK Alami sheet. All 92 prices in the app match it exactly (only the order of the five RBD Palm Oil 36-39 rows differs on the sheet, values identical). Nothing to correct, no version change.
+- Matched against the 23 Nov base oil (CP10 1,030, Stearin 985, PFAD 925) and against the other KLK Alami lists. CP6, CP10, RBD Palm Oil 36-39, Vegetable Ghee, Butter Oil Substitute and Shortening 36-39 / 33-36 sit at the same premium over base as on 27 Nov, 30 Nov and 2 Dec (within about 5 USD/MT). Butter Oil Substitute is normal (an earlier audit note calling it out of line was wrong).
+- Out of line, as printed by KLK on 23 Nov (compared with CP10 Flexibag of the same list, which does not depend on the base oil): RBD Palm Stearin about +112 USD/MT, PFAD about +165, Shortening 52-56 about +108, 46-48 about +64, 42-46 about +42, 48-52 and 40-42 about +20, Margarine All Purpose about +20, Pastry about +30. The same day's KLK Pasir Gudang quote had Stearin at CP10 minus 47, so the Alami stearin / PFAD / stearin-based shortening prices looked high at source. KLK's 27 Nov list returned to the usual spread. Quotes made 23-26 Nov on these SKUs followed KLK's printed prices.
+- Correction of my 23 Nov load note: stearin and PFAD at base + about 150 is NOT a normal premium (27 Nov: about +45 for stearin flexibag, PFAD about -15).
+
 ## V2DEC2026D — January shipment notice for KLK Alami (2 Dec 2026)
 - KLK Alami list of 2 Dec is for **January 2027 shipment** (confirmed by Joel). Shown as an amber note at the top of the KLK Alami tab and as a **Shipment check** box at the top of the quotation confirm screen (before Copy message / Save PDF) for any quote containing KLK Alami items. Shows only while the 2 Dec list is current; the next KLK Alami list removes it.
 - Audit of loaded lists: KLK Alami (19, 23, 27, 30 Nov and 2 Dec) and Apical (25 Nov to 2 Dec) checked for swapped or mistyped rows. Found: KLK Alami 23 Nov list has unusual Shortening and Butter Oil Substitute prices (could not be verified, original image no longer available). 2 Dec list heating pad / rail / double pad add-ons are 6.25 / 7.95 / 12.50 as printed by KLK (earlier lists 6.31 / 8.03 / 12.62).
