@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V2DEC2026C — KLK Alami list 2 Dec 2026 + fix (2 Dec 2026)
+- Loaded the KLK Alami 2 Dec list (92 prices, Port Klang, FOB per MT as printed). All 92 match the app (admin and staff). Recorded as received about 19:53 MY, after the 2 Dec base-oil save (CP10 1,045), so no market-move adjustment.
+- The whole list is UP about 34 USD/MT vs the system projection (stearin +47, PFAD +32): a uniform step, which suggests KLK has moved to the next shipment month. The list does not state the shipment month: to be confirmed with Joel.
+- FIX (my earlier error): in the 27 Nov and 30 Nov KLK Alami loads, the five RBD Palm Oil 36-39 rows (Flexibag, heating pad, rail, double pad and 20kg carton) were loaded in the wrong order, so each price sat on the wrong packing (e.g. the carton price was on Flexibag). Corrected both lists. The 2 Dec list has them right. Only these five rows were affected; the 19 and 23 Nov lists were already correct.
+
 ## V2DEC2026B — Apical list 2 Dec 2026 (2 Dec 2026)
 - Loaded the Apical 2 Dec list (22 prices, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 2 Dec). All 22 prices match the app (admin and staff).
 - Recorded as received 14:04 MY, after the 2 Dec base-oil save (13:23 / 13:27, CP10 1,045), so no market-move adjustment. Base oil read from the automatic base-oil sync.
