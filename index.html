@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V2DEC2026C';
+  var _v='V2DEC2026D';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -10144,7 +10144,9 @@ function _svQTime(L){if(!L||!L.at)return '';try{return new Date(L.at).toLocaleTi
 /* one line on the supplier tab, for everyone (staff: no base-oil figures) */
 /* standing supplier notes shown at the top of a supplier tab (everyone) - edit the text here when the supplier's requirement changes */
 var SUP_NOTES={klkpg:'<b>MOQ (KLK requirement, per 1 Dec list):</b> regular flexibag (CP10 / CP8 / CP6 / RBD Palm Oil / RBD Palm Stearin) <b>5 FCL</b>; Low 3MCPD &amp; GE flexibag <b>10 FCL</b>. Dec-26 shipment, 20ft, FOB Pasir Gudang.'};
-function _svSupNote(sup){var t=SUP_NOTES[sup];if(sup==='klkpg'&&SUP_LISTS.klkpg&&SUP_LISTS.klkpg.id==='30NOV26')t=(t||'')+'<br><b style="color:#b45309">&#9888; Low 3MCPD &amp; GE prices of 30 Nov are ESTIMATES &mdash; KLK did not quote them today. Estimate = today\'s regular price + the recent average Low premium (CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141). Please confirm with KLK before quoting.</b>';return t?'<div style="margin-bottom:8px;padding:6px 10px;border-radius:7px;font-size:.72rem;background:#eef4fb;color:#234;border:1.5px solid #b9d0ea">&#128204; '+t+'</div>':'';}
+var SUP_SHIP={klk:{id:'02DEC26',txt:'KLK Alami list of 2 Dec is for <b>JANUARY 2027 shipment</b> (about 34 USD/MT above the Dec-shipment list of 30 Nov).'}};
+function _svShipTxt(sup){var x=SUP_SHIP[sup];return (x&&SUP_LISTS[sup]&&SUP_LISTS[sup].id===x.id)?x.txt:'';}
+function _svSupNote(sup){var t=SUP_NOTES[sup];var _sh=_svShipTxt(sup);if(_sh)t=(t?t+'<br>':'')+'<b style="color:#b45309">&#9888; '+_sh+'</b>';if(sup==='klkpg'&&SUP_LISTS.klkpg&&SUP_LISTS.klkpg.id==='30NOV26')t=(t||'')+'<br><b style="color:#b45309">&#9888; Low 3MCPD &amp; GE prices of 30 Nov are ESTIMATES &mdash; KLK did not quote them today. Estimate = today\'s regular price + the recent average Low premium (CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141). Please confirm with KLK before quoting.</b>';return t?'<div style="margin-bottom:8px;padding:6px 10px;border-radius:7px;font-size:.72rem;background:#eef4fb;color:#234;border:1.5px solid #b9d0ea">&#128204; '+t+'</div>':'';}
 function _svQBanner(sup){var a=_svQActive(sup);if(!a)return '';var up=a.d>0,ad=_l90Num(Math.abs(a.d));
   var tx=window.IS_ADMIN
     ?'&#9888; <b>Market moved since '+a.name+' quoted</b> (CP10 '+_l90Num(a.q)+' &rarr; '+_l90Num(a.cur)+'). '+(up?'Prices shown are <b>+'+ad+'</b> above the supplier quote.':'Prices shown follow the base oil down but never below the supplier quote.')
@@ -10421,6 +10423,10 @@ function setSupplierUser(s){
     });
     return h+'<div id="cfmAddWarn" style="display:none;margin-top:6px;font-size:.74rem;font-weight:700;color:#c0392b"></div></div>';
   }
+  function shipBox(){
+    var seen={},tx=[];QITEMS.forEach(function(it){var t=it.supplier&&_svShipTxt(it.supplier);if(t&&!seen[it.supplier]){seen[it.supplier]=1;tx.push(t);}});
+    return tx.length?'<div style="margin-bottom:12px;padding:8px 10px;border-radius:8px;font-size:.8rem;background:#fff4e0;color:#7a4a00;border:2px solid #f0a030">&#9888; <b>Shipment check:</b> '+tx.join('<br>')+' Make sure the delivery period on this quotation says the same.</div>':'';
+  }
   function xBad(){var b=[];QITEMS.forEach(function(it,i){if(_xMt(it)>0&&!String(it.xName||'').trim())b.push(i);});return b;}
   function ask(kind,go){
     if(!QITEMS||!QITEMS.length){go();return;}
@@ -10428,7 +10434,7 @@ function setSupplierUser(s){
     var ov=document.createElement('div');ov.id='cfmOv';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px';
     var label=kind==='copy'?'Copy message':'Save PDF';
     var _body=build(kind),_bad=(window._cfmMissing||[]).length>0||(window._cfmOutdated||[]).length>0;
-    ov.innerHTML='<div style="background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.4)"><div style="padding:14px 18px;border-bottom:1px solid #ddd;font-weight:800;color:#1a6b1a;font-size:1rem">&#9888; Please confirm before you proceed</div><div style="padding:14px 18px;overflow:auto;flex:1">'+addBox()+'<div id="cfmBody">'+_body+'</div><div style="margin-top:10px;font-size:.74rem;color:#555">Check the product name, packaging, margin, prices, port/country and delivery period. If anything is wrong, go back and change it first.</div></div><div style="padding:12px 18px;border-top:1px solid #ddd;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button id="cfmBack" style="background:#fff;color:#c0392b;border:2px solid #c0392b;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">&#8592; No, go back</button><button id="cfmOk" style="background:'+(_bad?'#b45309':'#1a6b1a')+';color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">'+(_bad?'&#9888; Proceed anyway &amp; ':'&#10003; Yes, confirm &amp; ')+label+'</button></div></div>';
+    ov.innerHTML='<div style="background:#fff;border-radius:12px;max-width:900px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.4)"><div style="padding:14px 18px;border-bottom:1px solid #ddd;font-weight:800;color:#1a6b1a;font-size:1rem">&#9888; Please confirm before you proceed</div><div style="padding:14px 18px;overflow:auto;flex:1">'+shipBox()+addBox()+'<div id="cfmBody">'+_body+'</div><div style="margin-top:10px;font-size:.74rem;color:#555">Check the product name, packaging, margin, prices, port/country and delivery period. If anything is wrong, go back and change it first.</div></div><div style="padding:12px 18px;border-top:1px solid #ddd;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button id="cfmBack" style="background:#fff;color:#c0392b;border:2px solid #c0392b;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">&#8592; No, go back</button><button id="cfmOk" style="background:'+(_bad?'#b45309':'#1a6b1a')+';color:#fff;border:none;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer">'+(_bad?'&#9888; Proceed anyway &amp; ':'&#10003; Yes, confirm &amp; ')+label+'</button></div></div>';
     document.body.appendChild(ov);
     function syncAdd(){
       Array.prototype.forEach.call(ov.querySelectorAll('.cfmXn'),function(n){var it=QITEMS[+n.getAttribute('data-i')];if(it)it.xName=(n.value||'').trim();});

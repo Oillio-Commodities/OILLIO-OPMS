@@ -5,6 +5,10 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V2DEC2026D — January shipment notice for KLK Alami (2 Dec 2026)
+- KLK Alami list of 2 Dec is for **January 2027 shipment** (confirmed by Joel). Shown as an amber note at the top of the KLK Alami tab and as a **Shipment check** box at the top of the quotation confirm screen (before Copy message / Save PDF) for any quote containing KLK Alami items. Shows only while the 2 Dec list is current; the next KLK Alami list removes it.
+- Audit of loaded lists: KLK Alami (19, 23, 27, 30 Nov and 2 Dec) and Apical (25 Nov to 2 Dec) checked for swapped or mistyped rows. Found: KLK Alami 23 Nov list has unusual Shortening and Butter Oil Substitute prices (could not be verified, original image no longer available). 2 Dec list heating pad / rail / double pad add-ons are 6.25 / 7.95 / 12.50 as printed by KLK (earlier lists 6.31 / 8.03 / 12.62).
+
 ## V2DEC2026C — KLK Alami list 2 Dec 2026 + fix (2 Dec 2026)
 - Loaded the KLK Alami 2 Dec list (92 prices, Port Klang, FOB per MT as printed). All 92 match the app (admin and staff). Recorded as received about 19:53 MY, after the 2 Dec base-oil save (CP10 1,045), so no market-move adjustment.
 - The whole list is UP about 34 USD/MT vs the system projection (stearin +47, PFAD +32): a uniform step, which suggests KLK has moved to the next shipment month. The list does not state the shipment month: to be confirmed with Joel.
