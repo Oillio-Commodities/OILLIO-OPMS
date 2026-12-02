@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V2DEC2026A — IOI list 1 Dec 2026 (2 Dec 2026)
+- Loaded the IOI list of 1 Dec (Jan'27 shipment, subject to reconfirmation): Flexibag CP10 1,077.50 (no pad; pad +5), CP8 1,087.50, CP6 1,167.50 USD/MT, and 8 packed SKUs per unit (e.g. 20L White Jerry Can 21.10 / 21.30 / 22.70; 20KG BIB 22.10 / 22.30).
+- Applied at the 1 Dec base oil (CP10 1,040), as instructed, so no market-move adjustment. All 27 prices checked against the app (admin and staff).
+- Gap vs projection (30 Nov list moved by the base oil, CP10 1,045 to 1,040 = -5): IOI is DOWN about 2.5 USD/MT on average (0.6 to 4.3 on packed SKUs, 2.5 on Flexibag).
+
 ## V1DEC2026J — Wing Agro list 1 Dec 2026 (1 Dec 2026)
 - Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,160/MT (was 1,150 on 24 Nov). 25L follows; CP8 1,175; Low MCPD & GE CP10 1,200; Low MCPD & GE CP8 1,215 (20L and 25L), using the same rules as before.
 - Recorded as received 15:38 MY, after the 13:39 base-oil save (CP10 1,040): no market-move adjustment.
