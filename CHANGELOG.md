@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V3DEC2026A — Apical 3 Dec 2026 list (3 Dec 2026)
+- Apical list of 3 Dec 2026 (22 SKUs, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 3 Dec; supplier terms ignored) loaded as the current list (id 03DEC26). Screenshot 13:54 MY, after the 13:37 base-oil save, so the list is applied at the saved base oil and no market move is added (no staff prompt). The 2 Dec list is kept in the file for reference.
+- Base oil used (saved 3 Dec 13:37, read from the sync): CP10 1,040, Stearin 990, PFAD 935, PK Olein 1,730, PK Oil 1,940, PK Stearin 2,670, Coconut 2,095.
+- Gap vs projection (2 Dec price moved by the base oil since 2 Dec: CP10 -5, Stearin -5, PFAD -15, PK Olein +50, PK Oil +50, PK Stearin +20, Coconut -10), USD/MT: all five Shortenings UP 20; Low GE & 3MCPD Shortenings (all five lines) UP 20; Jerry Can CP10 UP 15 and CP8 UP 15; Spread Fat UP 15; HPS Flakes 20ft UP 20, 40ft UP 20; HCNO UP 10; RCNO DOWN 50; HPKS DOWN 20; HPKO 38/40 DOWN 50 and 40/42 DOWN 50; HPL DOWN 50; CBR DOWN 45. The PK-linked lines are down because the PK base oils rose 50 while Apical's prices did not move.
+- Check: at the 2 Dec base oil the system reproduced all 22 prices of the 2 Dec list exactly before applying today's moves. At 3 Dec base oil all 22 new prices match the list (admin and staff logins, no errors).
+- Staff / users will now see the new Apical prices; they must press Save & Log Reference after Joel loads (Joel: hard-refresh, then Save & Log Reference on the Apical tab).
+
 ## KLK Alami 23 Nov list re-checked against the original sheet (2 Dec 2026) - no app change
 - Joel re-sent the 23 Nov KLK Alami sheet. All 92 prices in the app match it exactly (only the order of the five RBD Palm Oil 36-39 rows differs on the sheet, values identical). Nothing to correct, no version change.
 - Matched against the 23 Nov base oil (CP10 1,030, Stearin 985, PFAD 925) and against the other KLK Alami lists. CP6, CP10, RBD Palm Oil 36-39, Vegetable Ghee, Butter Oil Substitute and Shortening 36-39 / 33-36 sit at the same premium over base as on 27 Nov, 30 Nov and 2 Dec (within about 5 USD/MT). Butter Oil Substitute is normal (an earlier audit note calling it out of line was wrong).
