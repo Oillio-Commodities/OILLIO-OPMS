@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V3DEC2026B — Shipment period shown for every supplier (3 Dec 2026)
+- Every supplier tab now starts with an amber **SHIPMENT PERIOD** banner, and the screen before a quote is copied or saved as PDF has a **Shipment period check** box listing the period of each supplier in the quote. Visible to all users (admin, staff).
+- Periods recorded: Apical ETD FEBRUARY 2027 (FOB Jakarta / Port Klang); KLK Alami JANUARY 2027; IOI JANUARY 2027 (supplier says subject to reconfirmation); KLK (Pasir Gudang) DECEMBER 2026 and FGV DECEMBER 2026 (both assumed from their last recorded lists, to be confirmed by Joel); Wing Agro TBA (per Joel, shown in red).
+- If a quote mixes suppliers with different periods, the confirm screen adds a red warning to make clear which item ships when.
+- When a newer supplier list is loaded without the period being re-confirmed, the banner turns red and says the period was recorded for the previous list, so a stale month is never shown as current. The period is updated with every list load.
+- Replaces the KLK-only note of V2DEC2026D (same wording kept for KLK Alami). Able Perfect has no banner. The Dairies tab keeps its own Jan'27 banner.
+- Tested: all tabs and the confirm screen for admin and staff, phone width, no errors.
+
 ## V3DEC2026A — Apical 3 Dec 2026 list (3 Dec 2026)
 - Apical list of 3 Dec 2026 (22 SKUs, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 3 Dec; supplier terms ignored) loaded as the current list (id 03DEC26). Screenshot 13:54 MY, after the 13:37 base-oil save, so the list is applied at the saved base oil and no market move is added (no staff prompt). The 2 Dec list is kept in the file for reference.
 - Base oil used (saved 3 Dec 13:37, read from the sync): CP10 1,040, Stearin 990, PFAD 935, PK Olein 1,730, PK Oil 1,940, PK Stearin 2,670, Coconut 2,095.
