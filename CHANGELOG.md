@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V3DEC2026D — Wing Agro list 3 Dec 2026, January shipment (3 Dec 2026)
+- Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,170/MT (was 1,160 on 1 Dec). 25L follows; CP8 1,185; Low MCPD & GE CP10 1,210; Low MCPD & GE CP8 1,225 (20L and 25L), same rules as before.
+- Gap vs projection: base oil CP10 was 1,040 on 1 Dec and is 1,040 now (no move), so the projection was 1,160 and the quote is UP 10 USD/MT.
+- Delivery period set to JANUARY 2027 (was TBA), shown in the Wing Agro tab banner and the confirm screen.
+- Recorded as received 16:40 MY, after the last base-oil save (3 Dec 14:16, CP10 1,040): no market-move adjustment.
+- Tested: all 8 rows match the list; admin and staff, no page errors.
+
 ## V3DEC2026C — Able Perfect shipment period (3 Dec 2026)
 - Able Perfect now has the same SHIPMENT PERIOD banner (tab and confirm screen): **DECEMBER 2026** (per Joel). Update it when the period changes. (V3DEC2026B had no entry for Able Perfect because the period was not known.)
 
