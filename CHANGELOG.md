@@ -5,6 +5,9 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V3DEC2026C — Able Perfect shipment period (3 Dec 2026)
+- Able Perfect now has the same SHIPMENT PERIOD banner (tab and confirm screen): **DECEMBER 2026** (per Joel). Update it when the period changes. (V3DEC2026B had no entry for Able Perfect because the period was not known.)
+
 ## V3DEC2026B — Shipment period shown for every supplier (3 Dec 2026)
 - Every supplier tab now starts with an amber **SHIPMENT PERIOD** banner, and the screen before a quote is copied or saved as PDF has a **Shipment period check** box listing the period of each supplier in the quote. Visible to all users (admin, staff).
 - Periods recorded: Apical ETD FEBRUARY 2027 (FOB Jakarta / Port Klang); KLK Alami JANUARY 2027; IOI JANUARY 2027 (supplier says subject to reconfirmation); KLK (Pasir Gudang) DECEMBER 2026 and FGV DECEMBER 2026 (both assumed from their last recorded lists, to be confirmed by Joel); Wing Agro TBA (per Joel, shown in red).
