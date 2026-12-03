@@ -5,6 +5,16 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V3DEC2026F — KLK (Pasir Gudang) lists 3 Dec 2026: standard Jan-27, Low 3MCPD & GE Dec-26 (3 Dec 2026)
+- Two KLK lists, both valid till 9pm 3 Dec (supplier terms ignored). **Standard** (MOQ 5 FCL, shipment JAN-27): CP10 1,105 / CP8 1,125 / CP6 1,165 / RBD Palm Oil 1,100 / RBD Palm Stearin 1,060. **Low 3MCPD & GE** (MOQ 10 FCL, shipment DEC-26): CP10 1,178 / CP8 1,188 / CP6 1,218 / RBD Palm Oil 1,168 / RBD Palm Stearin 1,200. FOB Pasir Gudang, 20ft.
+- Gap vs projection (1 Dec list moved by the base oil since 1 Dec: CP10 and RBD Palm Oil no move, Stearin -5), USD/MT: standard CP10 UP 19, CP8 UP 20, CP6 UP 19, RBD Palm Oil UP 19, Stearin UP 25; Low CP10 / CP8 / CP6 / RBD Palm Oil each UP 23, Low Stearin UP 24. Part of the standard rise is the move from Dec to Jan shipment.
+- KLK quoted only the plain flexibag. The heating pad / heating rail / double pad rows are derived with the add-ons of the 1 Dec list (standard and Low Stearin / Oil +10; Low CP10 / CP8 / CP6: pad +6.31, rail +8.03, double +12.62). A note on the tab says so.
+- The standard items are renamed from "(FOB PG DEC 26)" to "**(FOB PG JAN 27)**" because their quote is now January shipment (Low Stearin / Low Oil keep "DEC 26"). Customer profiles saved with the old names still load (name alias). Saved premiums are by id, so they are not affected.
+- MOQ is now set on every KLK Pasir Gudang row from the sheet: standard 5 FCL, Low 10 FCL (before only some Low rows had it). Adding a product to a quote starts at the MOQ.
+- Shipment banner (tab and confirm screen) shows JANUARY 2027 for standard items and DECEMBER 2026 for Low 3MCPD & GE items; a quote with both gets the mixed-period warning.
+- Recorded as received 20:45 MY (when Joel sent it), after the last base-oil save (3 Dec 16:48, CP10 1,040): no market-move adjustment.
+- Tested: all 26 rows match the list, admin and staff, no page errors.
+
 ## V3DEC2026E — IOI list 3 Dec 2026 (3 Dec 2026)
 - IOI "current price" e-mail of 3 Dec (16:40 MY), FOB, **Jan'27 shipment, subject to IOI reconfirmation**; supplier terms ignored. Flexibag (no heating pad) CP10 1,080 / CP8 1,090 / CP6 1,170 USD/MT (was 1,077.5 / 1,087.5 / 1,167.5), heating pad +5. Per-unit prices (CP10 / CP8 / CP6): 20L White JC 21.15 / 21.30 / 22.75; 5L White JC (x4 carton) 22.10 / 22.30 / 23.75; 25L Yellow JC 25.80 / 26.05 / 27.85; 20L Yellow JC 20.70 / 20.90 / 22.35; 20L Green JC 20.95 / 21.10; 18L Yellow JC 18.85 / 19.00; 5L x 4 PET 21.45 / 21.60 / 23.05; 20kg BIB 22.15 / 22.35. 27 prices.
 - Gap vs projection: the base oil CP10 was 1,040 on 1 Dec (when the previous IOI list was applied) and is 1,040 now, so the projection equals the previous list: every price is UP about 2.2 to 3.1 USD/MT (each unit price rose 0.05, flexibags 2.50). One exception: 20L White JC CP8 is unchanged at 21.30 (IOI raised CP10 to 21.15, so the CP8 premium on this one SKU is 0.15 instead of the usual 0.20).
