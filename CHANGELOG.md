@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V3DEC2026E — IOI list 3 Dec 2026 (3 Dec 2026)
+- IOI "current price" e-mail of 3 Dec (16:40 MY), FOB, **Jan'27 shipment, subject to IOI reconfirmation**; supplier terms ignored. Flexibag (no heating pad) CP10 1,080 / CP8 1,090 / CP6 1,170 USD/MT (was 1,077.5 / 1,087.5 / 1,167.5), heating pad +5. Per-unit prices (CP10 / CP8 / CP6): 20L White JC 21.15 / 21.30 / 22.75; 5L White JC (x4 carton) 22.10 / 22.30 / 23.75; 25L Yellow JC 25.80 / 26.05 / 27.85; 20L Yellow JC 20.70 / 20.90 / 22.35; 20L Green JC 20.95 / 21.10; 18L Yellow JC 18.85 / 19.00; 5L x 4 PET 21.45 / 21.60 / 23.05; 20kg BIB 22.15 / 22.35. 27 prices.
+- Gap vs projection: the base oil CP10 was 1,040 on 1 Dec (when the previous IOI list was applied) and is 1,040 now, so the projection equals the previous list: every price is UP about 2.2 to 3.1 USD/MT (each unit price rose 0.05, flexibags 2.50). One exception: 20L White JC CP8 is unchanged at 21.30 (IOI raised CP10 to 21.15, so the CP8 premium on this one SKU is 0.15 instead of the usual 0.20).
+- Recorded as received 16:40 MY, after the last base-oil save (3 Dec 14:16, CP10 1,040): no market-move adjustment, no staff prompt. The tab banner and confirm screen show JANUARY 2027.
+- Tested: all 27 rows match the list, admin and staff, no page errors.
+
 ## V3DEC2026D — Wing Agro list 3 Dec 2026, January shipment (3 Dec 2026)
 - Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,170/MT (was 1,160 on 1 Dec). 25L follows; CP8 1,185; Low MCPD & GE CP10 1,210; Low MCPD & GE CP8 1,225 (20L and 25L), same rules as before.
 - Gap vs projection: base oil CP10 was 1,040 on 1 Dec and is 1,040 now (no move), so the projection was 1,160 and the quote is UP 10 USD/MT.

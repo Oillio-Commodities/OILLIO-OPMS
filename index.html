@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V3DEC2026D';
+  var _v='V3DEC2026E';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -8343,8 +8343,8 @@ function waRows(){
 // IOI quotes: Flexibag in USD/MT (CP10 w/o heating pad 1,100, 21.5 MT per container; with heating pad +5) and every packed SKU in USD PER UNIT (jerry can / carton / BIB).
 // Unit price -> USD/MT = unit price / net kg per unit x 1000 (e.g. 20L yellow jerry can 21.05 / 18 kg x 1000 = 1,169.44/MT). CP8 = CP10 + 10/MT and CP6 = CP10 + 90/MT for every SKU.
 // On each new IOI list: update IOI_CP10_LIST (Flexibag, USD/MT) and the CP10 unit prices in IOI_UNIT.
-var IOI_CP10_LIST=1077.5,IOI_CP8_ADD=10,IOI_CP6_ADD=90,IOI_HEAT_ADD=5;
-var IOI_UNIT={'20L WHITE JERRY CAN':[21.10,18.0,21.30,22.70],'5L X 4 WHITE JERRY CANS PER CARTON':[22.05,18.0,22.25,23.70],'25L YELLOW JERRY CAN':[25.75,22.5,26.00,27.80],'20L YELLOW JERRY CAN':[20.65,18.0,20.85,22.30],'20L GREEN JERRY CAN':[20.90,18.0,21.05,null],'18L YELLOW JERRY CAN':[18.80,16.2,18.95,null],'5L X 4 PET BOTTLES PER CARTON':[21.40,18.0,21.55,23.00],'20KG BIB':[22.10,20.0,22.30,null]}; // [CP10, net kg, CP8, CP6] USD per unit - IOI list 30 Nov 2026 (earlier lists in CHANGELOG)
+var IOI_CP10_LIST=1080,IOI_CP8_ADD=10,IOI_CP6_ADD=90,IOI_HEAT_ADD=5;
+var IOI_UNIT={'20L WHITE JERRY CAN':[21.15,18.0,21.30,22.75],'5L X 4 WHITE JERRY CANS PER CARTON':[22.10,18.0,22.30,23.75],'25L YELLOW JERRY CAN':[25.80,22.5,26.05,27.85],'20L YELLOW JERRY CAN':[20.70,18.0,20.90,22.35],'20L GREEN JERRY CAN':[20.95,18.0,21.10,null],'18L YELLOW JERRY CAN':[18.85,16.2,19.00,null],'5L X 4 PET BOTTLES PER CARTON':[21.45,18.0,21.60,23.05],'20KG BIB':[22.15,20.0,22.35,null]}; // [CP10, net kg, CP8, CP6] USD per unit - IOI list 3 Dec 2026, Jan'27 shipment, subject to IOI reconfirmation (earlier lists in CHANGELOG)
 var IOI_NO_CP6={'20L GREEN JERRY CAN':1,'18L YELLOW JERRY CAN':1,'20KG BIB':1};
 // FGV list of 19 Nov 2026 (FOB Pasir Gudang, Dec 2026 shipment, validity 11pm 19 Nov). Quoted in USD PER UNIT: [CP10 unit, net kg, CP8 unit].
 // Base oil on 19 Nov (Malaysia CP10) = 1,045: the list is applied at THAT base oil, so today's price = quote moved by the base oil since.
@@ -8406,7 +8406,7 @@ var SUP_LISTS={
   klkpg:{id:'01DEC26',day:'2026-12-01',at:'2026-12-01T15:07:00+08:00',label:'1 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_23NOV26,name:'KLK'},
   apical:{id:'03DEC26',day:'2026-12-03',label:'3 Dec 2026',uplift:0,at:'2026-12-03T13:54:00+08:00',rows:APC_LIST_03DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
-  ioi:{id:'01DEC26',day:'2026-12-01',base:1040,label:'1 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 1 Dec list (Jan'27 shipment, subject to reconfirmation), applied at 1 Dec base oil CP10 1,040 per Joel
+  ioi:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T16:40:00+08:00',label:'3 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
 
   fgv:{id:'19NOV26',day:'2026-11-19',label:'19 Nov 2026',uplift:0,base:FGV_LIST_BASE,rows:fgvRows(),name:'FGV'},
   wingagro:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T16:40:00+08:00',label:'3 Dec 2026',uplift:0,partial:true,rows:waRows(),name:'Wing Agro'}
@@ -10176,7 +10176,7 @@ var SUP_SHIP={
   apical:{nm:'Apical',id:'03DEC26',per:'ETD FEBRUARY 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'02DEC26',per:'JANUARY 2027',extra:'The 2 Dec list is about 34 USD/MT above the Dec-shipment list of 30 Nov.'},
   klkpg:{nm:'KLK (Pasir Gudang)',id:'01DEC26',per:'DECEMBER 2026',extra:'FOB Pasir Gudang, 20ft.'},
-  ioi:{nm:'IOI',id:'01DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
+  ioi:{nm:'IOI',id:'03DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
   abp:{nm:'Able Perfect',id:null,per:'DECEMBER 2026',extra:''},
   wingagro:{nm:'Wing Agro',id:'03DEC26',per:'JANUARY 2027',extra:''},
   fgv:{nm:'FGV',id:'19NOV26',per:'DECEMBER 2026',extra:''}
