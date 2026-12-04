@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V4DEC2026B — Wing Agro list 4 Dec 2026 (4 Dec 2026)
+- Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,155/MT (was 1,170 on 3 Dec). 25L follows; CP8, Low MCPD & GE CP10 and CP8 follow by the same rules as before.
+- Gap vs projection: base oil CP10 was 1,040 on 3 Dec and is 1,040 now (no move), so the projection was 1,170 and the quote is DOWN 15 USD/MT.
+- Delivery period kept at JANUARY 2027 (Joel's advice of 3 Dec; the 4 Dec message did not mention it, so it is assumed unchanged).
+- Recorded as received 15:07 MY, after the last base-oil save (4 Dec 14:17, CP10 1,040): no market-move adjustment, no staff prompt.
+- Tested: all 8 rows match the list; admin and staff, no page errors.
+
 ## V4DEC2026A — Apical list 4 Dec 2026 (4 Dec 2026)
 - Apical list of 4 Dec (22 SKUs, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 4 Dec; supplier terms ignored) loaded as the current list (id 04DEC26). Shipment banner stays ETD FEBRUARY 2027.
 - Base oil saved 4 Dec 14:17 (matches Joel's screenshot): CP10 1,040, Stearin 990, PFAD 935, PK Olein 1,715, PK Oil 1,925, PK Stearin 2,650, Coconut 2,095. Moves vs 3 Dec: PK Olein -15, PK Oil -15, PK Stearin -20; the rest unchanged.
