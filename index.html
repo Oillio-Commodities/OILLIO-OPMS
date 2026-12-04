@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V3DEC2026F';
+  var _v='V4DEC2026A';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -8192,6 +8192,32 @@ var APC_LIST_27NOV26=[
   ['LOW GE & MCPDE 20kg Shortening 46/48','20kg carton',1165], // supplier's 43/48 line covers 46/48
   ['LOW GE & MCPDE 20kg Shortening 48/52','20kg carton',1165]
 ];
+/* Apical 4 Dec 2026 list, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 4 Dec; screenshot 14:15 MY, i.e. before the 14:17 base-oil save (CP10 unchanged at 1,040, so no market move). Low GE & 3MCPD 43/48 line also stands for 46/48 */
+var APC_LIST_04DEC26=[
+  ['20kg Shortening 36/39','20kg carton',1135],
+  ['20kg Shortening 38/40 & 40/42','20kg carton',1135],
+  ['20kg Shortening 43/47','20kg carton',1135],
+  ['20kg Shortening 46/48','20kg carton',1130],
+  ['20kg Shortening 48/52','20kg carton',1115],
+  ['18kg BIB Spread Fat','18kg BIB',1290],
+  ['18kg RCNO','18kg BIB',2090],
+  ['20kg HCNO','20kg carton',2155],
+  ['HPS Flakes','25kg polywoven bag',1200],
+  ['HPS Flakes','25kg polywoven bag - 40ft FCL (960 bags)',1215],
+  ['20L Yellow Jerry Can \u2013 CP10','20L Jerry Can',1330],
+  ['20L Yellow Jerry Can \u2013 CP8','20L Jerry Can',1340],
+  ['20kg Hpks 33.5/35.5','20kg carton',2555],
+  ['20kg Hpko 38/40','20kg carton',2055],
+  ['20kg Hpko 40/42','20kg carton',2060],
+  ['20kg Hpkl 41/43','20kg carton',1935],
+  ['20kg CBR 37/40','20kg carton',1865],
+  ['LOW GE & MCPDE 20kg Shortening 36/39','20kg carton',1160],
+  ['LOW GE & MCPDE 20kg Shortening 38/40 & 40/42','20kg carton',1165],
+  ['LOW GE & MCPDE 20kg Shortening 43/48','20kg carton',1170],
+  ['LOW GE & MCPDE 20kg Shortening 46/48','20kg carton',1170],
+  ['LOW GE & MCPDE 20kg Shortening 48/52','20kg carton',1170]
+];
+
 /* Apical 3 Dec 2026 list, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 3 Dec; screenshot 13:54 MY, after the 13:37 base-oil save (CP10 1,040). Low GE & 3MCPD 43/48 line also stands for 46/48; the 2 Dec list below is kept for reference */
 var APC_LIST_03DEC26=[
   ['20kg Shortening 36/39','20kg carton',1145],
@@ -8407,7 +8433,7 @@ var KLKPG_LIST_23NOV26=[
 var SUP_LISTS={
   klk:{id:'02DEC26',day:'2026-12-02',at:'2026-12-02T19:53:00+08:00',label:'2 Dec 2026',uplift:0,rows:KLK_LIST_02DEC26,name:'KLK Alami'},
   klkpg:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T20:45:00+08:00',label:'3 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_23NOV26,name:'KLK'},
-  apical:{id:'03DEC26',day:'2026-12-03',label:'3 Dec 2026',uplift:0,at:'2026-12-03T13:54:00+08:00',rows:APC_LIST_03DEC26,name:'Apical'},
+  apical:{id:'04DEC26',day:'2026-12-04',label:'4 Dec 2026',uplift:0,at:'2026-12-04T14:15:00+08:00',rows:APC_LIST_04DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
   ioi:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T16:40:00+08:00',label:'3 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
 
@@ -10176,7 +10202,7 @@ var SUP_NOTES={klkpg:'<b>MOQ (KLK requirement, per 3 Dec list):</b> standard fle
 /* Shipment period per supplier (shown on the supplier tab and on the confirm screen before a quote is copied / saved as PDF).
    id = the list this period was recorded for; when a newer list is loaded the note turns into a "check again" warning, so update it with every list. id:null = always shown (TBA). */
 var SUP_SHIP={
-  apical:{nm:'Apical',id:'03DEC26',per:'ETD FEBRUARY 2027',extra:'FOB Jakarta / Port Klang.'},
+  apical:{nm:'Apical',id:'04DEC26',per:'ETD FEBRUARY 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'02DEC26',per:'JANUARY 2027',extra:'The 2 Dec list is about 34 USD/MT above the Dec-shipment list of 30 Nov.'},
   klkpg:{nm:'KLK (Pasir Gudang)',id:'03DEC26',per:'JANUARY 2027',lowper:'DECEMBER 2026',extra:'FOB Pasir Gudang, 20ft.'},
   ioi:{nm:'IOI',id:'03DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},

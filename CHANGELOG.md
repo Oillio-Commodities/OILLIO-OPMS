@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V4DEC2026A — Apical list 4 Dec 2026 (4 Dec 2026)
+- Apical list of 4 Dec (22 SKUs, FOB Jakarta / Port Klang, ETD Feb 2027, validity EOD 4 Dec; supplier terms ignored) loaded as the current list (id 04DEC26). Shipment banner stays ETD FEBRUARY 2027.
+- Base oil saved 4 Dec 14:17 (matches Joel's screenshot): CP10 1,040, Stearin 990, PFAD 935, PK Olein 1,715, PK Oil 1,925, PK Stearin 2,650, Coconut 2,095. Moves vs 3 Dec: PK Olein -15, PK Oil -15, PK Stearin -20; the rest unchanged.
+- Gap vs projection (3 Dec price moved by those base oil moves), USD/MT: all five Shortenings DOWN 10; all five Low GE & 3MCPD Shortenings DOWN 10; HCNO DOWN 10; HPS Flakes 20ft and 40ft DOWN 10; Spread Fat, Jerry Can CP10 and CP8, CBR unchanged (0); RCNO UP 5; HPKO 38/40 and 40/42 DOWN 5; HPL DOWN 5; **HPKS UP 50** (PK Stearin base fell 20 but Apical raised HPKS by 30, 2,525 to 2,555: worth confirming with Apical).
+- Check: at the 3 Dec base oil the system reproduced all 22 prices of the 3 Dec list exactly before applying today's moves; at the 4 Dec base oil all 22 new prices match the list.
+- The list e-mail (screenshot 14:15) is earlier than the 14:17 base-oil save, but CP10 did not change, so there is no market-move adjustment and no staff prompt. Tested admin and staff, no page errors.
+
 ## V3DEC2026F — KLK (Pasir Gudang) lists 3 Dec 2026: standard Jan-27, Low 3MCPD & GE Dec-26 (3 Dec 2026)
 - Two KLK lists, both valid till 9pm 3 Dec (supplier terms ignored). **Standard** (MOQ 5 FCL, shipment JAN-27): CP10 1,105 / CP8 1,125 / CP6 1,165 / RBD Palm Oil 1,100 / RBD Palm Stearin 1,060. **Low 3MCPD & GE** (MOQ 10 FCL, shipment DEC-26): CP10 1,178 / CP8 1,188 / CP6 1,218 / RBD Palm Oil 1,168 / RBD Palm Stearin 1,200. FOB Pasir Gudang, 20ft.
 - Gap vs projection (1 Dec list moved by the base oil since 1 Dec: CP10 and RBD Palm Oil no move, Stearin -5), USD/MT: standard CP10 UP 19, CP8 UP 20, CP6 UP 19, RBD Palm Oil UP 19, Stearin UP 25; Low CP10 / CP8 / CP6 / RBD Palm Oil each UP 23, Low Stearin UP 24. Part of the standard rise is the move from Dec to Jan shipment.
