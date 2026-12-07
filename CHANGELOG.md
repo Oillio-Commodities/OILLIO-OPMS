@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V7DEC2026C — KLK Alami list 7 Dec 2026 (7 Dec 2026)
+- KLK Alami (Port Klang) full list of 7 Dec (92 SKUs, FOB per MT, shipment JAN 2027 printed on the list) loaded as the current list (id 07DEC26). Shipment banner stays JANUARY 2027.
+- Gap vs projection (2 Dec list moved by the base oil; base oil CP10 1,045 and Stearin 995 unchanged since 2 Dec, PFAD 950 -> 945), USD/MT: all KLK prices DOWN. RBD Palm Olein CP10 about -36 (-35 to -37), CP6 about -37, RBD Palm Oil 36-39 about -35, Stearin about -31, PFAD about -18.5, Shortenings -31 to -36, Margarine -27 to -29, Butter Oil Substitute -36, Vegetable Ghee -36 to -41. The app's own average gap for KLK Alami shows -34.08.
+- Recorded as received 17:14 MY, after the last base-oil save (7 Dec 13:23, CP10 1,045): no market-move adjustment, no staff prompt.
+- Tested: all 92 rows match the list for admin and staff; shipment banner shown; no page errors.
+
 ## V7DEC2026B — Wing Agro list 7 Dec 2026 (7 Dec 2026)
 - Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,145/MT (was 1,155 on 4 Dec). 25L, CP8 and the Low MCPD & GE lines follow by the same rules as before.
 - Gap vs projection: base oil CP10 was 1,040 on 4 Dec and is 1,045 now (+5), so the projection was 1,160 and the quote is DOWN 15 USD/MT.
