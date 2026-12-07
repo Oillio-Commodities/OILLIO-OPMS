@@ -5,6 +5,16 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V7DEC2026E — KLK (Pasir Gudang) list 7 Dec 2026; Low 3MCPD & GE estimated (7 Dec 2026)
+- KLK Pasir Gudang regular list (FOB Pasir Gudang, shipment JAN 2027, valid till 9pm 7 Dec; supplier payment terms ignored): CP10 1,083 / CP8 1,103 / CP6 1,143 / RBD Palm Stearin 1,043 / RBD Palm Oil 1,090 (flexibag; heating pad +10).
+- Gap vs projection (3 Dec list moved by the base oil, CP10 / CP8 / CP6 / RBD Palm Oil -10 and Stearin -10 since 3 Dec; base now CP10 1,030), USD/MT: CP10 DOWN 12, CP8 DOWN 12, CP6 DOWN 12, Stearin DOWN 7, RBD Palm Oil no gap (0).
+- Low 3MCPD & GE NOT quoted: ESTIMATED = today's regular + the average Low premium of the quoted lists 24 Nov to 3 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141; the 1 and 3 Dec quotes are now in the average). Flexibag: Low CP10 1,154, CP8 1,165, CP6 1,197, RBD Palm Oil 1,157, Stearin 1,184 (Low CP10 / CP8 / CP6 pad +6.31, rail +8.03, double +12.62; Low Oil / Stearin pad +10). Against the system price before (3 Dec Low moved by the base): DOWN 14 / 13 / 11 / 1 / 6.
+- A warning shows at the top of the KLK tab (admin and staff) while this list is current: Low prices are estimates, confirm price and shipment with KLK. It disappears when the next KLK list is loaded.
+- Shipment banner: standard JANUARY 2027; Low 3MCPD & GE now shows TBA (red) because KLK stated no shipment month for Low today (last quoted DEC-26 on 3 Dec).
+- Recorded as received 20:01 MY, after the last base-oil save (7 Dec 18:01, CP10 1,030): no market-move adjustment, no staff prompt.
+- Anomaly flagged to Joel: RBD Palm Oil 1,090 is 7 ABOVE CP10 (1,083); on 3 Dec it was 5 below CP10 (1,100 vs 1,105). Loaded as given.
+- Tested: all 26 rows match; warning and TBA shown on the KLK tab only; admin and staff; no page errors.
+
 ## V7DEC2026D — KLK Alami 7 Dec list measured against the new base oil (7 Dec 2026)
 - Joel saved a lower base oil at 17:47 (CP10 1,030, RBD Palm Oil 1,020, CP6 1,090, Stearin 980, PFAD 930; PK and coconut unchanged), after the KLK list arrived at 17:14. KLK's quoted prices are UNCHANGED (all 92 still equal the list).
 - Treated as: the quote reflects the lower market, so the list is stamped "CP10 when quoted 1,030" (set by hand). No market-move line, no staff "market moved" prompt; prices equal the quote.
