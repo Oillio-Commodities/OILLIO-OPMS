@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V7DEC2026D — KLK Alami 7 Dec list measured against the new base oil (7 Dec 2026)
+- Joel saved a lower base oil at 17:47 (CP10 1,030, RBD Palm Oil 1,020, CP6 1,090, Stearin 980, PFAD 930; PK and coconut unchanged), after the KLK list arrived at 17:14. KLK's quoted prices are UNCHANGED (all 92 still equal the list).
+- Treated as: the quote reflects the lower market, so the list is stamped "CP10 when quoted 1,030" (set by hand). No market-move line, no staff "market moved" prompt; prices equal the quote.
+- Gap vs projection (2 Dec list moved by the new base oil), USD/MT, replacing the V7DEC2026C figures: CP10 about -21, CP6 about -22, RBD Palm Oil 36-39 about -20.5, Stearin about -16, PFAD about -3.5, Shortenings -16 to -21, Margarine -12 to -14, Butter Oil Substitute -21, Vegetable Ghee -21 to -25. App average -19.08 (was -34.08 before the base update).
+- Tested with the 17:47 base saved: 92/92 rows match the list, admin and staff, no page errors.
+
 ## V7DEC2026C — KLK Alami list 7 Dec 2026 (7 Dec 2026)
 - KLK Alami (Port Klang) full list of 7 Dec (92 SKUs, FOB per MT, shipment JAN 2027 printed on the list) loaded as the current list (id 07DEC26). Shipment banner stays JANUARY 2027.
 - Gap vs projection (2 Dec list moved by the base oil; base oil CP10 1,045 and Stearin 995 unchanged since 2 Dec, PFAD 950 -> 945), USD/MT: all KLK prices DOWN. RBD Palm Olein CP10 about -36 (-35 to -37), CP6 about -37, RBD Palm Oil 36-39 about -35, Stearin about -31, PFAD about -18.5, Shortenings -31 to -36, Margarine -27 to -29, Butter Oil Substitute -36, Vegetable Ghee -36 to -41. The app's own average gap for KLK Alami shows -34.08.
