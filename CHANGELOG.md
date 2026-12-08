@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V8DEC2026C — KLK (Pasir Gudang) list 8 Dec 2026; Low 3MCPD & GE estimated (8 Dec 2026)
+- KLK Pasir Gudang regular list (FOB Pasir Gudang, shipment Jan-27, MOQ 5 FCL, valid till 9pm 8 Dec; supplier terms ignored): CP10 1,069 / CP8 1,087 / CP6 1,127 / RBD Palm Oil 1,092 / RBD Palm Stearin 1,026 (flexibag; heating pad +10).
+- Base oil last saved 8 Dec 14:50 (CP10 1,030, Stearin 980, PFAD 930, CP6 1,090), list received 19:48: no market move, no staff prompt.
+- Gap vs projection (7 Dec list; base unchanged since), USD/MT: CP10 DOWN 14, CP8 DOWN 16, CP6 DOWN 16, Stearin DOWN 17, RBD Palm Oil UP 2.
+- Low 3MCPD & GE NOT quoted: ESTIMATED the same way as 7 Dec = regular + average Low premium of the quoted lists 24 Nov-3 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141): flexibag Low CP10 1,140, CP8 1,149, CP6 1,181, RBD Palm Oil 1,159, Stearin 1,167 (pads/rail/double as before). Same moves vs the system as the regular rows. Estimate warning stays on the KLK tab (text now says 8 Dec); Low shipment stays TBA.
+- Anomaly: RBD Palm Oil 1,092 is 23 ABOVE CP10 (1,069); on 7 Dec it was 7 above, on 3 Dec 5 below. RBD Palm Oil did not fall with the rest. Loaded as given.
+- Tested: 26/26 rows match, admin and staff, warning and banner shown, no page errors.
+
 ## V8DEC2026B — Apical list 8 Dec 2026 and Wing Agro 1,135 (8 Dec 2026)
 - Apical e-mail of 8 Dec (FOB Jakarta / Port Klang, ETD Feb 2027, valid EOD 8 Dec; supplier terms ignored) loaded as a full list (22 SKUs, id 08DEC26). Low GE & MCPDE 46/48 is not printed: the e-mail gives 43/48 = 1,160 (SMP 43/47 & 46/48), so 46/48 Low is set to 1,160 as well. HPS Flakes (40"fcl) Palletized is mapped to the 40ft SKU as before. Shipment banner stays ETD FEBRUARY 2027.
 - Base oil saved 8 Dec 14:43 (before the e-mail, no market move): CP10 1,030, Stearin 980, PFAD 930, CP6 1,090, PK Olein 1,700, PK Oil 1,910, PK Stearin 2,635, Coconut 2,075.
