@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V8DEC2026A';
+  var _v='V8DEC2026B';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -8381,6 +8381,30 @@ var APC_LIST_27NOV26=[
   ['LOW GE & MCPDE 20kg Shortening 48/52','20kg carton',1165]
 ];
 /* Apical 7 Dec 2026 PARTIAL update, e-mail 13:52 MY (after the 13:23 base-oil save): only 3 prices quoted, ETD Feb 2027, validity EOD 7 Dec. The e-mail table header says "Price + CIF $" but the Incoterm line says FOB Jakarta / Port Klang, so treated as FOB. HPS Flakes 40ft line reads "Palletized" (no palletized SKU in the system, mapped to the 40ft 960-bag SKU). Other SKUs were not quoted: they keep the 4 Dec premium and move with the base oil */
+var APC_LIST_08DEC26=[
+  ['20kg Shortening 36/39','20kg carton',1105],
+  ['20kg Shortening 38/40 & 40/42','20kg carton',1105],
+  ['20kg Shortening 43/47','20kg carton',1105],
+  ['20kg Shortening 46/48','20kg carton',1105],
+  ['20kg Shortening 48/52','20kg carton',1085],
+  ['18kg BIB Spread Fat','18kg BIB',1215],
+  ['18kg RCNO','18kg BIB',2090],
+  ['20kg HCNO','20kg carton',2155],
+  ['HPS Flakes','25kg polywoven bag',1180],
+  ['HPS Flakes','25kg polywoven bag - 40ft FCL (960 bags)',1165],
+  ['20L Yellow Jerry Can \u2013 CP10','20L Jerry Can',1245],
+  ['20L Yellow Jerry Can \u2013 CP8','20L Jerry Can',1255],
+  ['20kg Hpks 33.5/35.5','20kg carton',2605],
+  ['20kg Hpko 38/40','20kg carton',2035],
+  ['20kg Hpko 40/42','20kg carton',2025],
+  ['20kg Hpkl 41/43','20kg carton',1805],
+  ['20kg CBR 37/40','20kg carton',1745],
+  ['LOW GE & MCPDE 20kg Shortening 36/39','20kg carton',1165],
+  ['LOW GE & MCPDE 20kg Shortening 38/40 & 40/42','20kg carton',1165],
+  ['LOW GE & MCPDE 20kg Shortening 43/48','20kg carton',1160],
+  ['LOW GE & MCPDE 20kg Shortening 46/48','20kg carton',1160],
+  ['LOW GE & MCPDE 20kg Shortening 48/52','20kg carton',1145],
+]; /* Apical 8 Dec 2026 list (FOB Jakarta / Port Klang, ETD Feb 2027, valid EOD 8 Dec). The e-mail gives Low GE & MCPDE 43/48 = 1,160 (SMP 43/47 & 46/48), so 46/48 Low is set to 1,160 too. Received ~14:44 MY, after the 14:43 base-oil save. */
 var APC_LIST_07DEC26=[
   ['20L Yellow Jerry Can \u2013 CP10','20L Jerry Can',1305],
   ['20kg Shortening 36/39','20kg carton',1130],
@@ -8552,7 +8576,7 @@ function dispN(name,packing,sup){ // display name = name + (quality) for Apical;
 // Wing Agro quotes CP10 only (20L and 25L the same); the other prices follow by rule:
 //   CP8 = CP10 + 15 | Low MCPD & GE CP10 = CP10 + 40 | Low MCPD & GE CP8 = CP8 + 40 = CP10 + 55.
 // On each new Wing Agro list: set WA_CP10_LIST to their CP10 quote. The list then loads the premiums into the Packaging / Premium table (as for Apical and KLK) and all prices float with the daily base oil.
-var WA_CP10_LIST=1145,WA_CP8_ADD=15,WA_LOW_ADD=40;
+var WA_CP10_LIST=1135,WA_CP8_ADD=15,WA_LOW_ADD=40;
 function waRows(){
   var c=WA_CP10_LIST,k=c+WA_CP8_ADD,N='\u2013',out=[];
   [['20L','20L Jerry Can'],['25L','25L Jerry Can']].forEach(function(z){
@@ -8628,12 +8652,12 @@ var KLKPG_LIST_23NOV26=[
 var SUP_LISTS={
   klk:{id:'08DEC26',day:'2026-12-08',at:'2026-12-08T14:35:00+08:00',label:'8 Dec 2026',uplift:0,rows:KLK_LIST_08DEC26,name:'KLK Alami'},
   klkpg:{id:'07DEC26',day:'2026-12-07',at:'2026-12-07T20:01:00+08:00',label:'7 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_23NOV26,name:'KLK'},
-  apical:{id:'07DEC26',day:'2026-12-07',label:'7 Dec 2026',uplift:0,partial:true,at:'2026-12-07T13:52:00+08:00',rows:APC_LIST_07DEC26,name:'Apical'},
+  apical:{id:'08DEC26',day:'2026-12-08',label:'8 Dec 2026',uplift:0,at:'2026-12-08T14:44:00+08:00',rows:APC_LIST_08DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
   ioi:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T16:40:00+08:00',label:'3 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
 
   fgv:{id:'19NOV26',day:'2026-11-19',label:'19 Nov 2026',uplift:0,base:FGV_LIST_BASE,rows:fgvRows(),name:'FGV'},
-  wingagro:{id:'07DEC26',day:'2026-12-07',at:'2026-12-07T14:41:00+08:00',label:'7 Dec 2026',uplift:0,partial:true,rows:waRows(),name:'Wing Agro'}
+  wingagro:{id:'08DEC26',day:'2026-12-08',at:'2026-12-08T14:44:00+08:00',label:'8 Dec 2026',uplift:0,partial:true,rows:waRows(),name:'Wing Agro'}
 };
 
 window._listPending=window._listPending||{};window._listInfo=window._listInfo||{};window._listBase=window._listBase||{};
@@ -10397,12 +10421,12 @@ var SUP_NOTES={klkpg:'<b>MOQ (KLK requirement, per 3 Dec list):</b> standard fle
 /* Shipment period per supplier (shown on the supplier tab and on the confirm screen before a quote is copied / saved as PDF).
    id = the list this period was recorded for; when a newer list is loaded the note turns into a "check again" warning, so update it with every list. id:null = always shown (TBA). */
 var SUP_SHIP={
-  apical:{nm:'Apical',id:'07DEC26',per:'ETD FEBRUARY 2027',extra:'FOB Jakarta / Port Klang.'},
+  apical:{nm:'Apical',id:'08DEC26',per:'ETD FEBRUARY 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'08DEC26',per:'JANUARY 2027',extra:'The 8 Dec list prints JAN 2026 (typo), treated as JAN 2027.'},
   klkpg:{nm:'KLK (Pasir Gudang)',id:'07DEC26',per:'JANUARY 2027',lowper:'TBA',extra:'FOB Pasir Gudang, 20ft.'},
   ioi:{nm:'IOI',id:'03DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
   abp:{nm:'Able Perfect',id:null,per:'DECEMBER 2026',extra:''},
-  wingagro:{nm:'Wing Agro',id:'07DEC26',per:'JANUARY 2027',extra:''},
+  wingagro:{nm:'Wing Agro',id:'08DEC26',per:'JANUARY 2027',extra:''},
   fgv:{nm:'FGV',id:'19NOV26',per:'DECEMBER 2026',extra:''}
 };
 function _svShipInfo(sup,iname){var x=SUP_SHIP[sup];if(!x)return null;var L=SUP_LISTS[sup];var stale=!!(x.id&&L&&L.id!==x.id);var per=x.per,nm=x.nm;if(x.lowper&&/LOW 3MCPD/i.test(iname||'')){per=x.lowper;nm=x.nm+' Low 3MCPD & GE';}return {nm:nm,per:per,extra:x.extra||'',stale:stale,tba:per==='TBA'};}

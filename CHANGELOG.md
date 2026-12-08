@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V8DEC2026B — Apical list 8 Dec 2026 and Wing Agro 1,135 (8 Dec 2026)
+- Apical e-mail of 8 Dec (FOB Jakarta / Port Klang, ETD Feb 2027, valid EOD 8 Dec; supplier terms ignored) loaded as a full list (22 SKUs, id 08DEC26). Low GE & MCPDE 46/48 is not printed: the e-mail gives 43/48 = 1,160 (SMP 43/47 & 46/48), so 46/48 Low is set to 1,160 as well. HPS Flakes (40"fcl) Palletized is mapped to the 40ft SKU as before. Shipment banner stays ETD FEBRUARY 2027.
+- Base oil saved 8 Dec 14:43 (before the e-mail, no market move): CP10 1,030, Stearin 980, PFAD 930, CP6 1,090, PK Olein 1,700, PK Oil 1,910, PK Stearin 2,635, Coconut 2,075.
+- Gap vs projection (the system price after the 14:43 base), USD/MT: Jerry Can CP10 DOWN 45, CP8 DOWN 75; Shortening 36/39 DOWN 10, 38/40 and 40/42 DOWN 20, 43/47 DOWN 20, 46/48 DOWN 15, 48/52 DOWN 20; Spread Fat DOWN 65; CBR DOWN 105; HPKL DOWN 115; HPKO 38/40 DOWN 5, 40/42 DOWN 20; HPKS UP 65; RCNO UP 15; HCNO UP 20; HPS 20ft DOWN 10, 40ft DOWN 25; Low GE 36/39 UP 15, 38/42 UP 10, 43/48 and 46/48 0, 48/52 DOWN 15. Average DOWN 20.
+- Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,135/MT (was 1,145 on 7 Dec). Projection (7 Dec price moved by the base oil, CP10 1,045 to 1,030) is 1,130, so the quote is UP 5 against the system; CP8, 25L and the Low MCPD & GE lines follow the same rules and show the same +5. Delivery period kept at JANUARY 2027 (assumed unchanged).
+- Both recorded as received 14:44 MY, after the last base-oil save (14:43): no market-move adjustment, no staff prompt.
+- Tested: Apical 22/22 and Wing Agro 8/8 rows match, admin and staff, no page errors.
+
 ## V8DEC2026A — KLK Alami list 8 Dec 2026 (8 Dec 2026)
 - KLK Alami (Port Klang) full list of 8 Dec (92 SKUs, FOB per MT) loaded as the current list (id 08DEC26). The sheet prints "Shipment: JAN 2026", treated as a typo for JANUARY 2027 (noted on the KLK tab banner).
 - Base oil saved 8 Dec 13:51 (unchanged from 7 Dec): CP10 1,030, Stearin 980, PFAD 930, CP6 1,090, RBD Palm Oil 1,020. List received 14:35 MY, after the save: no market-move adjustment, no staff prompt.
