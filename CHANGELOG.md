@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V8DEC2026D — KLK (Pasir Gudang) RBD Palm Oil corrected to 1,064 (8 Dec 2026)
+- Joel corrected the 8 Dec RBD Palm Oil quote from 1,092 to 1,064 (flexibag; pad 1,074). The Low estimate follows: 1,064 + 67 = 1,131 (pad 1,141). Everything else in V8DEC2026C is unchanged.
+- Gap vs projection (7 Dec 1,090): RBD Palm Oil DOWN 26 (was UP 2); Low estimate DOWN 26. RBD Palm Oil is now 5 below CP10 (1,069), in line with 3 Dec, so the 1,092 anomaly in V8DEC2026C is resolved.
+- Tested: 26/26 rows match, admin and staff, no page errors.
+
 ## V8DEC2026C — KLK (Pasir Gudang) list 8 Dec 2026; Low 3MCPD & GE estimated (8 Dec 2026)
 - KLK Pasir Gudang regular list (FOB Pasir Gudang, shipment Jan-27, MOQ 5 FCL, valid till 9pm 8 Dec; supplier terms ignored): CP10 1,069 / CP8 1,087 / CP6 1,127 / RBD Palm Oil 1,092 / RBD Palm Stearin 1,026 (flexibag; heating pad +10).
 - Base oil last saved 8 Dec 14:50 (CP10 1,030, Stearin 980, PFAD 930, CP6 1,090), list received 19:48: no market move, no staff prompt.
