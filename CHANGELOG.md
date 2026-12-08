@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V8DEC2026A — KLK Alami list 8 Dec 2026 (8 Dec 2026)
+- KLK Alami (Port Klang) full list of 8 Dec (92 SKUs, FOB per MT) loaded as the current list (id 08DEC26). The sheet prints "Shipment: JAN 2026", treated as a typo for JANUARY 2027 (noted on the KLK tab banner).
+- Base oil saved 8 Dec 13:51 (unchanged from 7 Dec): CP10 1,030, Stearin 980, PFAD 930, CP6 1,090, RBD Palm Oil 1,020. List received 14:35 MY, after the save: no market-move adjustment, no staff prompt.
+- Gap vs the system projection (the saved 7 Dec state), USD/MT: CP10 about -4, CP6 about -3, RBD Palm Oil 36-39 -4.5, Butter Oil Substitute -4, Vegetable Ghee -4 to 0; RBD Palm Stearin UP 88, PFAD UP 128-129, Shortening 52-56 UP 103 / 46-48 UP 60 / 42-46 UP 39 / 48-52 and 40-42 UP 17 / 36-39 UP 1 / 33-36 DOWN 4, Margarine UP 12 to 27. Against the 7 Dec KLK list itself: olein lines about -19, Stearin +88, PFAD +128.
+- ANOMALY (Joel told, pushed as printed on his instruction): Stearin and PFAD rose 88 / 128 with the base oil unchanged; PFAD flexibag 1,072 is above CP10 flexibag 1,069. Stearin-linked shortenings move with it. Possible KLK basis change or error; check with KLK.
+- Tested: all 92 rows match the list for admin and staff, shipment banner shown, no page errors.
+
 ## V7DEC2026E — KLK (Pasir Gudang) list 7 Dec 2026; Low 3MCPD & GE estimated (7 Dec 2026)
 - KLK Pasir Gudang regular list (FOB Pasir Gudang, shipment JAN 2027, valid till 9pm 7 Dec; supplier payment terms ignored): CP10 1,083 / CP8 1,103 / CP6 1,143 / RBD Palm Stearin 1,043 / RBD Palm Oil 1,090 (flexibag; heating pad +10).
 - Gap vs projection (3 Dec list moved by the base oil, CP10 / CP8 / CP6 / RBD Palm Oil -10 and Stearin -10 since 3 Dec; base now CP10 1,030), USD/MT: CP10 DOWN 12, CP8 DOWN 12, CP6 DOWN 12, Stearin DOWN 7, RBD Palm Oil no gap (0).
