@@ -5,6 +5,16 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026D — Apical list 9 Dec 2026 (9 Dec 2026)
+- Apical e-mail of 9 Dec (FOB Jakarta / Port Klang, valid EOD 9 Dec; supplier terms ignored) loaded as a full list (22 SKUs, id 09DEC26). Low GE & MCPDE 46/48 not printed: the e-mail gives 43/48 = 1,160 (SMP 43/47 & 46/48), so 46/48 Low is 1,160 too. HPS Flakes (40"fcl) Palletized mapped to the 40ft SKU as before.
+- Shipment: Apical now quotes **ETD MARCH 2027** (was Feb 2027); shipment banner updated.
+- Prices (USD/MT): Jakarta: Shortening 36/39, 38/40 & 40/42, 43/47, 46/48 1,105; 48/52 1,085; Spread Fat 1,215; RCNO 2,120; HCNO 2,185; HPS Flakes 20ft 1,180, 40ft 1,165; Jerry Can CP10 (IV56) 1,245, CP8 (IV58) 1,255. Dumai / Port Klang: HPKS 2,595; HPKO 38/40 2,070, 40/42 2,060; HPKL 1,855; CBR 1,765; Low GE & 3MCPD 36/39 1,165, 38/42 1,165, 43/48 and 46/48 1,160, 48/52 1,145.
+- Received 14:13 MY. Base oil read from the database at 14:15 (sync run by hand): no base-oil save yet on 9 Dec; last save 8 Dec 20:20 MY (CP10 1,030, Stearin 980, PFAD 930, PK Olein 1,700, PK Oil 1,910, PK Stearin 2,635, Coconut 2,075). List applied at that base, no market move.
+- Gap vs projection (8 Dec price moved by the base oil; base unchanged, so projection = 8 Dec price), USD/MT: all palm-based lines 0 (Shortening x5, Spread Fat, HPS 20ft / 40ft, Jerry Can CP10 / CP8, Low GE x5); RCNO UP 30; HCNO UP 30; HPKS DOWN 10; HPKO 38/40 UP 35, 40/42 UP 35; HPKL UP 50; CBR UP 20.
+- Tested: all 22 list names match Apical SKUs; scripts pass syntax check.
+
+---
+
 ## V9DEC2026C — Dairies: new Compare tab (9 Dec 2026)
 - New **Compare** tab in Dairies (next to F&B Nutrition, Able Dairies and Etika), like the oil Compare. Same SKU = same product type, same protein % (and fat % for evaporated), same units per carton, pack size within 3% (so 380g and 390g are compared). Flavoured, filled, full-cream and different-spec products are not matched. Compared per MT.
 - Top table: for each SKU the lowest supplier FOB per MT of F&B Nutrition / Able Dairies / Etika, BEST supplier, best FOB per MT, how much cheaper than the next best (USD and %), and the next best supplier. Below it a side-by-side table per SKU: supplier, product / spec, pack, kg per carton, FOB per carton and per MT, margin, Oillio price per carton and per MT, and a **Quote** button that opens that supplier's tab with the line already ticked.
