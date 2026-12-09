@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V9DEC2026G';
+  var _v='V9DEC2026H';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -8740,7 +8740,7 @@ function _svListTarget(sup,name,packing){
 }
 function _svListNoteTxt(L){return L.uplift?('only received the +USD '+L.uplift+'/MT market uplift, no supplier quote'):'has no supplier quote on this list, so its price is unchanged';}
 // orange tag on every SKU that the latest supplier list did NOT cover
-var SUP_CONFIRM={klk:{date:'5 Nov 2026',rows:[['VEGETABLE GHEE','8KG X 2 REC-TIN W/LID','Loading to confirm with KLK: the 5 Nov sheet shows 2,000 ctns but 21.98 MT (= 1,374 ctns at 16 kg). System uses 1,374 ctns x 16 kg.']]}};
+var SUP_CONFIRM={klkpg:{date:'9 Dec 2026',rows:[['SHORTENING 36-39','20KG PE LINERS IN CARTON','Health / Phytosanitary certificates and surveyor charges are NOT included in this shortening price (KLK 9 Dec sheet), unlike the flexibags. Low colour may cost extra (about USD 2-3/MT or lower): add it as an Additive. Double-check with management / KLK before quoting.']]},klk:{date:'5 Nov 2026',rows:[['VEGETABLE GHEE','8KG X 2 REC-TIN W/LID','Loading to confirm with KLK: the 5 Nov sheet shows 2,000 ctns but 21.98 MT (= 1,374 ctns at 16 kg). System uses 1,374 ctns x 16 kg.']]}};
 function _svConfirmFor(sup,name,packing){var C=SUP_CONFIRM[sup];if(!C)return null;for(var i=0;i<C.rows.length;i++){if(C.rows[i][0]===name&&C.rows[i][1]===packing)return C.rows[i][2];}return null;}
 function _svConfirmBanner(sup){
   var C=SUP_CONFIRM[sup],L=SUP_LISTS[sup];if(!C||!L)return '';

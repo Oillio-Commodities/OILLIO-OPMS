@@ -5,6 +5,9 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026H — KLK shortening: certificate warning on the quote confirm screen (9 Dec 2026)
+- Joel: the KLK flexibags include Health and Phytosanitary certificates, the new Shortening 36/39 does not. The shortening quote does not carry the "inclusive of certificates" line (unchanged), and now the red "PLEASE TAKE NOTE" box on the confirm screen (before copy / PDF / WhatsApp) lists the shortening with: certificates and surveyor charges NOT included, low colour may cost extra (add as Additive), double-check with management / KLK before quoting. Same screen and wording style as the other follow-up alerts; flexibag items are not affected. Staff and admin both see it.
+
 ## V9DEC2026G — KLK 9 Dec 2026: new prices + new SKU Shortening 36/39 (9 Dec 2026)
 - KLK list 9 Dec (FOB Pasir Gudang, Jan-27, 20ft, MOQ 5 FCL, valid 9pm): CP10 1,072 / CP8 1,090 / CP6 1,130 / RBD Palm Oil 1,067 / RBD Palm Stearin 1,030 (heating pad +10). Low 3MCPD & GE not quoted: estimated the usual way (regular + the same average Low premium as 8 Dec) = 1,143 / 1,152 / 1,184 / 1,134 / 1,171; shipment for Low still TBA; the red estimate note on the tab now says 9 Dec.
 - Gap vs projection (8 Dec price moved by the base oil), USD/MT: CP10 / CP8 / CP6 / RBD Palm Oil UP 8 each (8 Dec quote moved down 5 with CP10 / RBD MY / CP6); Stearin UP 4 (base unchanged). Low estimates follow the same moves.
