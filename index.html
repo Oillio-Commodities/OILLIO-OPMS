@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V9DEC2026F';
+  var _v='V9DEC2026G';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -6626,7 +6626,8 @@ var KLKPG_PKG_DEF=[
 {id:320,cat:"FLEXIBAG",name:"RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)",packing:"FLEXIBAG",pkg_cost:35.0,premium:163},
 {id:321,cat:"FLEXIBAG",name:"RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)",packing:"FLEXIBAG WITH HEATING PAD",pkg_cost:45.0,premium:163},
 {id:322,cat:"FLEXIBAG",name:"RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)",packing:"FLEXIBAG",pkg_cost:35.0,premium:88},
-{id:323,cat:"FLEXIBAG",name:"RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)",packing:"FLEXIBAG WITH HEATING PAD",pkg_cost:45.0,premium:88}
+{id:323,cat:"FLEXIBAG",name:"RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)",packing:"FLEXIBAG WITH HEATING PAD",pkg_cost:45.0,premium:88},
+{id:330,cat:"CARTON BOX",name:"SHORTENING 36-39",packing:"20KG PE LINERS IN CARTON",pkg_cost:82,premium:39}
 ];
 var KLKPG_PKG_KEY='oillio_klkpg_pkg';
 var KLKPG_REF_KEY='oillio_klkpg_ref';
@@ -6991,7 +6992,8 @@ var KLKPG_DATA=[
 {cat:'FLEXIBAG',name:'RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)',packing:'FLEXIBAG',load_ctn:1.0,net_wt:21.4,fob_mt:1183,fcpo_default:985,premium:163,pkg_cost:35.0,fcpo_ref:'stearin',fcpo_delta:0,fob_delta:0,upd:'24Nov26',fob_port:'Pasir Gudang',moq:10,doc_note:true,new_on:'2026-11-23'},
 {cat:'FLEXIBAG',name:'RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)',packing:'FLEXIBAG WITH HEATING PAD',load_ctn:1.0,net_wt:21.4,fob_mt:1193,fcpo_default:985,premium:163,pkg_cost:45.0,fcpo_ref:'stearin',fcpo_delta:0,fob_delta:0,upd:'24Nov26',fob_port:'Pasir Gudang',moq:10,doc_note:true,new_on:'2026-11-23'},
 {cat:'FLEXIBAG',name:'RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)',packing:'FLEXIBAG',load_ctn:1.0,net_wt:21.4,fob_mt:1143,fcpo_default:1020,premium:88,pkg_cost:35.0,fcpo_ref:'rbd_my',fcpo_delta:0,fob_delta:0,upd:'24Nov26',fob_port:'Pasir Gudang',moq:10,doc_note:true,new_on:'2026-11-23'},
-{cat:'FLEXIBAG',name:'RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)',packing:'FLEXIBAG WITH HEATING PAD',load_ctn:1.0,net_wt:21.4,fob_mt:1153,fcpo_default:1020,premium:88,pkg_cost:45.0,fcpo_ref:'rbd_my',fcpo_delta:0,fob_delta:0,upd:'24Nov26',fob_port:'Pasir Gudang',moq:10,doc_note:true,new_on:'2026-11-23'}
+{cat:'FLEXIBAG',name:'RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)',packing:'FLEXIBAG WITH HEATING PAD',load_ctn:1.0,net_wt:21.4,fob_mt:1153,fcpo_default:1020,premium:88,pkg_cost:45.0,fcpo_ref:'rbd_my',fcpo_delta:0,fob_delta:0,upd:'24Nov26',fob_port:'Pasir Gudang',moq:10,doc_note:true,new_on:'2026-11-23'},
+{cat:'CARTON BOX',name:'SHORTENING 36-39',packing:'20KG PE LINERS IN CARTON',load_ctn:1090.0,net_wt:20.0,fob_mt:1136,fcpo_default:1015,premium:39,pkg_cost:82,fcpo_ref:'rbd_my',fcpo_delta:0,fob_delta:0,upd:'09Dec26',fob_port:'Pasir Gudang',moq:5,new_on:'2026-12-09'}
 ];
 var FGV_DATA=[
 {cat:'JERRY CAN',name:'RBD PALM OLEIN CP10',packing:'25L JERRY CAN SMALL MOUTH',load_ctn:1098.0,net_wt:22.5,fob_mt:1184.0,fcpo_default:1045.0,premium:40.18,pkg_cost:98.82,fcpo_ref:'cp10',fcpo_delta:0,fob_delta:0,upd:'19Nov26',fob_port:'Pasir Gudang',new_on:'2026-11-19'},
@@ -8678,39 +8680,41 @@ function ioiRows(){
 /* KLK Pasir Gudang 3 Dec 2026 (two lists, both valid till 9pm 3 Dec). Standard CP10/CP8/CP6/RBD Palm Oil/RBD Palm Stearin: Jan-27 shipment, MOQ 5 FCL. Low 3MCPD & GE: Dec-26 shipment, MOQ 10 FCL.
    KLK quoted only the plain flexibag price of each product; the heating pad / rail / double pad rows are NOT quoted today and are derived with the add-ons of the 1 Dec list (standard and Stearin/Oil Low +10; Low CP10/CP8/CP6 pad +6.31, rail +8.03, double +12.62). */
 var KLKPG_LIST_23NOV26=[
-  ['RBD PALM OLEIN CP10 (FOB PG JAN 27)', 'FLEXIBAG', 1069],
-  ['RBD PALM OLEIN CP10 (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1079],
-  ['RBD PALM OLEIN CP8 (FOB PG JAN 27)', 'FLEXIBAG', 1087],
-  ['RBD PALM OLEIN CP8 (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1097],
-  ['RBD PALM OLEIN CP6 (FOB PG JAN 27)', 'FLEXIBAG', 1127],
-  ['RBD PALM OLEIN CP6 (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1137],
-  ['RBD PALM STEARIN (FOB PG JAN 27)', 'FLEXIBAG', 1026],
-  ['RBD PALM STEARIN (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1036],
-  ['RBD PALM OIL (FOB PG JAN 27)', 'FLEXIBAG', 1064],
-  ['RBD PALM OIL (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1074],
-  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG', 1140],
-  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING PAD', 1146.31],
-  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING RAIL', 1148.03],
-  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG WITH DOUBLE HEATING PAD', 1152.62],
-  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG', 1149],
-  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING PAD', 1155.31],
-  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING RAIL', 1157.03],
-  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG WITH DOUBLE HEATING PAD', 1161.62],
-  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG', 1181],
-  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING PAD', 1187.31],
-  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING RAIL', 1189.03],
-  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG WITH DOUBLE HEATING PAD', 1193.62],
-  ['RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG', 1167],
-  ['RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG WITH HEATING PAD', 1177],
-  ['RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG', 1131],
-  ['RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG WITH HEATING PAD', 1141]
-]; /* KLK (Pasir Gudang) 8 Dec 2026 (variable name kept): FOB PG flexibag WITHOUT heating pad (heating pad +10), JAN 2027 shipment, 20ft, MOQ 5 FCL, valid till 21:00 8 Dec. REGULAR: CP10 1,069 / CP8 1,087 / CP6 1,127 / RBD Palm Stearin 1,026 / RBD Palm Oil 1,064 (corrected by Joel 20:18; first sent as 1,092). LOW 3MCPD & GE NOT QUOTED: ESTIMATED = regular + average Low premium of the quoted lists 24 Nov-3 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141): 1,140 / 1,149 / 1,181 / 1,131 / 1,167; Low CP10/CP8/CP6 pad +6.31, rail +8.03, double +12.62, Low Stearin/Oil pad +10. Received ~19:48 MY, after the 14:50 base-oil save (CP10 1,030). Previous list 7 Dec: regular 1,083 / 1,103 / 1,143 / 1,043 / 1,090. */
+  ['RBD PALM OLEIN CP10 (FOB PG JAN 27)', 'FLEXIBAG', 1072],
+  ['RBD PALM OLEIN CP10 (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1082],
+  ['RBD PALM OLEIN CP8 (FOB PG JAN 27)', 'FLEXIBAG', 1090],
+  ['RBD PALM OLEIN CP8 (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1100],
+  ['RBD PALM OLEIN CP6 (FOB PG JAN 27)', 'FLEXIBAG', 1130],
+  ['RBD PALM OLEIN CP6 (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1140],
+  ['RBD PALM STEARIN (FOB PG JAN 27)', 'FLEXIBAG', 1030],
+  ['RBD PALM STEARIN (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1040],
+  ['RBD PALM OIL (FOB PG JAN 27)', 'FLEXIBAG', 1067],
+  ['RBD PALM OIL (FOB PG JAN 27)', 'FLEXIBAG WITH HEATING PAD', 1077],
+  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG', 1143],
+  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING PAD', 1149.31],
+  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING RAIL', 1151.03],
+  ['RBD PALM OLEIN CP10 LOW 3MCPD & GE', 'FLEXIBAG WITH DOUBLE HEATING PAD', 1155.62],
+  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG', 1152],
+  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING PAD', 1158.31],
+  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING RAIL', 1160.03],
+  ['RBD PALM OLEIN CP8 LOW 3MCPD & GE', 'FLEXIBAG WITH DOUBLE HEATING PAD', 1164.62],
+  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG', 1184],
+  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING PAD', 1190.31],
+  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG WITH HEATING RAIL', 1192.03],
+  ['RBD PALM OLEIN CP6 LOW 3MCPD & GE', 'FLEXIBAG WITH DOUBLE HEATING PAD', 1196.62],
+  ['RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG', 1171],
+  ['RBD PALM STEARIN LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG WITH HEATING PAD', 1181],
+  ['RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG', 1134],
+  ['RBD PALM OIL LOW 3MCPD & GE (FOB PG DEC 26)', 'FLEXIBAG WITH HEATING PAD', 1144],
+  ['SHORTENING 36-39', '20KG PE LINERS IN CARTON', 1136]
+]; /* KLK (Pasir Gudang) 9 Dec 2026 (variable name kept): FOB Pasir Gudang flexibag WITHOUT heating pad (heating pad +10), JAN 2027, 20ft, MOQ 5 FCL, valid till 21:00 9 Dec; quoted CP10 1,072 / CP8 1,090 / CP6 1,130 / RBD Palm Oil 1,067 / RBD Palm Stearin 1,030. LOW 3MCPD & GE NOT QUOTED: ESTIMATED = regular + the same average Low premium as 8 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141): 1,143 / 1,152 / 1,184 / 1,134 / 1,171. NEW SKU: Shortening 36/39 20kg carton USD 1,136/MT (also RM 4,660/MT), 1,090 cartons per 20ft = 21.8 MT, Jan-27, MOQ 5 containers, 20ft, valid 9pm 9 Dec; the shortening sheet says Health / Phytosanitary / Surveyor charges are NOT included (the flexibag sheet says they are). Received after the last base-oil save (15:15, CP10 1,025). Previous list 8 Dec: regular 1,069 / 1,087 / 1,127 / 1,064 / 1,026. */
+/* KLK (Pasir Gudang) 8 Dec 2026 (variable name kept): FOB PG flexibag WITHOUT heating pad (heating pad +10), JAN 2027 shipment, 20ft, MOQ 5 FCL, valid till 21:00 8 Dec. REGULAR: CP10 1,069 / CP8 1,087 / CP6 1,127 / RBD Palm Stearin 1,026 / RBD Palm Oil 1,064 (corrected by Joel 20:18; first sent as 1,092). LOW 3MCPD & GE NOT QUOTED: ESTIMATED = regular + average Low premium of the quoted lists 24 Nov-3 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141): 1,140 / 1,149 / 1,181 / 1,131 / 1,167; Low CP10/CP8/CP6 pad +6.31, rail +8.03, double +12.62, Low Stearin/Oil pad +10. Received ~19:48 MY, after the 14:50 base-oil save (CP10 1,030). Previous list 7 Dec: regular 1,083 / 1,103 / 1,143 / 1,043 / 1,090. */
 /* previous: KLK (Pasir Gudang) 27 Nov 2026 (variable name kept): FOB PG flexibag WITHOUT heating pad (heating pad +10), Dec-26 shipment, valid 18:00 27 Nov; regular MOQ 5 FCL: CP10 1,112 / CP8 1,130 / CP6 1,170 / RBD Palm Oil 1,105 / RBD Palm Stearin 1,072; Low 3MCPD & GE (MOQ 10 FCL) CP10 1,179 / CP8 1,189 / CP6 1,219 / RBD Palm Oil 1,169 / RBD Palm Stearin 1,208 (rail / double pad keep their increments). Received ~16:05 MY. The earlier list shown on 27 Nov at 15:07 (validity text 9pm 26/11) was the 26 Nov list: CP10 1,102 / CP8 1,122 / CP6 1,160 / RBDPO 1,097 / RBDPS 1,053; Low 1,178 / 1,187 / 1,218 / 1,167 / 1,199. */
 /* previous: KLK (Pasir Gudang) 25 Nov 2026 (variable name kept): FOB PG flexibag WITHOUT heating pad (heating pad +10), Dec-26 shipment, MOQ 10 FCL, valid till 18:00 25 Nov: CP10 1,086 / CP8 1,103 / CP6 1,140 / RBD Palm Oil 1,081 / RBD Palm Stearin 1,049; Low 3MCPD & GE CP10 1,150 / CP8 1,160 / CP6 1,190 / RBD Palm Oil 1,140 / RBD Palm Stearin 1,187 (rail / double pad keep their increments). Received 15:07 MY. */
 /* previous: KLK (Pasir Gudang) 24 Nov 2026 2026 (variable name kept): FOB PG flexibag WITHOUT heating pad (heating pad +10): CP10 1,073 / CP8 1,093 / CP6 1,133 / RBD Palm Oil 1,068 / RBD Palm Stearin 1,039; Low 3MCPD & GE CP10 1,148 / CP8 1,158 / CP6 1,198 / RBD Palm Oil 1,143 / RBD Palm Stearin 1,183 (rail / double pad keep their increments). Supplier quoted when CP10 was 1,010. */
 var SUP_LISTS={
   klk:{id:'08DEC26',day:'2026-12-08',at:'2026-12-08T14:35:00+08:00',label:'8 Dec 2026',uplift:0,rows:KLK_LIST_08DEC26,name:'KLK Alami'},
-  klkpg:{id:'08DEC26',day:'2026-12-08',at:'2026-12-08T19:48:00+08:00',label:'8 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_23NOV26,name:'KLK'},
+  klkpg:{id:'09DEC26',day:'2026-12-09',at:'2026-12-09T19:30:00+08:00',label:'9 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_23NOV26,name:'KLK'},
   apical:{id:'09DEC26',day:'2026-12-09',label:'9 Dec 2026',uplift:0,at:'2026-12-09T14:13:00+08:00',rows:APC_LIST_09DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
   ioi:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T16:40:00+08:00',label:'3 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
@@ -10480,13 +10484,13 @@ function _svQActive(sup){var L=SUP_LISTS[sup];if(!L||L.day!==_svTodayMY())return
 function _svQTime(L){if(!L||!L.at)return '';try{return new Date(L.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuala_Lumpur'});}catch(e){return '';}}
 /* one line on the supplier tab, for everyone (staff: no base-oil figures) */
 /* standing supplier notes shown at the top of a supplier tab (everyone) - edit the text here when the supplier's requirement changes */
-var SUP_NOTES={cont:'<b>Loading per 20ft not confirmed by Continental.</b> 1,342 cartons (KLK&#39;s figure for the same 20L jerry can) is used for now, so freight per can and profit per FCL are provisional. Price per MT is not affected.',klkpg:'<b>MOQ (KLK requirement, per 3 Dec list):</b> standard flexibag (CP10 / CP8 / CP6 / RBD Palm Oil / RBD Palm Stearin) <b>5 FCL</b>, <b>Jan-27 shipment</b>; Low 3MCPD &amp; GE flexibag <b>10 FCL</b>, <b>Dec-26 shipment</b>. 20ft, FOB Pasir Gudang. KLK quoted the plain flexibag only; heating pad / rail / double pad prices are derived with the add-ons of the 1 Dec list.'};
+var SUP_NOTES={cont:'<b>Loading per 20ft not confirmed by Continental.</b> 1,342 cartons (KLK&#39;s figure for the same 20L jerry can) is used for now, so freight per can and profit per FCL are provisional. Price per MT is not affected.',klkpg:'<b>MOQ (KLK requirement, per 3 Dec list):</b> standard flexibag (CP10 / CP8 / CP6 / RBD Palm Oil / RBD Palm Stearin) <b>5 FCL</b>, <b>Jan-27 shipment</b>; Low 3MCPD &amp; GE flexibag <b>10 FCL</b>, <b>Dec-26 shipment</b>. 20ft, FOB Pasir Gudang. KLK quoted the plain flexibag only; heating pad / rail / double pad prices are derived with the add-ons of the 1 Dec list.<br><b>New SKU 9 Dec: Shortening 36/39 20kg carton</b> (1,090 cartons per 20ft, <b>MOQ 5 containers</b>, Jan-27). KLK says the price does <b>not</b> include Health / Phytosanitary certificates or surveyor charges, so do not promise them. <b>Low colour</b> may carry an extra cost (KLK indication: about USD 2-3/MT or lower, not in the price): add it as an <b>Additive</b> on the quote confirm screen.'};
 /* Shipment period per supplier (shown on the supplier tab and on the confirm screen before a quote is copied / saved as PDF).
    id = the list this period was recorded for; when a newer list is loaded the note turns into a "check again" warning, so update it with every list. id:null = always shown (TBA). */
 var SUP_SHIP={
   apical:{nm:'Apical',id:'09DEC26',per:'ETD MARCH 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'08DEC26',per:'JANUARY 2027',extra:'The 8 Dec list prints JAN 2026 (typo), treated as JAN 2027.'},
-  klkpg:{nm:'KLK (Pasir Gudang)',id:'08DEC26',per:'JANUARY 2027',lowper:'TBA',extra:'FOB Pasir Gudang, 20ft.'},
+  klkpg:{nm:'KLK (Pasir Gudang)',id:'09DEC26',per:'JANUARY 2027',lowper:'TBA',extra:'FOB Pasir Gudang, 20ft.'},
   ioi:{nm:'IOI',id:'03DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
   abp:{nm:'Able Perfect',id:null,per:'DECEMBER 2026',extra:''},
   wingagro:{nm:'Wing Agro',id:'09DEC26',per:'JANUARY 2027',extra:''},
@@ -10496,7 +10500,7 @@ var SUP_SHIP={
 function _svShipInfo(sup,iname){var x=SUP_SHIP[sup];if(!x)return null;var L=SUP_LISTS[sup];var stale=!!(x.id&&L&&L.id!==x.id);var per=x.per,nm=x.nm;if(x.lowper&&/LOW 3MCPD/i.test(iname||'')){per=x.lowper;nm=x.nm+' Low 3MCPD & GE';}return {nm:nm,per:per,extra:x.extra||'',stale:stale,tba:per==='TBA'};}
 function _svShipTxt(sup,iname){var x=_svShipInfo(sup,iname);if(!x)return '';return x.stale?(x.nm+': shipment period recorded for the previous list was '+x.per+'. A newer list has been loaded, so confirm the shipment month with management before quoting.'):(x.nm+': shipment <b>'+x.per+'</b>'+(x.extra?' &mdash; '+x.extra:'')+'');}
 function _svShipBanner(sup){var x=_svShipInfo(sup);if(!x)return '';var bad=x.stale||x.tba;var bg=bad?'#fdecea':'#fff4e0',bd=bad?'#d9534f':'#f0a030',fg=bad?'#8a1c14':'#7a4a00';var lw=SUP_SHIP[sup].lowper;var body=x.stale?('Shipment period recorded for the previous list was <b>'+x.per+(lw?' (Low 3MCPD &amp; GE: '+lw+')':'')+'</b>. A newer list has been loaded &mdash; confirm the shipment month with management before quoting.'):(x.tba?('<b>TBA</b> &mdash; '+x.extra):('<b>'+x.per+'</b>'+(lw?' (standard) &mdash; <b>Low 3MCPD &amp; GE: '+lw+'</b>':'')+(x.extra?' &mdash; '+x.extra:'')));return '<div style="margin-bottom:8px;padding:8px 12px;border-radius:8px;font-size:.82rem;background:'+bg+';color:'+fg+';border:2px solid '+bd+'">&#128674; <b>SHIPMENT PERIOD:</b> '+body+(bad?'':' <span style="font-weight:600">Quote the client this delivery period.</span>')+'</div>';}
-function _svSupNote(sup){var t=SUP_NOTES[sup];if(sup==='apical'&&SUP_LISTS.apical&&SUP_LISTS.apical.id==='07DEC26')t=(t||'')+'<b style="color:#b45309">&#9888; Apical sent only 3 prices on 7 Dec (20L Jerry Can CP10, Shortening 36/39, HPS Flakes 40ft). All other Apical SKUs were NOT quoted today: they are the 4 Dec list moved by the base oil. Check with management before quoting them.</b>';if(sup==='klkpg'&&SUP_LISTS.klkpg&&(SUP_LISTS.klkpg.id==='07DEC26'||SUP_LISTS.klkpg.id==='08DEC26'))t=(t||'')+'<br><b style="color:#b45309">&#9888; Low 3MCPD &amp; GE prices of '+(SUP_LISTS.klkpg.id==='08DEC26'?'8':'7')+' Dec are ESTIMATES &mdash; KLK did not quote them today. Estimate = today\'s regular price + the average Low premium of the quoted lists 24 Nov to 3 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141). KLK also gave no shipment month for Low (last quoted: DEC-26 on 3 Dec). Please confirm price and shipment with KLK before quoting.</b>';if(sup==='klkpg'&&SUP_LISTS.klkpg&&SUP_LISTS.klkpg.id==='30NOV26')t=(t||'')+'<br><b style="color:#b45309">&#9888; Low 3MCPD &amp; GE prices of 30 Nov are ESTIMATES &mdash; KLK did not quote them today. Estimate = today\'s regular price + the recent average Low premium (CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141). Please confirm with KLK before quoting.</b>';return t?'<div style="margin-bottom:8px;padding:6px 10px;border-radius:7px;font-size:.72rem;background:#eef4fb;color:#234;border:1.5px solid #b9d0ea">&#128204; '+t+'</div>':'';}
+function _svSupNote(sup){var t=SUP_NOTES[sup];if(sup==='apical'&&SUP_LISTS.apical&&SUP_LISTS.apical.id==='07DEC26')t=(t||'')+'<b style="color:#b45309">&#9888; Apical sent only 3 prices on 7 Dec (20L Jerry Can CP10, Shortening 36/39, HPS Flakes 40ft). All other Apical SKUs were NOT quoted today: they are the 4 Dec list moved by the base oil. Check with management before quoting them.</b>';if(sup==='klkpg'&&SUP_LISTS.klkpg&&(SUP_LISTS.klkpg.id==='07DEC26'||SUP_LISTS.klkpg.id==='08DEC26'||SUP_LISTS.klkpg.id==='09DEC26'))t=(t||'')+'<br><b style="color:#b45309">&#9888; Low 3MCPD &amp; GE prices of '+(SUP_LISTS.klkpg.id==='09DEC26'?'9':SUP_LISTS.klkpg.id==='08DEC26'?'8':'7')+' Dec are ESTIMATES &mdash; KLK did not quote them today. Estimate = today\'s regular price + the average Low premium of the quoted lists 24 Nov to 3 Dec (CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141). KLK also gave no shipment month for Low (last quoted: DEC-26 on 3 Dec). Please confirm price and shipment with KLK before quoting.</b>';if(sup==='klkpg'&&SUP_LISTS.klkpg&&SUP_LISTS.klkpg.id==='30NOV26')t=(t||'')+'<br><b style="color:#b45309">&#9888; Low 3MCPD &amp; GE prices of 30 Nov are ESTIMATES &mdash; KLK did not quote them today. Estimate = today\'s regular price + the recent average Low premium (CP10 +70, CP8 +62, CP6 +55, RBD Palm Oil +67, Stearin +141). Please confirm with KLK before quoting.</b>';return t?'<div style="margin-bottom:8px;padding:6px 10px;border-radius:7px;font-size:.72rem;background:#eef4fb;color:#234;border:1.5px solid #b9d0ea">&#128204; '+t+'</div>':'';}
 function _svQBanner(sup){var a=_svQActive(sup);if(!a)return '';var up=a.d>0,ad=_l90Num(Math.abs(a.d));
   var tx=window.IS_ADMIN
     ?'&#9888; <b>Market moved since '+a.name+' quoted</b> (CP10 '+_l90Num(a.q)+' &rarr; '+_l90Num(a.cur)+'). '+(up?'Prices shown are <b>+'+ad+'</b> above the supplier quote.':'Prices shown follow the base oil down but never below the supplier quote.')

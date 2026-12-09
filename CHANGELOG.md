@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026G — KLK 9 Dec 2026: new prices + new SKU Shortening 36/39 (9 Dec 2026)
+- KLK list 9 Dec (FOB Pasir Gudang, Jan-27, 20ft, MOQ 5 FCL, valid 9pm): CP10 1,072 / CP8 1,090 / CP6 1,130 / RBD Palm Oil 1,067 / RBD Palm Stearin 1,030 (heating pad +10). Low 3MCPD & GE not quoted: estimated the usual way (regular + the same average Low premium as 8 Dec) = 1,143 / 1,152 / 1,184 / 1,134 / 1,171; shipment for Low still TBA; the red estimate note on the tab now says 9 Dec.
+- Gap vs projection (8 Dec price moved by the base oil), USD/MT: CP10 / CP8 / CP6 / RBD Palm Oil UP 8 each (8 Dec quote moved down 5 with CP10 / RBD MY / CP6); Stearin UP 4 (base unchanged). Low estimates follow the same moves.
+- Market move: none. Received after the last base-oil save (15:15 MY, CP10 1,025).
+- NEW SKU on the KLK tab: Shortening 36/39, 20kg PE liner carton, USD 1,136/MT (also RM 4,660/MT), 1,090 cartons per 20ft = 21.8 MT, Jan-27, MOQ 5 containers. Same formula as KLK Alami's shortening: RBD Palm Oil MY + premium + packaging USD 82 (premium +39 at today's base). Shown as FOB Pasir Gudang (assumed: sent together with the KLK Pasir Gudang list; Joel to confirm). It follows the base oil and joins the Compare tab with the other 20kg Shortening 36/39 (Able Perfect, KLK Alami, Apical).
+- The shortening sheet says Health / Phytosanitary certificates and surveyor charges are NOT included (the flexibag sheet says they are), so this SKU does not carry the "inclusive of certificates" line on quotes.
+- Low colour shortening may cost extra (KLK: about USD 2-3/MT or lower, not quoted): not in the price. Use the existing per-item Additive on the quote confirm screen (e.g. "Low colour", USD/MT); it shows on the quote. A note on the KLK tab says so.
+
 ## V9DEC2026F — New oil supplier: Continental Resources (9 Dec 2026)
 - Joel (14:57 MY): Continental Resources, RBD Palm Olein CP10 in 20L jerry can USD 20.90 per can, FOB Port Klang, Jan 2027. New supplier button and tab "Continental", built the same way as every supplier: base oil CP10 + premium + packaging (KLK's cost for the same 20L jerry can, USD 103.57/MT); net 18 kg = USD 1,161.11/MT. Premium worked out at the 9 Dec base oil (CP10 1,025): +32.55.
 - Only this one SKU is quoted (no CP8 / Low MCPD invented). It moves with the base oil like the other suppliers; list id 09DEC26, received 14:57 after the last base save, so no market move and no staff prompt.
