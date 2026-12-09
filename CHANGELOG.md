@@ -5,6 +5,15 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026C — Dairies: new Compare tab (9 Dec 2026)
+- New **Compare** tab in Dairies (next to F&B Nutrition, Able Dairies and Etika), like the oil Compare. Same SKU = same product type, same protein % (and fat % for evaporated), same units per carton, pack size within 3% (so 380g and 390g are compared). Flavoured, filled, full-cream and different-spec products are not matched. Compared per MT.
+- Top table: for each SKU the lowest supplier FOB per MT of F&B Nutrition / Able Dairies / Etika, BEST supplier, best FOB per MT, how much cheaper than the next best (USD and %), and the next best supplier. Below it a side-by-side table per SKU: supplier, product / spec, pack, kg per carton, FOB per carton and per MT, margin, Oillio price per carton and per MT, and a **Quote** button that opens that supplier's tab with the line already ticked.
+- F&B has four markets, so a market selector (ASEAN / USA / Middle East / Other) picks the F&B price used. Able and Etika have one price for all markets (Able = indicative minimum prices).
+- Oillio price uses the margin set on each supplier's tab (default 5%), with the 2.5% minimum for Users 2-4 (and for User 1 on Etika, as on that tab).
+- Who sees what: everyone sees supplier FOB, margin and the Oillio price; Est per MT shows for User 0 and User 1 only (not User 2, 3, 4).
+- Today's matches (ASEAN): SCM 1.5% protein 1kg x 24: F&B 1,137.50 /MT, Able 1,170.83, Etika 1,229.17 (F&B cheaper than Able by 33.33). SCM 1.5% protein 48 x 380-390g: F&B 1,217.95, Able 1,299.34, Etika 1,388.89 (F&B cheaper by 81.39). 41 other SKUs have one supplier only and are not compared.
+- Tested for User 0-4: tab opens, supplier tabs still work, Quote button works, market selector works, no page errors.
+
 ## V9DEC2026B — Etika loading per 20ft confirmed (9 Dec 2026)
 - Etika loading per 20ft confirmed by Joel: 1kg x 24 = 1,000 ctns (24.00 MT, as assumed); 390g x 48 = 1,330 ctns (24.90 MT; the assumed 1,325 was 5 ctns low). The "to be confirmed" flags are removed. Prices unchanged.
 - Tested: both lines show the new loading for admin and staff, no page errors.

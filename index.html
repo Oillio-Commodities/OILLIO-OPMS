@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V9DEC2026B';
+  var _v='V9DEC2026C';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -406,6 +406,8 @@ body.not-u0 .u0-only{display:none!important}
 #dairyView .dy-tabs button{flex:1;min-width:150px;max-width:280px;border:2px solid #1a5c18;background:#fff;color:#1a5c18;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:.9rem}
 #dairyView .dy-tabs button.on{background:#1a5c18;color:#fff}
 #dairyView .dy-cards{display:none}
+#dairyView.dy-cmpOn .dy-wrap>.dy-card:not(.dy-cmpkeep),#dairyView.dy-cmpOn #dyBanner{display:none!important}
+#dairyView .dy-mk .dy-hint{margin:0}
 #dairyView .dy-gh{background:#eaf2ea;color:#1a5c18;font-weight:800;font-size:.84rem;padding:8px 10px;border-radius:8px;margin:12px 0 6px}
 #dairyView .dy-c{border:1px solid #dde5dd;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
 #dairyView .dy-c1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -10979,6 +10981,7 @@ function build(){
   '<div class="dy-btns"><button onclick="dairyBack()">⌂ Divisions</button><button onclick="doLogout()">Log out</button></div></div>'+
   '<div class="dy-wrap">'+
   '<div class="dy-tabs" id="dyTabs"></div>'+
+  '<div id="dyCmpBox"></div>'+
   '<div class="dy-banner" id="dyBanner"></div>'+
   '<div class="dy-card"><div class="dy-mk" id="dyMk"></div><div class="dy-note" id="dyMkNote"></div>'+
   '<div class="dy-grid">'+
@@ -11005,7 +11008,10 @@ function build(){
 }
 function render(){
   var mk=D.market;
-  $('dyTabs').innerHTML=Object.keys(SUPS).map(function(k){return'<button class="'+(k===D.sup?'on':'')+'" onclick="dySup(\''+k+'\')">'+SUPS[k].label+'</button>';}).join('');
+  $('dyTabs').innerHTML=Object.keys(SUPS).map(function(k){return'<button class="'+(k===D.sup&&!D.cmp?'on':'')+'" onclick="dySup(\''+k+'\')">'+SUPS[k].label+'</button>';}).join('')+'<button class="'+(D.cmp?'on':'')+'" onclick="dyCmp()">\uD83D\uDCCA Compare</button>';
+  $('dairyView').classList.toggle('dy-cmpOn',!!D.cmp);
+  if(D.cmp){$('dyCmpBox').innerHTML=cmpHtml();return;}
+  $('dyCmpBox').innerHTML='';
   $('dyMk').style.display=MK.length>1?'':'none';$('dyEoL').style.display=DAIRY_INFO.eo?'':'none';
   $('dyMk').innerHTML=MK.map(function(k){return'<button class="'+(k===mk?'on':'')+'" onclick="dyMarket(\''+k+'\')">'+MK_LBL[k]+'</button>';}).join('');
   $('dyMkNote').textContent=MK_NOTE[mk]||'';$('dyMkName').textContent=MK_LBL[mk];
@@ -11084,7 +11090,82 @@ function isQuote(P){return false;}
 function sel(){var P=picked();return isQuote(P)?P:[];}
 window.dyAll=function(v){vis().forEach(function(r){D.rows[r.id].inc=!!v;});render();};
 window.dyMarket=function(k){D.market=k;render();};
-window.dySup=function(k){if(k===D.sup)return;saveSupState();useSup(k);D.sup=k;loadSupState(k);if($('dyMgn')){$('dyMgn').value=D.margin;$('dySup').value=D.supM;$('dyEo').value=D.eoAll?'1':'0';}render();};
+
+// ===== COMPARE tab: same product type + same protein (and fat for evaporated) + same units per carton + pack size within 3% =====
+function cmpMinM(INFO){var l=lvl();if(l>=2)return INFO.minMarginLvl2||0;if(l===1)return INFO.minMarginLvl1||0;return 0;}
+function cmpParse(r){
+  var sp=r.spec||'',nm=r.nm||'',prot=null,fat=null,m;
+  if((m=/(\d+(?:\.\d+)?)\s*%\s*protein/i.exec(sp)))prot=parseFloat(m[1]);
+  else if((m=/(?:^|[\s\/])P\s*(\d+(?:\.\d+)?)/.exec(sp)))prot=parseFloat(m[1]);
+  if((m=/(\d+(?:\.\d+)?)\s*%\s*fat/i.exec(sp)))fat=parseFloat(m[1]);
+  else if((m=/Fat\s*(\d+(?:\.\d+)?)/i.exec(sp)))fat=parseFloat(m[1]);
+  else if((m=/(?:^|[\s\/])F\s*(\d+(?:\.\d+)?)\s*%/.exec(sp)))fat=parseFloat(m[1]);
+  var tag='';
+  if(/chocolate/i.test(nm))tag='chocolate';else if(/pandan/i.test(nm))tag='pandan';else if(/ube/i.test(nm))tag='ube yam';else if(/durian/i.test(nm))tag='durian';
+  else if(/filled/i.test(nm))tag='filled';else if(/full cream/i.test(nm))tag='full cream';else if(/sterilized/i.test(nm))tag='sterilized';
+  var form=(r.t==='can'||r.t==='tin')?'can':r.t;
+  return {prot:prot,fat:fat,tag:tag,form:form};
+}
+function cmpLabel(r,p){
+  var fam={scm:'Sweetened condensed milk / creamer',evap:'Evaporated milk / creamer',uht:'UHT milk',pwd:'Milk powder'}[r.f]||r.f;
+  var t=fam+(p.tag?' ('+p.tag+')':'');
+  if(p.prot!=null)t+=' \u00B7 '+p.prot+'% protein';
+  if(r.f==='evap'&&p.fat!=null)t+=' \u00B7 '+p.fat+'% fat';
+  return t;
+}
+function cmpBuild(mk){
+  var raw={};
+  Object.keys(SUPS).forEach(function(k){var S=SUPS[k];var m=S.MK.indexOf('ALL')>=0?'ALL':(S.MK.indexOf(mk)>=0?mk:S.defMarket);
+    S.ROWS.forEach(function(r){var fob=r.P[m];if(fob==null)return;var p=cmpParse(r);
+      var bk=[r.f,p.tag,r.f==='evap'?p.fat:'',p.prot,r.u,p.form].join('|');
+      (raw[bk]=raw[bk]||[]).push({sup:k,S:S,r:r,p:p,mk:m,fob:fob});});});
+  var groups=[];
+  Object.keys(raw).forEach(function(bk){var L=raw[bk].sort(function(a,b){return a.r.g-b.r.g;}),cur=null;
+    L.forEach(function(x){if(cur&&x.r.g<=cur.g0*1.03)cur.items.push(x);else{cur={g0:x.r.g,items:[x]};groups.push(cur);}});});
+  var out=[],single=0;
+  groups.forEach(function(g){var sups={};g.items.forEach(function(x){sups[x.sup]=1;});
+    var ref=g.items[0];
+    var gmin=Math.min.apply(null,g.items.map(function(x){return x.r.g;})),gmax=Math.max.apply(null,g.items.map(function(x){return x.r.g;}));
+    var pkT=ref.r.vol?ref.r.g+'ml':(gmin>=1000?(gmin/1000)+'kg':(gmin===gmax?gmin+'g':gmin+'-'+gmax+'g'));
+    g.title=cmpLabel(ref.r,ref.p)+' \u00B7 '+ref.r.u+' x '+pkT+(ref.p.form==='can'?' can':' '+ref.p.form);
+    g.n=Object.keys(sups).length;
+    g.items.forEach(function(x){var kg=kgc(x.r),st=D.by[x.sup],m=Math.max(st.margin==null?5:st.margin,cmpMinM(x.S.INFO))/100;
+      x.kg=kg;x.fobMT=r4(x.fob/kg*1000);x.off=r4(x.fob*(1+m));x.offMT=r4(x.off/kg*1000);x.mg=m*100;x.est=r4(x.fob*(1-x.S.INFO.supMargin/100));x.estMT=r4(x.est/kg*1000);});
+    g.items.sort(function(a,b){return a.fobMT-b.fobMT;});
+    if(g.n>=2)out.push(g);else single++;});
+  out.sort(function(a,b){return a.title<b.title?-1:a.title>b.title?1:0;});
+  return {groups:out,single:single};
+}
+function cmpHtml(){
+  saveSupState();
+  var mk=D.cmpMk||'ASEAN',B=cmpBuild(mk),I=internal();
+  var TH='style="padding:7px 9px;text-align:right;white-space:nowrap"',THL='style="padding:7px 9px;text-align:left;white-space:nowrap"';
+  var ks=Object.keys(SUPS),SC={fnb:'#e8f4ff',able:'#fdeef1',etika:'#fff8e1'},TC={fnb:'#0a3d8a',able:'#8a0a2a',etika:'#6a3800'};
+  function chip(k){return '<span style="background:'+(SC[k]||'#eee')+';color:'+(TC[k]||'#333')+';padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:700;white-space:nowrap">'+esc(SUPS[k].label)+'</span>';}
+  var h='<div class="dy-card"><div class="dy-h">Compare suppliers on the same SKU <small>(FOB Port Klang, USD)</small></div>'+
+   '<div class="dy-hint" style="margin:0 0 8px">Like-for-like = same product type, same protein (and fat for evaporated), same units per carton and pack size within 3% (e.g. 380g and 390g). Prices are compared per MT so small pack differences do not distort. Products with a different spec, flavour or pack are not compared.</div>'+
+   '<div class="dy-mk"><span style="font-size:.74rem;font-weight:700;color:#556;align-self:center">F&amp;B Nutrition market:</span>'+SUPS.fnb.MK.map(function(k){return '<button class="'+(k===mk?'on':'')+'" onclick="dyCmpMk(\''+k+'\')">'+esc(SUPS.fnb.MK_LBL[k])+'</button>';}).join('')+'</div>'+
+   '<div class="dy-hint">Able Dairies and Etika have one price for all markets (Able prices are indicative minimum prices). Oillio price = supplier FOB x (1 + the margin set on that supplier\'s tab'+(lvl()>=1?', minimum 2.5% applies':'')+').</div></div>';
+  if(!B.groups.length)return h+'<div class="dy-card">No SKU is quoted by two or more suppliers yet.</div>';
+  // summary
+  h+='<div class="dy-card"><div class="dy-h">Who is cheapest right now <small>(supplier FOB per MT, contested SKUs)</small></div><div class="dy-tw"><table class="dy-t"><thead><tr><th>SKU</th>'+ks.map(function(k){return '<th class="r">'+esc(SUPS[k].label)+'</th>';}).join('')+'<th>BEST supplier</th><th class="r">Best FOB /MT</th><th class="r">Cheaper than next by</th><th>Next best</th></tr></thead><tbody>';
+  B.groups.forEach(function(g){var b=g.items[0],n=null;for(var i=1;i<g.items.length;i++){if(g.items[i].sup!==b.sup){n=g.items[i];break;}}
+    h+='<tr><td class="nm"><b>'+esc(g.title)+'</b></td>'+ks.map(function(k){var m=null;g.items.forEach(function(x){if(x.sup===k&&(m==null||x.fobMT<m))m=x.fobMT;});return '<td class="r" style="'+(m!=null&&b.sup===k?'font-weight:800;color:#1a7a4a;background:#edfaf1':'color:#555')+'">'+(m==null?'\u2014':fm(m,2))+'</td>';}).join('')+
+     '<td><b style="color:#1a7a4a">\u2B50 '+esc(SUPS[b.sup].label)+'</b></td><td class="r"><b>USD '+fm(b.fobMT,2)+'</b></td><td class="r">'+(n?'<span class="up">USD '+fm(n.fobMT-b.fobMT,2)+' ('+fm((n.fobMT-b.fobMT)/n.fobMT*100,1)+'%)</span>':'\u2014')+'</td><td>'+(n?esc(SUPS[n.sup].label):'\u2014')+'</td></tr>';});
+  h+='</tbody></table></div><div class="dy-hint">'+B.single+' other SKU'+(B.single===1?' is':'s are')+' quoted by one supplier only, so there is nothing to compare. Best = lowest supplier FOB per MT.</div></div>';
+  // detail
+  B.groups.forEach(function(g){
+    h+='<div class="dy-card"><div class="dy-h">'+esc(g.title)+' <small>('+g.n+' suppliers)</small></div><div class="dy-tw"><table class="dy-t"><thead><tr><th>Supplier</th><th>Product / spec</th><th>Pack</th><th class="r">kg /ctn</th><th class="r">FOB /ctn</th><th class="r">FOB /MT</th>'+(I?'<th class="r dy-i">Est /MT</th>':'')+'<th class="r">Margin</th><th class="r">Oillio /ctn</th><th class="r">Oillio /MT</th><th></th></tr></thead><tbody>';
+    g.items.forEach(function(x,i){var best=i===0;
+      h+='<tr style="'+(best?'background:#edfaf1':'')+'"><td>'+chip(x.sup)+(best?' <b style="color:#1a7a4a;font-size:.7rem">\u2B50 BEST</b>':'')+'</td><td class="nm">'+esc(x.r.nm||FAM_NAME(x.S,x.r))+'<div class="dim">'+esc(x.r.spec||'')+(x.sup==='fnb'?' \u00B7 '+esc(x.S.MK_LBL[x.mk]):'')+'</div></td><td>'+esc(x.r.pk)+'</td><td class="r">'+fm(x.kg,2)+'</td><td class="r">'+fm(x.fob)+'</td><td class="r"><b>'+fm(x.fobMT,2)+'</b></td>'+(I?'<td class="r dy-i">'+fm(x.estMT,2)+'</td>':'')+'<td class="r">'+fm(x.mg,1)+'%</td><td class="r"><b>'+fm(x.off)+'</b></td><td class="r"><b>'+fm(x.offMT,2)+'</b></td><td class="r"><button class="dy-sm" onclick="dyCmpQuote(\''+x.sup+'\',\''+x.r.id+'\',\''+x.mk+'\')">Quote \u2192</button></td></tr>';});
+    h+='</tbody></table></div></div>';});
+  return h;
+}
+function FAM_NAME(S,r){return (S.FAM&&S.FAM[r.f])||r.f;}
+window.dyCmp=function(){saveSupState();D.cmp=true;render();};
+window.dyCmpMk=function(k){D.cmpMk=k;render();};
+window.dyCmpQuote=function(k,id,mk){saveSupState();useSup(k);D.sup=k;loadSupState(k);if(k==='fnb'&&mk&&mk!=='ALL')D.market=mk;D.cmp=false;if(D.rows[id])D.rows[id].inc=true;if($('dyMgn')){$('dyMgn').value=D.margin;$('dySup').value=D.supM;$('dyEo').value=D.eoAll?'1':'0';}render();var v=$('dairyView');if(v)v.scrollTop=0;};
+window.dySup=function(k){var _w=D.cmp;D.cmp=false;if(k===D.sup){if(_w)render();return;}saveSupState();useSup(k);D.sup=k;loadSupState(k);if($('dyMgn')){$('dyMgn').value=D.margin;$('dySup').value=D.supM;$('dyEo').value=D.eoAll?'1':'0';}render();};
 window.dyRow=function(id,f,v){var s=D.rows[id];if(f==='eo')s.eo=!!v;else if(f==='inc')s.inc=!!v;else if(f==='fcl'){s.fcl=Math.max(0,parseInt(v)||0);if(s.fcl>0)s.inc=true;}else if(f==='mgn'){if(v===''||v==null)s.mgn=null;else{var n=clampMargin(parseFloat(v),true);s.mgn=n;}}render();};
 window.dyCtl=function(k){
   D.cust=$('dyCust').value;D.period=$('dyPer').value;D.fr=Math.max(0,parseFloat($('dyFr').value)||0);D.frName=$('dyFrN').value;D.eoAll=$('dyEo').value==='1';
