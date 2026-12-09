@@ -5,6 +5,15 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026A — Dairies: new supplier Etika (OEM sweetened creamer) (9 Dec 2026)
+- New supplier tab **Etika** in Dairies (next to F&B Nutrition and Able Dairies), same formula as the other suppliers: customer FOB/ctn = supplier FOB x (1 + margin); internal estimated supplier cost = supplier FOB x (1 - 5%) (supplier margin 5%, same as F&B and Able).
+- Quote of 9 Dec 2026 (FOB Port Klang), OEM Sweetened Creamer, 1.5% protein, with vitamins, no whitener, normal lid, brown carton: 1kg x 24 = USD 29.50/ctn (USD 1,229.17/MT supplier); 390g x 48 = USD 26.00/ctn (USD 1,388.89/MT supplier). At the default 5% margin the customer price is USD 30.98/ctn (1,290.63/MT) and USD 27.30/ctn (1,458.33/MT).
+- Validity 7 days (till 16 Dec 2026), ETD end January / early February 2027 only (shown in the banner and in the quote terms; pick "LH January / FH February 2027" in the shipment box). MOQ 2 FCL per SKU, new-SKU lead time 6-8 weeks, both shown in the quote terms. Supplier's payment / T&C terms ignored: Oillio terms apply as for the other dairy suppliers. The WhatsApp text and PDF show Emerging Trend Global only (no supplier name).
+- Margin: minimum Oillio / ETG price-up margin 2.5% for Users 1, 2, 3 and 4 on Etika (typing a lower margin snaps back to 2.5%, per line as well). User 0 unrestricted. F&B and Able keep their existing rule (2.5% minimum for User 2/3/4 only; User 1 not restricted) - not changed.
+- Staff (User 2/3/4) see supplier FOB, margin, optional freight and customer price, not Est, profit or formula; User 1 sees the internal columns as on other suppliers.
+- Loading per 20ft not given by Etika: set to the same as the same pack at F&B / Able (1kg x 24 = 1,000 ctns, 390g x 48 = 1,325 ctns), flagged on both lines "to be confirmed". It only affects the per-20ft weight and the freight per carton.
+- Tested: Etika tab opens for User 0, 1, 2, 3, 4; prices and per-MT values checked; margin snaps to 2.5% for Users 1-4; WhatsApp text and terms checked; staff do not see Est; no page errors.
+
 ## V8DEC2026D — KLK (Pasir Gudang) RBD Palm Oil corrected to 1,064 (8 Dec 2026)
 - Joel corrected the 8 Dec RBD Palm Oil quote from 1,092 to 1,064 (flexibag; pad 1,074). The Low estimate follows: 1,064 + 67 = 1,131 (pad 1,141). Everything else in V8DEC2026C is unchanged.
 - Gap vs projection (7 Dec 1,090): RBD Palm Oil DOWN 26 (was UP 2); Low estimate DOWN 26. RBD Palm Oil is now 5 below CP10 (1,069), in line with 3 Dec, so the 1,092 anomaly in V8DEC2026C is resolved.

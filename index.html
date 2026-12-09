@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V8DEC2026D';
+  var _v='V9DEC2026A';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -10864,6 +10864,32 @@ var ABLE_INFO={key:'able',id:'OCT26',date:'Oct 2026',validTill:'10 Nov 2026 (2 w
   internalNote:'Able Dairies \u00B7 list received 27 Oct 2026 \u00B7 validity 2 weeks \u00B7 MOQ 1 FCL \u00B7 payment & lead time as F&B \u00B7 UHT per-MT uses 1.03 kg/L'};
 SUPS.able={key:'able',label:'Able Dairies',defMarket:'ALL',MK:['ALL'],MK_LBL:{ALL:'All markets (indicative minimum prices)'},MK_NOTE:{ALL:'Indicative minimum price \u2014 other markets may be higher, subject to confirmation.'},INFO:ABLE_INFO,
   FAM:{scm:'Sweetened Condensed Milk / Creamer',evap:'Evaporated',uht:'UHT Milk'},ROWS:ABLE_ROWS,HIST:ABLE_HIST,tc:function(a,b,c,d){return tcAble(a,b,c,d);},noteInReport:true};
+// ---- Etika (OEM sweetened creamer), quote received 9 Dec 2026. One market (ALL). Loading per 20ft ASSUMED same as the same pack at other suppliers (1kg x 24 = 1,000; 390g x 48 = 1,325) - to be confirmed.
+var ETIKA_ROWS=[
+ {id:'k1',f:'scm',nm:'OEM Sweetened Creamer',spec:'1.5% protein, with vitamins, no whitener',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',lid:'Normal lid, brown carton',P:{ALL:29.50},flag:'Loading per 20ft assumed as the same pack at other suppliers - to be confirmed'},
+ {id:'k2',f:'scm',nm:'OEM Sweetened Creamer',spec:'1.5% protein, with vitamins, no whitener',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',lid:'Normal lid, brown carton',P:{ALL:26.00},flag:'Loading per 20ft assumed as the same pack at other suppliers - to be confirmed'}
+];
+var ETIKA_INFO={key:'etika',id:'09DEC26',date:'9 Dec 2026',validTill:'16 Dec 2026 (7 days from 9 Dec 2026)',shipFor:'ETD end January / early February 2027 only',origin:'FOB Port Klang, Malaysia',supplier:'Etika',eo:null,supMargin:5,minMarginLvl2:2.5,minMarginLvl1:2.5,
+  internalNote:'Etika · quote received 9 Dec 2026 · valid 7 days · OEM (own label), no whitener, with vitamins · MOQ 2 FCL per SKU · new SKU lead time 6-8 weeks · ETD end Jan / early Feb 2027'};
+function tcEtika(sd,hasFr,frName,fr){
+  var t=[];
+  t.push(['Incoterms','FOB Port Klang, Malaysia'+(hasFr?' (freight shown separately'+(frName?' to '+frName:'')+')':'')]);
+  t.push(['Payment','30% TT deposit, balance 70% TT before shipment, or 100% LC at sight']);
+  t.push(['Shipment',sd||'To be advised']);
+  t.push(['Delivery','New SKU: 6 to 8 weeks after deposit received and label / carton artwork finalised (subject to production schedule)']);
+  t.push(['Min. order','2 FCL per SKU per shipment']);
+  t.push(['Validity','Prices valid until '+ETIKA_INFO.validTill.replace(/ \(.*$/,'')+' for ETD end January / early February 2027 shipment only. Other shipment periods are subject to reconfirmation.']);
+  t.push(['Lid / pack','Normal lid, brown carton, as stated per line.']);
+  t.push(['Documents','Standard documents included: Invoice, Packing List, Certificate of Origin, Manufacturer Certificate of Analysis. Any other documents at buyer\'s cost.']);
+  t.push(['Packaging','Labels, cartons and other packaging printed or customised for the buyer\'s order are non-cancellable and non-refundable.']);
+  t.push(['Price','Subject to revision for changes in ingredient, raw material, labour, transport or currency costs, and to final confirmation.']);
+  t.push(['Risk','Risk of loss or damage passes to the Buyer upon loading at the port of origin. We recommend marine cargo insurance.']);
+  t.push(['Doc. notice','Buyer to ensure all required documents are informed to seller prior to any sales contract.']);
+  t.push(['Force maj.','Force majeure and supply allocation are at the seller\'s discretion.']);
+  return t;
+}
+SUPS.etika={key:'etika',label:'Etika',defMarket:'ALL',MK:['ALL'],MK_LBL:{ALL:'All markets'},MK_NOTE:{ALL:'OEM sweetened creamer, 1.5% protein, with vitamins, no whitener. Normal lid, brown carton.'},INFO:ETIKA_INFO,
+  FAM:{scm:'Sweetened Creamer'},ROWS:ETIKA_ROWS,HIST:[],tc:function(a,b,c,d){return tcEtika(a,b,c,d);},noteInReport:true};
 var CUR=SUPS.fnb;
 function useSup(k){CUR=SUPS[k];ROWS=CUR.ROWS;HIST=CUR.HIST;DAIRY_INFO=CUR.INFO;MK=CUR.MK;MK_LBL=CUR.MK_LBL;MK_NOTE=CUR.MK_NOTE;FAM=CUR.FAM;}
 function covers(L,f){return !L.only||L.only.indexOf(f)>=0;}
@@ -10932,7 +10958,7 @@ function effMargin(r){var m=D.rows[r.id].mgn;return m==null||isNaN(m)?D.margin:m
 function calc(r,mk){
   var base=r.P[mk];if(base==null)return null;
   var st=D.rows[r.id];var eo=eoOK(r)&&(st.eo||D.eoAll);var sur=eo?(DAIRY_INFO.eo[r.u]||0):0;
-  var fob=r4(base+sur);var m=Math.max(effMargin(r),lvl()===2?DAIRY_INFO.minMarginLvl2:0)/100;
+  var fob=r4(base+sur);var m=Math.max(effMargin(r),minM())/100;
   var est=r4(fob*(1-D.supM/100)),room=r4(fob-est);
   var off=r4(fob*(1+m));var kg=kgc(r);
   var frU=D.fr>0&&r.c20?r4(D.fr/r.c20):0;var pcv=prevCovers(r);
@@ -10942,7 +10968,8 @@ function calc(r,mk){
 }
 function vis(){return ROWS.filter(function(r){return r.P[D.market]!=null;});}
 function awaiting(){return ROWS.filter(function(r){return r.P[D.market]==null&&!r.nl;});}
-function clampMargin(v,showMsg){var min=lvl()===2?DAIRY_INFO.minMarginLvl2:0;if(isNaN(v))return null;if(v<min){if(showMsg)toast('Minimum margin for your user level is '+min+'%');return min;}return v;}
+function minM(){var l=lvl();if(l>=2)return DAIRY_INFO.minMarginLvl2||0;if(l===1)return DAIRY_INFO.minMarginLvl1||0;return 0;}
+function clampMargin(v,showMsg){var min=minM();if(isNaN(v))return null;if(v<min){if(showMsg)toast('Minimum margin for your user level is '+min+'%');return min;}return v;}
 
 // ---- UI ----
 function build(){
