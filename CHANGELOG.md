@@ -22,6 +22,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026D — Wing Agro 9 Dec 2026 (9 Dec 2026)
+- Wing Agro CP10 20L Yellow Jerry Can quoted USD 1,125/MT (was 1,135 on 8 Dec); CP8, 25L and the Low MCPD & GE lines follow the same rules (CP8 = CP10 + 15, Low = +40). Gap vs projection (8 Dec price moved by the base oil, CP10 1,030 to 1,025): projection 1,130, so the quote is DOWN 5 against the system (CP8 1,145 to 1,140, also -5).
+- Base oil last saved 9 Dec 14:28 (CP10 1,025, RBD Palm Oil 1,015, CP6 1,085, Stearin 980, PFAD 930, PK Olein 1,690, PK Oil 1,900, PK Stearin 2,630). List received 14:40 MY, after the save: no market-move adjustment, no staff prompt.
+- Delivery period kept at JANUARY 2027 (confirmed by Joel on 8 Dec).
+- Tested: 8/8 rows match, admin and staff, no page errors.
+
 ## V9DEC2026C — Dairies: new Compare tab (9 Dec 2026)
 - New **Compare** tab in Dairies (next to F&B Nutrition, Able Dairies and Etika), like the oil Compare. Same SKU = same product type, same protein % (and fat % for evaporated), same units per carton, pack size within 3% (so 380g and 390g are compared). Flavoured, filled, full-cream and different-spec products are not matched. Compared per MT.
 - Top table: for each SKU the lowest supplier FOB per MT of F&B Nutrition / Able Dairies / Etika, BEST supplier, best FOB per MT, how much cheaper than the next best (USD and %), and the next best supplier. Below it a side-by-side table per SKU: supplier, product / spec, pack, kg per carton, FOB per carton and per MT, margin, Oillio price per carton and per MT, and a **Quote** button that opens that supplier's tab with the line already ticked.
