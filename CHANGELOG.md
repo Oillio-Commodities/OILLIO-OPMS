@@ -5,6 +5,10 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026B — Etika loading per 20ft confirmed (9 Dec 2026)
+- Etika loading per 20ft confirmed by Joel: 1kg x 24 = 1,000 ctns (24.00 MT, as assumed); 390g x 48 = 1,330 ctns (24.90 MT; the assumed 1,325 was 5 ctns low). The "to be confirmed" flags are removed. Prices unchanged.
+- Tested: both lines show the new loading for admin and staff, no page errors.
+
 ## V9DEC2026A — Dairies: new supplier Etika (OEM sweetened creamer) (9 Dec 2026)
 - New supplier tab **Etika** in Dairies (next to F&B Nutrition and Able Dairies), same formula as the other suppliers: customer FOB/ctn = supplier FOB x (1 + margin); internal estimated supplier cost = supplier FOB x (1 - 5%) (supplier margin 5%, same as F&B and Able).
 - Quote of 9 Dec 2026 (FOB Port Klang), OEM Sweetened Creamer, 1.5% protein, with vitamins, no whitener, normal lid, brown carton: 1kg x 24 = USD 29.50/ctn (USD 1,229.17/MT supplier); 390g x 48 = USD 26.00/ctn (USD 1,388.89/MT supplier). At the default 5% margin the customer price is USD 30.98/ctn (1,290.63/MT) and USD 27.30/ctn (1,458.33/MT).

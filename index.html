@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V9DEC2026A';
+  var _v='V9DEC2026B';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -10864,10 +10864,10 @@ var ABLE_INFO={key:'able',id:'OCT26',date:'Oct 2026',validTill:'10 Nov 2026 (2 w
   internalNote:'Able Dairies \u00B7 list received 27 Oct 2026 \u00B7 validity 2 weeks \u00B7 MOQ 1 FCL \u00B7 payment & lead time as F&B \u00B7 UHT per-MT uses 1.03 kg/L'};
 SUPS.able={key:'able',label:'Able Dairies',defMarket:'ALL',MK:['ALL'],MK_LBL:{ALL:'All markets (indicative minimum prices)'},MK_NOTE:{ALL:'Indicative minimum price \u2014 other markets may be higher, subject to confirmation.'},INFO:ABLE_INFO,
   FAM:{scm:'Sweetened Condensed Milk / Creamer',evap:'Evaporated',uht:'UHT Milk'},ROWS:ABLE_ROWS,HIST:ABLE_HIST,tc:function(a,b,c,d){return tcAble(a,b,c,d);},noteInReport:true};
-// ---- Etika (OEM sweetened creamer), quote received 9 Dec 2026. One market (ALL). Loading per 20ft ASSUMED same as the same pack at other suppliers (1kg x 24 = 1,000; 390g x 48 = 1,325) - to be confirmed.
+// ---- Etika (OEM sweetened creamer), quote received 9 Dec 2026. One market (ALL). Loading per 20ft confirmed by Joel 9 Dec 11:09: 1kg x 24 = 1,000 ctns; 390g x 48 = 1,330 ctns.
 var ETIKA_ROWS=[
- {id:'k1',f:'scm',nm:'OEM Sweetened Creamer',spec:'1.5% protein, with vitamins, no whitener',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',lid:'Normal lid, brown carton',P:{ALL:29.50},flag:'Loading per 20ft assumed as the same pack at other suppliers - to be confirmed'},
- {id:'k2',f:'scm',nm:'OEM Sweetened Creamer',spec:'1.5% protein, with vitamins, no whitener',pk:'390g x 48',u:48,g:390,c20:1325,t:'can',lid:'Normal lid, brown carton',P:{ALL:26.00},flag:'Loading per 20ft assumed as the same pack at other suppliers - to be confirmed'}
+ {id:'k1',f:'scm',nm:'OEM Sweetened Creamer',spec:'1.5% protein, with vitamins, no whitener',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',lid:'Normal lid, brown carton',P:{ALL:29.50}},
+ {id:'k2',f:'scm',nm:'OEM Sweetened Creamer',spec:'1.5% protein, with vitamins, no whitener',pk:'390g x 48',u:48,g:390,c20:1330,t:'can',lid:'Normal lid, brown carton',P:{ALL:26.00}}
 ];
 var ETIKA_INFO={key:'etika',id:'09DEC26',date:'9 Dec 2026',validTill:'16 Dec 2026 (7 days from 9 Dec 2026)',shipFor:'ETD end January / early February 2027 only',origin:'FOB Port Klang, Malaysia',supplier:'Etika',eo:null,supMargin:5,minMarginLvl2:2.5,minMarginLvl1:2.5,
   internalNote:'Etika · quote received 9 Dec 2026 · valid 7 days · OEM (own label), no whitener, with vitamins · MOQ 2 FCL per SKU · new SKU lead time 6-8 weeks · ETD end Jan / early Feb 2027'};
