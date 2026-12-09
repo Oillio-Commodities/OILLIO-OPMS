@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026E — Apical 9 Dec gaps restated on today's base oil (9 Dec 2026)
+- Joel's 9 Dec base oil (screenshot 14:17 MY): CP10 1,025 (-5), Indonesia CP10 905, RBD Palm Oil MY 1,015 / ID 895 (-5), CP6 1,085, PK Olein 1,690 (-10), PK Oil 1,900 (-10), PK Stearin 2,630 (-5), Stearin 980, Coconut 2,075, PFAD 930 (unchanged). Not yet in the database at 14:18 (sync run by hand); to be saved by Joel.
+- Market move: none. The Apical list (14:13) came before any 9 Dec save, so the app takes the day's first save (CP10 1,025) as the quoted base: prices shown = Apical's quote, no staff prompt. No code change needed.
+- Gap vs projection (8 Dec price moved by each product's base oil), replacing the V9DEC2026D figures, USD/MT: Shortening x5 UP 5 (RBD ID -5); Low GE & 3MCPD x5 UP 5 (RBD MY -5); Jerry Can CP10 / CP8 UP 5 (CP10 -5); Spread Fat 0, HPS 20ft / 40ft 0 (Stearin 0); RCNO UP 40 (PK Olein -10); HCNO UP 30 (Coconut 0); HPKS DOWN 5 (PK Stearin -5); HPKO 38/40 and 40/42 UP 45 (PK Oil -10); HPKL UP 60 (PK Olein -10); CBR UP 30 (PK Olein -10).
+
+---
+
 ## V9DEC2026D — Apical list 9 Dec 2026 (9 Dec 2026)
 - Apical e-mail of 9 Dec (FOB Jakarta / Port Klang, valid EOD 9 Dec; supplier terms ignored) loaded as a full list (22 SKUs, id 09DEC26). Low GE & MCPDE 46/48 not printed: the e-mail gives 43/48 = 1,160 (SMP 43/47 & 46/48), so 46/48 Low is 1,160 too. HPS Flakes (40"fcl) Palletized mapped to the 40ft SKU as before.
 - Shipment: Apical now quotes **ETD MARCH 2027** (was Feb 2027); shipment banner updated.
