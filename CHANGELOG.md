@@ -5,6 +5,15 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V9DEC2026F — New oil supplier: Continental Resources (9 Dec 2026)
+- Joel (14:57 MY): Continental Resources, RBD Palm Olein CP10 in 20L jerry can USD 20.90 per can, FOB Port Klang, Jan 2027. New supplier button and tab "Continental", built the same way as every supplier: base oil CP10 + premium + packaging (KLK's cost for the same 20L jerry can, USD 103.57/MT); net 18 kg = USD 1,161.11/MT. Premium worked out at the 9 Dec base oil (CP10 1,025): +32.55.
+- Only this one SKU is quoted (no CP8 / Low MCPD invented). It moves with the base oil like the other suppliers; list id 09DEC26, received 14:57 after the last base save, so no market move and no staff prompt.
+- Loading per 20ft was not stated: 1,342 cartons (KLK's figure for the same 20L jerry can) is used for now and a note on the tab says so (freight per can and profit per FCL are provisional; price per MT is not affected).
+- Shipment period JANUARY 2027, FOB Port Klang (shown on the tab and on the quote confirm screen).
+- Also wired in: quote / PDF / WhatsApp (FOB Port Klang), freight and port options, Compare tab (joins "20ltr Jerrycan - P.Olein CP10"), the move strip, price log, Save & Log Reference.
+- Saving: Continental is stored in a new column of ref_prices ("cont", jsonb). SQL to run once in Supabase: alter table ref_prices add column if not exists cont jsonb; Until then Save & Log Reference still saves everything else and shows "Continental prices NOT stored in the database yet (SQL needed)". Until the column exists, Continental follows KLK Alami's saved base oil.
+- Competitor check (20L jerry can CP10, FOB, USD/MT at CP10 1,025): Wing Agro 1,125; IOI yellow 1,135 / green 1,148.90 / white 1,159.99; KLK Alami yellow 1,147.27 / white 1,149.97 / BM yellow 1,159.24; Continental 1,161.11; FGV 1,172.78 (19 Nov list moved by the base); KLK Alami transparent 1,185.06; Apical 1,233-1,245.
+
 ## V9DEC2026E — Apical 9 Dec gaps restated on today's base oil (9 Dec 2026)
 - Joel's 9 Dec base oil (screenshot 14:17 MY): CP10 1,025 (-5), Indonesia CP10 905, RBD Palm Oil MY 1,015 / ID 895 (-5), CP6 1,085, PK Olein 1,690 (-10), PK Oil 1,900 (-10), PK Stearin 2,630 (-5), Stearin 980, Coconut 2,075, PFAD 930 (unchanged). Not yet in the database at 14:18 (sync run by hand); to be saved by Joel.
 - Market move: none. The Apical list (14:13) came before any 9 Dec save, so the app takes the day's first save (CP10 1,025) as the quoted base: prices shown = Apical's quote, no staff prompt. No code change needed.
