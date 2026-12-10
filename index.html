@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V9DEC2026H';
+  var _v='V10DEC2026A';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -10546,7 +10546,7 @@ function getLiveFob(p, s){
   var premium=match?match.premium:(p.premium||0);
   var est=fcpo+premium+pkg_cost;
   var _r=est+(p.fob_delta||0);if(s==='abp')_r=_r*ABLE_MARKUP; /* Able price = Able FOB + 1.5% */
-  var _QA=(SUP_LISTS[s]&&(SUP_LISTS[s].base||SUP_LISTS[s].at))?_svQActive(s):null;if(_QA&&_QA.d<0){var _qt=_svListTarget(s,p.name,p.packing);if(_qt!=null&&_r<_qt)_r=_qt;} /* list applied at the base the supplier quoted on: if the base oil later falls below that, never show less than the supplier's actual quote */
+  var _QA=(typeof SUP_LISTS!=='undefined'&&SUP_LISTS&&SUP_LISTS[s]&&(SUP_LISTS[s].base||SUP_LISTS[s].at))?_svQActive(s):null; /* guard: getLiveFob also runs while the page loads, before SUP_LISTS exists (that silently emptied the Able Perfect tab from 24 Nov) */if(_QA&&_QA.d<0){var _qt=_svListTarget(s,p.name,p.packing);if(_qt!=null&&_r<_qt)_r=_qt;} /* list applied at the base the supplier quoted on: if the base oil later falls below that, never show less than the supplier's actual quote */
   return round4(_r);
 }function round4(v){return Math.round(v*10000)/10000;}
 function logPdfGeneration(customer,items){

@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V10DEC2026A — FIX: Able Perfect tab (SKUs and oil prices) was empty since 24 Nov (10 Dec 2026)
+- Joel found the Able Perfect tab showing no SKUs. Cause: the Able Perfect rows are built once while the page loads. From V24NOV2026C (24 Nov 15:28, "supplier quoted at earlier base oil") the price function reads the supplier lists, which do not exist yet at that moment, so the build failed silently and left the tab empty. The Able Perfect baseline inside the Compare tab was not affected (built separately), so it looked fine there.
+- Fix: the price function now skips the quoted-base step while the page is still loading. Tested admin and staff: 85 Able Perfect SKUs are back (same as before 24 Nov), prices match the Compare baseline (e.g. 20L jerry can CP10 1,164.13, 20kg Shortening 36/39 1,120.46), no page errors.
+- What changes for users: the Able Perfect supplier tab shows its SKUs again, and Able Perfect is again counted in the Compare best-price ranking and on quote lines that use it (as before 24 Nov). Customers' quotes are unchanged.
+- Not affected: the other suppliers' prices, Dairies, saved data. Able Perfect's own saved packaging / premium (abp_pkg) in the database was never overwritten, because the empty list was never saved by the app.
+
 ## V9DEC2026H — KLK shortening: certificate warning on the quote confirm screen (9 Dec 2026)
 - Joel: the KLK flexibags include Health and Phytosanitary certificates, the new Shortening 36/39 does not. The shortening quote does not carry the "inclusive of certificates" line (unchanged), and now the red "PLEASE TAKE NOTE" box on the confirm screen (before copy / PDF / WhatsApp) lists the shortening with: certificates and surveyor charges NOT included, low colour may cost extra (add as Additive), double-check with management / KLK before quoting. Same screen and wording style as the other follow-up alerts; flexibag items are not affected. Staff and admin both see it.
 
