@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V10DEC2026C — Apical list 10 Dec 2026 (10 Dec 2026)
+- Apical 10 Dec (FOB Jakarta / Port Klang, ETD Mar 2027, valid EOD 10 Dec), 22 SKUs, received 14:45 MY after the 13:13 base-oil save (CP10 1,045), so no market move and no staff prompt. Loading matches the sheet on every SKU (1,336 / 1,132 / 1,215 / 640 / 960 cartons).
+- Gap vs projection (9 Dec price moved by today's base, USD/MT): CP10 / CP8 jerry can -15; Shortening 36/39, 40/42, 48/52 -15, 43/47 and 46/48 -20; Spread Fat -15; HPS Flakes 20ft / 40ft -15; CBR -15; RCNO 0; HPKS -74; HPKO 38/40 -70; HPKL -30; Low GE & MCPDE 36/39 to 46/48 -40 to -45, 48/52 0. Out of pattern: HPKO 40/42 +30 and HCNO +35 (loaded as quoted on Joel's instruction "push"; 40/42 is now 90 above 38/40 where yesterday it was 10 below).
+- The quote screenshot was cropped on the right, so the last digit of each price was read from the visible part; the regular SKUs all land at -15 / -20, which supports the reading. Low GE & MCPDE 43/48 (SMP 43/47 & 46/48) = 1,140, so 46/48 Low is 1,140 too.
+
 ## V10DEC2026B — Dairies: new supplier Envictus (SCM 2.0% / 1.8% protein), dated 10 Dec 2026
 - Joel (15:39 MY): Envictus pricing, FOB. SCM 2.0% protein: 1kg USD 29.00, 390g USD 26.80. SCM 1.8% protein: 1kg USD 28.50, 390g USD 26.30. New tab "Envictus" in Dairies, built like Etika: same formula (supplier margin 5%, Oillio / ETG margin minimum 2.5% for User 1-4), quote, PDF and WhatsApp as Emerging Trend Global Sdn Bhd.
 - Dated: supplier list "10 Dec 2026" (id 10DEC26) shows on the tab banner, in the price history / change log and on the quote ("Prices as of 10 Dec 2026").
