@@ -5,6 +5,10 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V10DEC2026D — Wing Agro CP10 20L 1,155 (10 Dec 2026)
+- Wing Agro 10 Dec (received 15:51 MY, after the 13:13 base-oil save, CP10 1,045): CP10 20L jerry can USD 1,155 (CP8 1,170, Low MCPD & GE CP10 1,195 / CP8 1,210 by the usual +15 / +40). Shipment JANUARY 2027.
+- Gap vs projection (9 Dec 1,125 moved up 20 with the base): CP10 projection 1,145, quote 1,155 = UP 10; CP8 1,160 vs 1,170 = UP 10. No market move, no staff prompt. 8/8 rows match for admin and staff, no page errors.
+
 ## V10DEC2026C — Apical list 10 Dec 2026 (10 Dec 2026)
 - Apical 10 Dec (FOB Jakarta / Port Klang, ETD Mar 2027, valid EOD 10 Dec), 22 SKUs, received 14:45 MY after the 13:13 base-oil save (CP10 1,045), so no market move and no staff prompt. Loading matches the sheet on every SKU (1,336 / 1,132 / 1,215 / 640 / 960 cartons).
 - Gap vs projection (9 Dec price moved by today's base, USD/MT): CP10 / CP8 jerry can -15; Shortening 36/39, 40/42, 48/52 -15, 43/47 and 46/48 -20; Spread Fat -15; HPS Flakes 20ft / 40ft -15; CBR -15; RCNO 0; HPKS -74; HPKO 38/40 -70; HPKL -30; Low GE & MCPDE 36/39 to 46/48 -40 to -45, 48/52 0. Out of pattern: HPKO 40/42 +30 and HCNO +35 (loaded as quoted on Joel's instruction "push"; 40/42 is now 90 above 38/40 where yesterday it was 10 below).
