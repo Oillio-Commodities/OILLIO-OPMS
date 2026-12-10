@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V10DEC2026B — Dairies: new supplier Envictus (SCM 2.0% / 1.8% protein), dated 10 Dec 2026
+- Joel (15:39 MY): Envictus pricing, FOB. SCM 2.0% protein: 1kg USD 29.00, 390g USD 26.80. SCM 1.8% protein: 1kg USD 28.50, 390g USD 26.30. New tab "Envictus" in Dairies, built like Etika: same formula (supplier margin 5%, Oillio / ETG margin minimum 2.5% for User 1-4), quote, PDF and WhatsApp as Emerging Trend Global Sdn Bhd.
+- Dated: supplier list "10 Dec 2026" (id 10DEC26) shows on the tab banner, in the price history / change log and on the quote ("Prices as of 10 Dec 2026").
+- NOT stated by Envictus, so assumed and flagged on the tab: units per carton and loading per 20ft (1kg x 24 = 1,000 ctn; 390g x 48 = 1,330 ctn, as Etika / Able), port (shown as "FOB (port to be confirmed)"), validity and shipment period (shown as to be confirmed; quote terms say validity and shipment are subject to reconfirmation). Standard dairy payment wording, no Envictus terms used.
+- Compare tab: Envictus joins the like-for-like groups: SCM 1.8% protein 1kg / 390g (vs F&B Nutrition) and SCM 2% protein 1kg (vs Able Dairies; Envictus is USD 8.33/MT cheaper) and 390g (Envictus dearer by 107.61/MT).
+- Tested at User 0-4: tab, banner, margin clamp (2.5% for User 1-4), compare, no page errors.
+
 ## V10DEC2026A — FIX: Able Perfect tab (SKUs and oil prices) was empty since 24 Nov (10 Dec 2026)
 - Joel found the Able Perfect tab showing no SKUs. Cause: the Able Perfect rows are built once while the page loads. From V24NOV2026C (24 Nov 15:28, "supplier quoted at earlier base oil") the price function reads the supplier lists, which do not exist yet at that moment, so the build failed silently and left the tab empty. The Able Perfect baseline inside the Compare tab was not affected (built separately), so it looked fine there.
 - Fix: the price function now skips the quoted-base step while the page is still loading. Tested admin and staff: 85 Able Perfect SKUs are back (same as before 24 Nov), prices match the Compare baseline (e.g. 20L jerry can CP10 1,164.13, 20kg Shortening 36/39 1,120.46), no page errors.

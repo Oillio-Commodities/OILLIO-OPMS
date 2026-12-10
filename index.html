@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V10DEC2026A';
+  var _v='V10DEC2026B';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -10958,6 +10958,30 @@ function tcEtika(sd,hasFr,frName,fr){
 }
 SUPS.etika={key:'etika',label:'Etika',defMarket:'ALL',MK:['ALL'],MK_LBL:{ALL:'All markets'},MK_NOTE:{ALL:'OEM sweetened creamer, 1.5% protein, with vitamins, no whitener. Normal lid, brown carton.'},INFO:ETIKA_INFO,
   FAM:{scm:'Sweetened Creamer'},ROWS:ETIKA_ROWS,HIST:[],tc:function(a,b,c,d){return tcEtika(a,b,c,d);},noteInReport:true};
+// ---- Envictus (new Dairies supplier, 10 Dec 2026): sweetened condensed milk (SCM), 2.0% and 1.8% protein, FOB. Same formula as the other suppliers (supplier margin 5%, Oillio margin min 2.5%).
+// NOT stated by Envictus: units per carton, loading per 20ft, port, validity, shipment. Assumed 1kg x 24 (1,000 ctn / 20ft) and 390g x 48 (1,330 ctn / 20ft) = same cans as Etika / Able; to be confirmed.
+var ENVICTUS_ROWS=[
+ {id:'v1',f:'scm',nm:'Sweetened Condensed Milk (SCM)',spec:'2.0% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ALL:29.00}},
+ {id:'v2',f:'scm',nm:'Sweetened Condensed Milk (SCM)',spec:'2.0% protein',pk:'390g x 48',u:48,g:390,c20:1330,t:'can',P:{ALL:26.80}},
+ {id:'v3',f:'scm',nm:'Sweetened Condensed Milk (SCM)',spec:'1.8% protein',pk:'1kg x 24',u:24,g:1000,c20:1000,t:'can',P:{ALL:28.50}},
+ {id:'v4',f:'scm',nm:'Sweetened Condensed Milk (SCM)',spec:'1.8% protein',pk:'390g x 48',u:48,g:390,c20:1330,t:'can',P:{ALL:26.30}}
+];
+var ENVICTUS_INFO={key:'envictus',id:'10DEC26',date:'10 Dec 2026',validTill:'to be confirmed with Envictus',shipFor:'Shipment period to be confirmed',origin:'FOB (port to be confirmed)',supplier:'Envictus',eo:null,supMargin:5,minMarginLvl2:2.5,minMarginLvl1:2.5,
+  internalNote:'Envictus \u00B7 prices received 10 Dec 2026 \u00B7 SCM 2.0% protein: 1kg USD 29.00 / 390g USD 26.80; SCM 1.8% protein: 1kg USD 28.50 / 390g USD 26.30 \u00B7 FOB \u00B7 units per carton, loading, port, validity and shipment NOT stated (assumed 1kg x 24 = 1,000 ctn, 390g x 48 = 1,330 ctn as Etika)'};
+function tcEnvictus(sd,hasFr,frName,fr){
+  var t=[];
+  t.push(['Incoterms','FOB'+(hasFr?' (freight shown separately'+(frName?' to '+frName:'')+')':'')]);
+  t.push(['Payment','30% TT deposit, balance 70% TT before shipment, or 100% LC at sight']);
+  t.push(['Shipment',sd||'To be advised']);
+  t.push(['Validity','Prices as of '+ENVICTUS_INFO.date+'. Validity and shipment period are subject to reconfirmation.']);
+  t.push(['Price','Subject to revision for changes in ingredient, raw material, labour, transport or currency costs, and to final confirmation.']);
+  t.push(['Risk','Risk of loss or damage passes to the Buyer upon loading at the port of origin. We recommend marine cargo insurance.']);
+  t.push(['Doc. notice','Buyer to ensure all required documents are informed to seller prior to any sales contract.']);
+  t.push(['Force maj.','Force majeure and supply allocation are at the seller\'s discretion.']);
+  return t;
+}
+SUPS.envictus={key:'envictus',label:'Envictus',defMarket:'ALL',MK:['ALL'],MK_LBL:{ALL:'All markets'},MK_NOTE:{ALL:'Sweetened condensed milk (SCM), 2.0% and 1.8% protein. Units per carton and loading per 20ft not stated by Envictus: 1kg x 24 (1,000 ctn) and 390g x 48 (1,330 ctn) assumed, to be confirmed. Port, validity and shipment period not stated.'},INFO:ENVICTUS_INFO,
+  FAM:{scm:'Sweetened Condensed Milk'},ROWS:ENVICTUS_ROWS,HIST:[],tc:function(a,b,c,d){return tcEnvictus(a,b,c,d);},noteInReport:true};
 var CUR=SUPS.fnb;
 function useSup(k){CUR=SUPS[k];ROWS=CUR.ROWS;HIST=CUR.HIST;DAIRY_INFO=CUR.INFO;MK=CUR.MK;MK_LBL=CUR.MK_LBL;MK_NOTE=CUR.MK_NOTE;FAM=CUR.FAM;}
 function covers(L,f){return !L.only||L.only.indexOf(f)>=0;}
@@ -11206,7 +11230,7 @@ function cmpHtml(){
   saveSupState();
   var mk=D.cmpMk||'ASEAN',B=cmpBuild(mk),I=internal();
   var TH='style="padding:7px 9px;text-align:right;white-space:nowrap"',THL='style="padding:7px 9px;text-align:left;white-space:nowrap"';
-  var ks=Object.keys(SUPS),SC={fnb:'#e8f4ff',able:'#fdeef1',etika:'#fff8e1'},TC={fnb:'#0a3d8a',able:'#8a0a2a',etika:'#6a3800'};
+  var ks=Object.keys(SUPS),SC={fnb:'#e8f4ff',able:'#fdeef1',etika:'#fff8e1',envictus:'#eaf6ec'},TC={fnb:'#0a3d8a',able:'#8a0a2a',etika:'#6a3800',envictus:'#1d6b34'};
   function chip(k){return '<span style="background:'+(SC[k]||'#eee')+';color:'+(TC[k]||'#333')+';padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:700;white-space:nowrap">'+esc(SUPS[k].label)+'</span>';}
   var h='<div class="dy-card"><div class="dy-h">Compare suppliers on the same SKU <small>(FOB Port Klang, USD)</small></div>'+
    '<div class="dy-hint" style="margin:0 0 8px">Like-for-like = same product type, same protein (and fat for evaporated), same units per carton and pack size within 3% (e.g. 380g and 390g). Prices are compared per MT so small pack differences do not distort. Products with a different spec, flavour or pack are not compared.</div>'+
