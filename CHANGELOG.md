@@ -5,6 +5,15 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V14DEC2026A — KLK Alami 14 Dec list: new CP8 products (CP10 + USD 10)
+- KLK Alami 14 Dec (Port Klang, shipment JAN 2027): 92 rows loaded, all verified against the sheet. Received after the 13:07 base-oil save (CP10 1,040), so no market move.
+- KLK now labels its former CP10 jerry can / tin / BIB / drum / flexibag olein as **CP8**. 33 new products "RBD PALM OLEIN CP8" created (same packings as the CP10 ones), priced as CP10 base oil + USD 10 (Joel). They show in the KLK tab, quotes and Compare (with Wing Agro / IOI / Apical CP8).
+- The 35 old KLK CP10 products are kept but are not on the new list, so the quote screen warns "NOT on the KLK Alami list of 14 Dec: outdated" if staff pick them. Note added to the KLK tab.
+- Gap vs projection (8 Dec quote moved by the base, CP10 +10): CP8 quotes are +7.9 to +9.6 above the CP10 projection (avg +8.8), i.e. -2.1 to -0.4 against CP10 + 10. Other palm lines are also about +8 above projection (CP6 +7.5, RBD Palm Oil 36-39 +9.5, ghee +7.4, butter oil substitute +8.9). Stearin about -18.6, PFAD about -28.6, shortening -13.4 to +9.1, margarine about -1.
+- Joel: hard-refresh and press Save & Log Reference on the KLK tab.
+
+---
+
 ## V11DEC2026A — Apical list 11 Dec 2026
 - Apical 11 Dec (FOB Jakarta / Dumai): same 22 SKUs, all 22 rows verified against the e-mail. Read 16:06 MY, before the 16:08 base-oil save (CP10 1,045 unchanged; PK olein/oil -20, PK stearin -9), so the list holds at the quote.
 - Gap vs projection (10 Dec list moved by today's base): all lines UP. Shortening and Low GE 36/39 to 46/48 +45, 48/52 +30, Spread Fat +25, jerry can CP10/CP8 +25, HPS Flakes +25/+30, RCNO +50, HCNO +30, HPKS +59, HPKO +70, HPKL +70, CBR +60. Joel: forward pricing, pushed as quoted.
