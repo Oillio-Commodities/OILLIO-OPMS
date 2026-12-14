@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V14DEC2026B — KLK Alami 14 Dec list loaded as CP10 (CP8 products cancelled)
+- KLK apologised: the 14 Dec sheet labelled the jerry can / tin / BIB / drum / flexibag olein as CP8 by mistake, it is CP10 as before. The 33 CP8 products added in V14DEC2026A are **removed**; the old CP10 products carry the new prices again (92 of 92 rows verified against the sheet, shipment JAN 2027, no market move: received after the 13:07 base save, CP10 1,040).
+- List id is now 14DEC26B so the prices reload even if V14DEC2026A had already been saved. Any CP8 rows saved in the database are ignored (tested).
+- Gap vs projection (8 Dec quote moved by the base, CP10 +10): the CP10 olein rows are +7.9 to +9.6 above (avg +8.8). Other palm lines are also about +8 above (CP6 +7.5, RBD Palm Oil 36-39 +9.5, ghee +7.4, butter oil substitute +8.9). Stearin about -18.6, PFAD about -28.6, shortening -13.4 to +9.1, margarine about -1.
+- Joel: hard-refresh and press Save & Log Reference on the KLK tab.
+
+---
+
 ## V14DEC2026A — KLK Alami 14 Dec list: new CP8 products (CP10 + USD 10)
 - KLK Alami 14 Dec (Port Klang, shipment JAN 2027): 92 rows loaded, all verified against the sheet. Received after the 13:07 base-oil save (CP10 1,040), so no market move.
 - KLK now labels its former CP10 jerry can / tin / BIB / drum / flexibag olein as **CP8**. 33 new products "RBD PALM OLEIN CP8" created (same packings as the CP10 ones), priced as CP10 base oil + USD 10 (Joel). They show in the KLK tab, quotes and Compare (with Wing Agro / IOI / Apical CP8).
