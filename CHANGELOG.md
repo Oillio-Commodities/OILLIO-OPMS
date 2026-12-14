@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V14DEC2026C — Apical list 14 Dec 2026 (March shipment)
+- Apical 14 Dec (FOB Jakarta / Dumai), shipment ETD MARCH 2027: same 22 SKUs, all 22 rows verified against the e-mail. Read 17:53 MY, after the 16:48 base-oil save (CP10 1,040), so no market move.
+- Gap vs projection (11 Dec quote moved by the base): UP shortening 36/39 +20, 38/40 & 40/42 +15, 43/47 +15, 46/48 +10, Spread Fat +10, HPS 20ft +10, jerry can CP10/CP8 +15, Low GE 36/39 +40, other Low GE +35. DOWN shortening 48/52 -25, HPS 40ft -30, RCNO -10, HCNO -10, HPKS -50, HPKO -35, HPKL -50, CBR -25, Low GE 48/52 -10. The PK lines are overstated because the system holds the 11 Dec quote: on a pure base basis (PK olein -15, PK oil -30, PK stearin -9 since the 11 Dec quote) they are HPKS -41, HPKO -20, HPKL -35, CBR -10, RCNO +20.
+- The e-mail has no 38/40 line (SHT 40/42 1,165 only): mapped to the '38/40 & 40/42' SKU. Joel: pushed as quoted.
+
+---
+
 ## V14DEC2026B — KLK Alami 14 Dec list loaded as CP10 (CP8 products cancelled)
 - KLK apologised: the 14 Dec sheet labelled the jerry can / tin / BIB / drum / flexibag olein as CP8 by mistake, it is CP10 as before. The 33 CP8 products added in V14DEC2026A are **removed**; the old CP10 products carry the new prices again (92 of 92 rows verified against the sheet, shipment JAN 2027, no market move: received after the 13:07 base save, CP10 1,040).
 - List id is now 14DEC26B so the prices reload even if V14DEC2026A had already been saved. Any CP8 rows saved in the database are ignored (tested).
