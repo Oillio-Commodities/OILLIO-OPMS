@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V15DEC2026A — Apical list 15 Dec 2026 (March shipment)
+- Apical 15 Dec (FOB Jakarta / Dumai), ETD MARCH 2027: same 22 SKUs, all 22 rows verified against the e-mail. Read 14:29 MY, after the 13:44 base-oil save (CP10 1,055, +15), so no market move. SHT 40/42 (1,145) goes on the '38/40 & 40/42' SKU.
+- Gap vs projection (14 Dec quote moved by the base): UP HPKS +55, HPKO 38/40 +55, HPKL +55, CBR +40, HPS 40ft +10, HPKO 40/42 / shortening 48/52 / Low GE 48/52 +5. DOWN HCNO -50, RCNO -45, shortening 36/39 -40, Low GE 36/39 -40, shortening 38/40 & 40/42 and 43/47 -35, Low GE 38/42 to 46/48 -35, shortening 46/48 -30, jerry can CP10/CP8 -30, Spread Fat -25, HPS 20ft -25.
+- Joel: it is a return to the 11 Dec level (list to list vs 11 Dec: within about 10 on most lines, RCNO/HCNO -60, HPKO 40/42 -35), so 14 Dec was the high point. Pushed as quoted.
+
+---
+
 ## V14DEC2026C — Apical list 14 Dec 2026 (March shipment)
 - Apical 14 Dec (FOB Jakarta / Dumai), shipment ETD MARCH 2027: same 22 SKUs, all 22 rows verified against the e-mail. Read 17:53 MY, after the 16:48 base-oil save (CP10 1,040), so no market move.
 - Gap vs projection (11 Dec quote moved by the base): UP shortening 36/39 +20, 38/40 & 40/42 +15, 43/47 +15, 46/48 +10, Spread Fat +10, HPS 20ft +10, jerry can CP10/CP8 +15, Low GE 36/39 +40, other Low GE +35. DOWN shortening 48/52 -25, HPS 40ft -30, RCNO -10, HCNO -10, HPKS -50, HPKO -35, HPKL -50, CBR -25, Low GE 48/52 -10. The PK lines are overstated because the system holds the 11 Dec quote: on a pure base basis (PK olein -15, PK oil -30, PK stearin -9 since the 11 Dec quote) they are HPKS -41, HPKO -20, HPKL -35, CBR -10, RCNO +20.
