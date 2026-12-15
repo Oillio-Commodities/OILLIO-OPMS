@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V15DEC2026B — IOI list 15 Dec 2026 (prices unchanged from 3 Dec)
+- IOI 15 Dec ("Current price", FOB, Jan'27 shipment, subject to IOI reconfirmation): e-mail forwarded 15 Dec 2026, 15:41 MY. All 27 prices (flexibag CP10/CP8/CP6, jerry cans, 5L x 4 pet bottle, 20kg BIB) are identical to the 3 Dec list, checked row by row against the screenshot. 27 of 27 rows verified for admin and staff.
+- Gap vs projection (3 Dec price moved by the base: CP10 1,040 on 3 Dec, 1,055 now): every row is DOWN 15 (flexibag CP10 projection 1,095 vs quote 1,080; 20L yellow jerry can 1,165 vs 1,150). IOI did not move with the market. Prices staff see drop 15 on every IOI row. No market move on load (CP10 1,055 unchanged at the 13:44 and 15:54 base saves).
+- Joel: hard-refresh and press Save & Log Reference on the IOI tab.
+
+---
+
 ## V15DEC2026A — Apical list 15 Dec 2026 (March shipment)
 - Apical 15 Dec (FOB Jakarta / Dumai), ETD MARCH 2027: same 22 SKUs, all 22 rows verified against the e-mail. Read 14:29 MY, after the 13:44 base-oil save (CP10 1,055, +15), so no market move. SHT 40/42 (1,145) goes on the '38/40 & 40/42' SKU.
 - Gap vs projection (14 Dec quote moved by the base): UP HPKS +55, HPKO 38/40 +55, HPKL +55, CBR +40, HPS 40ft +10, HPKO 40/42 / shortening 48/52 / Low GE 48/52 +5. DOWN HCNO -50, RCNO -45, shortening 36/39 -40, Low GE 36/39 -40, shortening 38/40 & 40/42 and 43/47 -35, Low GE 38/42 to 46/48 -35, shortening 46/48 -30, jerry can CP10/CP8 -30, Spread Fat -25, HPS 20ft -25.

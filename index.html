@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V15DEC2026A';
+  var _v='V15DEC2026B';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -8838,7 +8838,7 @@ function waRows(){
 // Unit price -> USD/MT = unit price / net kg per unit x 1000 (e.g. 20L yellow jerry can 21.05 / 18 kg x 1000 = 1,169.44/MT). CP8 = CP10 + 10/MT and CP6 = CP10 + 90/MT for every SKU.
 // On each new IOI list: update IOI_CP10_LIST (Flexibag, USD/MT) and the CP10 unit prices in IOI_UNIT.
 var IOI_CP10_LIST=1080,IOI_CP8_ADD=10,IOI_CP6_ADD=90,IOI_HEAT_ADD=5;
-var IOI_UNIT={'20L WHITE JERRY CAN':[21.15,18.0,21.30,22.75],'5L X 4 WHITE JERRY CANS PER CARTON':[22.10,18.0,22.30,23.75],'25L YELLOW JERRY CAN':[25.80,22.5,26.05,27.85],'20L YELLOW JERRY CAN':[20.70,18.0,20.90,22.35],'20L GREEN JERRY CAN':[20.95,18.0,21.10,null],'18L YELLOW JERRY CAN':[18.85,16.2,19.00,null],'5L X 4 PET BOTTLES PER CARTON':[21.45,18.0,21.60,23.05],'20KG BIB':[22.15,20.0,22.35,null]}; // [CP10, net kg, CP8, CP6] USD per unit - IOI list 3 Dec 2026, Jan'27 shipment, subject to IOI reconfirmation (earlier lists in CHANGELOG)
+var IOI_UNIT={'20L WHITE JERRY CAN':[21.15,18.0,21.30,22.75],'5L X 4 WHITE JERRY CANS PER CARTON':[22.10,18.0,22.30,23.75],'25L YELLOW JERRY CAN':[25.80,22.5,26.05,27.85],'20L YELLOW JERRY CAN':[20.70,18.0,20.90,22.35],'20L GREEN JERRY CAN':[20.95,18.0,21.10,null],'18L YELLOW JERRY CAN':[18.85,16.2,19.00,null],'5L X 4 PET BOTTLES PER CARTON':[21.45,18.0,21.60,23.05],'20KG BIB':[22.15,20.0,22.35,null]}; // [CP10, net kg, CP8, CP6] USD per unit - IOI list 3 Dec 2026, IOI sent the same prices again on 15 Dec 2026 (e-mail forwarded 15:41 MY, 'Current price'), Jan'27 shipment, subject to IOI reconfirmation (earlier lists in CHANGELOG)
 var IOI_NO_CP6={'20L GREEN JERRY CAN':1,'18L YELLOW JERRY CAN':1,'20KG BIB':1};
 // FGV list of 19 Nov 2026 (FOB Pasir Gudang, Dec 2026 shipment, validity 11pm 19 Nov). Quoted in USD PER UNIT: [CP10 unit, net kg, CP8 unit].
 // Base oil on 19 Nov (Malaysia CP10) = 1,045: the list is applied at THAT base oil, so today's price = quote moved by the base oil since.
@@ -8907,7 +8907,7 @@ var SUP_LISTS={
   klkpg:{id:'09DEC26',day:'2026-12-09',at:'2026-12-09T19:30:00+08:00',label:'9 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_23NOV26,name:'KLK'},
   apical:{id:'15DEC26',day:'2026-12-15',label:'15 Dec 2026',uplift:0,at:'2026-12-15T14:29:00+08:00',rows:APC_LIST_15DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
-  ioi:{id:'03DEC26',day:'2026-12-03',at:'2026-12-03T16:40:00+08:00',label:'3 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
+  ioi:{id:'15DEC26',day:'2026-12-15',at:'2026-12-15T15:41:00+08:00',label:'15 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
 
   cont:{id:'09DEC26',day:'2026-12-09',at:'2026-12-09T14:57:00+08:00',label:'9 Dec 2026',uplift:0,partial:true,rows:contRows(),name:'Continental'},
   fgv:{id:'19NOV26',day:'2026-11-19',label:'19 Nov 2026',uplift:0,base:FGV_LIST_BASE,rows:fgvRows(),name:'FGV'},
@@ -10681,7 +10681,7 @@ var SUP_SHIP={
   apical:{nm:'Apical',id:'15DEC26',per:'ETD MARCH 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'14DEC26B',per:'JANUARY 2027',extra:''},
   klkpg:{nm:'KLK (Pasir Gudang)',id:'09DEC26',per:'JANUARY 2027',lowper:'TBA',extra:'FOB Pasir Gudang, 20ft.'},
-  ioi:{nm:'IOI',id:'03DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
+  ioi:{nm:'IOI',id:'15DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
   abp:{nm:'Able Perfect',id:null,per:'DECEMBER 2026',extra:''},
   wingagro:{nm:'Wing Agro',id:'10DEC26',per:'JANUARY 2027',extra:''},
   cont:{nm:'Continental Resources',id:'09DEC26',per:'JANUARY 2027',extra:'FOB Port Klang. Only the 20L jerry can CP10 is quoted.'},
