@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V17DEC2026A — One Terms & Conditions wording everywhere (17 Dec 2026)
+- Joel's instruction: follow the T&C format of the 14 Dec quote (Incoterms line, External Documents (indicative pricing) 1-5, Special Clauses 6-10 incl. GRI/PSS/PCS, liner, BL to order, documents, risk-of-loss/insurance) in both PDF and WhatsApp copy.
+- WhatsApp/copy text (FOB and FOB-with-freight), the on-screen T&C, the print preview and the PDF report now all use that same wording from one place (buildTcText). PDF now also shows the Incoterms line and the same document/clause wording.
+- What changes for users: the FOB quote no longer drops clauses 6-8 (GRI/PSS/PCS, liner, BL to order); the old report page line "payment 15 working days before loading" is gone; payment is 30% deposit, 70% against copy BL everywhere. Dairy (ETG) quotes unchanged.
+
+---
+
 ## V16DEC2026D — KLK Alami list 16 Dec 2026 (shipment JAN 2027)
 - KLK Alami (Port Klang) full list of 16 Dec (92 rows, FOB per MT, shipment JAN 2027) loaded as the current list (id 16DEC26); all 92 rows verified at admin and staff. Received 21:40 MY; base oil last saved 21:40 (CP10 1,070, unchanged since 16:03), so no market move.
 - Gap vs projection (14 Dec quote moved by the base: CP10 +30, RBD +30, stearin +10, PFAD 0). UP: CP10 olein +22.6 to +23.2 on all 33 packings (20L yellow jerry can 1,224.42 vs projection 1,201.56), CP6 +22.9 to +23.3, vegetable ghee +23.0 to +24.5, RBD Palm Oil 36-39 +22.6 / +22.7, butter oil substitute +22.9, shortening 33-36 +22.9, 36-39 +16.6. DOWN: RBD Palm Stearin about -82 (20kg carton 1,095.18 vs 1,177.45), PFAD about -92 (200L drum 1,082.63 vs 1,174.70), shortening 52-56 -102, 46-48 -52, 42-46 -27, 48-52 and 40-42 -2, margarine all purpose -11, pastry -17.

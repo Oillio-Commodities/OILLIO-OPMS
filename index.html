@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V16DEC2026D';
+  var _v='V17DEC2026A';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -3206,38 +3206,8 @@ function buildRpt(){
   return r;
 }
 
-function tcCif(sd){
-  var NL=String.fromCharCode(10);
-  return 'Payment  : 30% deposit, balance 70% against copy BL'+NL
-    +'Shipment : '+sd+NL+'Brand    : Oillio House Brand'+NL
-    +'(For OEM / private label: min 5 FCL per SKU per shipment)'+NL+NL
-    +'External documents (indicative pricing, latest may differ):'+NL
-    +'1. Government Health Certificate = USD150/BL set'+NL
-    +'2. Government Phyto Certificate = USD150/BL set'+NL
-    +'3. External Certificate of Analysis = USD100/BL set'+NL
-    +'4. Certificate of Origin (Chamber of Commerce) = USD30/BL set'+NL
-    +'5. Cargo Tracking Note & External Inspection on buyer'+String.fromCharCode(39)+'s account.'+NL+NL
-    +'SPECIAL CLAUSES:'+NL
-    +'6. Any additional GRI/PSS/PCS imposed by shipping liner before vessel/loading date will be charged to buyer at cost.'+NL
-    +'7. Shipper to decide on shipping liner.'+NL
-    +'8. BL under consignee is '+String.fromCharCode(34)+'to order'+String.fromCharCode(34)+' unless full payment received before draft BL.'+NL
-    +'9. Buyer'+String.fromCharCode(39)+'s responsibility to ensure all required documents are informed to seller prior to any sales contract.'+NL;
-}
-
-function tcFob(sd){
-  var NL=String.fromCharCode(10);
-  return 'Payment  : 30% deposit, balance 70% against copy BL'+NL
-    +'Shipment : '+sd+NL+'Brand    : Oillio House Brand'+NL
-    +'(For OEM / private label: min 5 FCL per SKU per shipment)'+NL+NL
-    +'External documents (indicative pricing, latest may differ):'+NL
-    +'1. Government Health Certificate = USD150/BL set'+NL
-    +'2. Government Phyto Certificate = USD150/BL set'+NL
-    +'3. External Certificate of Analysis = USD100/BL set'+NL
-    +'4. Certificate of Origin (Chamber of Commerce) = USD30/BL set'+NL
-    +'5. Cargo Tracking Note & External Inspection on buyer'+String.fromCharCode(39)+'s account.'+NL
-    +'6. Buyer'+String.fromCharCode(39)+'s responsibility to ensure all required documents are informed to seller prior to any sales contract.'+NL
-    +'7. Please note that under current shipments arrangement, the risk of loss or damage during transit transfers to the Buyer upon loading at the port of origin. To protect your investment against maritime risks, we strongly recommend securing marine cargo insurance. We can gladly arrange this coverage on your behalf and include the cost in your final invoice.'+NL;
-}
+function tcCif(sd){ return buildTcText(true,'',0,sd,false,true); }
+function tcFob(sd){ return buildTcText(false,'',0,sd,false,true); }
 
 el('cp10').addEventListener('input',function(){S.cp10=parseFloat(this.value)||0;S.oilManual=false;updateOilPrice();rOilSel();rTable();rSum();});
 el('oilSel').addEventListener('change',function(){S.oilName=this.value;S.oilManual=false;updateOilPrice();updBanner();rCats();rSub();rTable();rSum();checkOilStale(S.oilName);});
@@ -3820,14 +3790,14 @@ function doPrint(){if(_svBlockSim('the PDF report'))return;
       doc.setTextColor.apply(doc,G);doc.setFontSize(8.5);doc.setFont('helvetica','bold');
       doc.text(hasFr?'FOB Terms (with Freight)':'FOB Terms',margin+2,tcY);
       tcY+=5;doc.setFont('helvetica','normal');doc.setTextColor.apply(doc,DK);doc.setFontSize(7.5);
-      var tc=['Payment  : 30% deposit, balance 70% against copy BL','Shipment : '+(sd||'As per shipment period stated'),'Brand     : Oillio House Brand (OEM/private label: min 5 FCL per SKU per shipment)'];
+      var tc=['Incoterms : '+(hasFr?'FOB (with Freight)':'FOB'),'Payment  : 30% deposit, balance 70% against copy BL','Shipment : '+(sd||'As per shipment period stated'),'Brand    : Oillio House Brand','(OEM/private label: min 5 FCL per SKU per shipment)'];
       if(hasFr&&_frName)tc.push('Freight   : '+_frName+(_fr>0&&!_frMixed()?' — USD '+Math.round(_fr)+'/FCL':''));
       tc.forEach(function(t){doc.text(t,margin,tcY);tcY+=4.5;});
       tcY+=2;
-      doc.setFont('helvetica','bold');doc.text('External Documents (indicative):',margin,tcY);tcY+=4.5;doc.setFont('helvetica','normal');
-      ['Govt Health Certificate = USD150/BL set','Govt Phyto Certificate = USD150/BL set','External Certificate of Analysis = USD100/BL set','Certificate of Origin (Chamber) = USD30/BL set','Cargo Tracking & External Inspection on buyer account'].forEach(function(t,i){doc.text((i+1)+'. '+t,margin+2,tcY);tcY+=4.2;});
+      doc.setFont('helvetica','bold');doc.text('External Documents (indicative pricing):',margin,tcY);tcY+=4.5;doc.setFont('helvetica','normal');
+      ['Govt Health Certificate = USD 150/BL set','Govt Phyto Certificate = USD 150/BL set','External Certificate of Analysis = USD 100/BL set','Certificate of Origin (Chamber) = USD 30/BL set','Cargo Tracking Note & External Inspection on buyer account'].forEach(function(t,i){doc.text((i+1)+'. '+t,margin+2,tcY);tcY+=4.2;});
       tcY+=2;doc.setFont('helvetica','bold');doc.text('Special Clauses:',margin,tcY);tcY+=4.5;doc.setFont('helvetica','normal');
-      ['GRI/PSS/PCS by shipping liner before loading charged to buyer.','Shipper to decide on shipping liner.','BL under consignee is to order unless full payment received before draft BL.','Buyer to ensure all required documents informed to seller prior to sales contract.','Please note that under current shipments arrangement, the risk of loss or damage during transit transfers to the Buyer upon loading at the port of origin. To protect your investment against maritime risks, we strongly recommend securing marine cargo insurance. We can gladly arrange this coverage on your behalf and include the cost in your final invoice.'].forEach(function(t,i){
+      ['Any additional GRI/PSS/PCS by shipping liner before loading charged to buyer.','Shipper to decide on shipping liner.','BL under consignee is to order unless full payment received before draft BL.','Buyer responsibility to ensure all required documents informed to seller prior to sales contract.','Please note that under current shipments arrangement, the risk of loss or damage during transit transfers to the Buyer upon loading at the port of origin. To protect your investment against maritime risks, we strongly recommend securing marine cargo insurance. We can gladly arrange this coverage on your behalf and include the cost in your final invoice.'].forEach(function(t,i){
         var numLabel=(i+6)+'. ';
         var indentX=margin+2+doc.getTextWidth(numLabel);
         var lines=doc.splitTextToSize(t,cW-2-doc.getTextWidth(numLabel));
@@ -4017,21 +3987,7 @@ function openPrintPreview(){if(_svBlockSim('the PDF report'))return;
   if(showTcFob||showTcCif){
     html_+='<div style="background:#fff8e0;border:1px solid #ffe0b2;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:.73rem;color:#5d4037;line-height:1.85">';
     html_+='<b style="color:#0a3d62">Terms & Conditions</b><br>**Price subject to final confirmation<br>';
-    if(showTcFob){
-      html_+='<br><b style="color:#1a7a4a">FOB Terms:</b><br>';
-      html_+='Payment: 30% deposit, balance 70% against copy BL<br>';
-      if(delVal)html_+='Delivery: '+delVal+'<br>';
-      html_+='Brand: Oillio House Brand (OEM/private label: min 5 FCL per SKU)<br>';
-      html_+='External docs: Health Cert USD150 | Phyto Cert USD150 | CoA USD100 | CO USD30<br>';
-    }
-    if(showTcCif){
-      html_+='<br><b style="color:#1e5f8a">FOB Terms (with Freight):</b><br>';
-      html_+='Payment: 30% deposit, balance 70% against copy BL<br>';
-      if(delVal)html_+='Delivery: '+delVal+'<br>';
-      html_+='Brand: Oillio House Brand (OEM/private label: min 5 FCL per SKU)<br>';
-      html_+='Special Clauses: (6) GRI/PSS/PCS charged to buyer. (7) Shipper decides liner. (8) BL '+String.fromCharCode(34)+'to order'+String.fromCharCode(34)+' unless full payment received. (9) Buyer provides all docs before contract.<br>';
-      html_+='(10) Please note that under current shipments arrangement, the risk of loss or damage during transit transfers to the Buyer upon loading at the port of origin. To protect your investment against maritime risks, we strongly recommend securing marine cargo insurance. We can gladly arrange this coverage on your behalf and include the cost in your final invoice.<br>';
-    }
+    html_+='<br>'+buildTcText(showTcCif&&!showTcFob,'',0,delVal||'As per shipment period stated',true,true);
     html_+='</div>';
   }
 
@@ -5137,30 +5093,10 @@ function generatePDF(){if(_svBlockSim('the PDF report'))return;
 
     // T&C — only show sections relevant to items in the quote
     var tcHtml='';
-    if(showF){
-      tcHtml+='<div class="tc tcfob">';
-      tcHtml+='<b class="tcf">&#x1F7E2; FOB Terms &amp; Conditions</b>';
-      tcHtml+='<div class="tci">(1) Payment: 30% deposit, balance 70% — 15 working days before loading</div>';
-      if(delVal)tcHtml+='<div class="tci">(2) Shipment: '+delVal+'</div>';
-      tcHtml+='<div class="tci">(3) Brand: Oillio House Brand &mdash; OEM/private label: min 5 FCL per SKU per shipment</div>';
-      tcHtml+='<div class="tci">(4) External Docs: Health Cert USD150 &nbsp;|&nbsp; Phyto Cert USD150 &nbsp;|&nbsp; CoA USD100 &nbsp;|&nbsp; CO (Chamber) USD30</div>';
-      tcHtml+='<div class="tci">(5) Buyer to ensure all required documents are informed to seller prior to sales contract.</div>';
-      tcHtml+='</div>';
-    }
-    if(showC){
-      tcHtml+='<div class="tc tccif">';
-      tcHtml+='<b class="tcc">&#x1F535; FOB Terms (with Freight) &amp; Conditions</b>';
-      tcHtml+='<div class="tci">(1) Payment: 30% deposit, balance 70% against copy Bill of Lading (BL)</div>';
-      if(delVal)tcHtml+='<div class="tci">(2) Shipment: '+delVal+'</div>';
-      tcHtml+='<div class="tci">(3) Brand: Oillio House Brand &mdash; OEM/private label: min 5 FCL per SKU per shipment</div>';
-      tcHtml+='<div class="tci">(4) External Docs: Health Cert USD150 &nbsp;|&nbsp; Phyto Cert USD150 &nbsp;|&nbsp; CoA USD100 &nbsp;|&nbsp; CO (Chamber) USD30</div>';
-      tcHtml+='<div class="tci">(5) Buyer to provide all required documents before concluding contract.</div>';
-      tcHtml+='<div class="tci">(6) Any GRI/PSS/PCS by shipping liner before loading charged to buyer.</div>';
-      tcHtml+='<div class="tci">(7) Shipper decides the shipping liner.</div>';
-      tcHtml+='<div class="tci">(8) BL issued "To Order" unless full payment received.</div>';
-      tcHtml+='<div class="tci">(9) Please note that under current shipments arrangement, the risk of loss or damage during transit transfers to the Buyer upon loading at the port of origin. To protect your investment against maritime risks, we strongly recommend securing marine cargo insurance. We can gladly arrange this coverage on your behalf and include the cost in your final invoice.</div>';
-      tcHtml+='</div>';
-    }
+    tcHtml+='<div class="tc '+(showC&&!showF?'tccif':'tcfob')+'">';
+    tcHtml+='<b class="'+(showC&&!showF?'tcc':'tcf')+'">Terms &amp; Conditions</b>';
+    tcHtml+='<div class="tci">'+buildTcText(showC&&!showF,'',0,delVal||'As per shipment period stated',true,true)+'</div>';
+    tcHtml+='</div>';
 
     // CSS for the generated page
     var css='*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}'
@@ -7056,13 +6992,13 @@ function loadSupFR(s){
 }
 
 
-function buildTcText(hasFr, frName, frAmt, sd, asHtml){
+function buildTcText(hasFr, frName, frAmt, sd, asHtml, skipHead){
   var NL = asHtml ? '<br>' : String.fromCharCode(10);
   var SEP = asHtml ? '<hr style="border:none;border-top:1px solid #ccc;margin:6px 0">' : Array(42).join('-');
   var BOLD = function(t){ return asHtml ? '<b>'+t+'</b>' : t; };
   var tc = '';
-  tc += SEP + NL;
-  tc += BOLD('TERMS & CONDITIONS') + NL;
+  if(!skipHead){ tc += SEP + NL;
+  tc += BOLD('TERMS & CONDITIONS') + NL; }
   tc += BOLD('Incoterms') + ' : ' + (hasFr ? 'FOB (with Freight)' : 'FOB') + NL;
   if(hasFr && frName) tc += BOLD('Freight') + '  : ' + frName + (frAmt > 0 ? ' (USD '+Math.round(frAmt)+'/FCL)' : '') + NL;
   tc += BOLD('Payment') + '  : 30% deposit, balance 70% against copy BL' + NL;
