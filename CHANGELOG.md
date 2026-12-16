@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V16DEC2026D — KLK Alami list 16 Dec 2026 (shipment JAN 2027)
+- KLK Alami (Port Klang) full list of 16 Dec (92 rows, FOB per MT, shipment JAN 2027) loaded as the current list (id 16DEC26); all 92 rows verified at admin and staff. Received 21:40 MY; base oil last saved 21:40 (CP10 1,070, unchanged since 16:03), so no market move.
+- Gap vs projection (14 Dec quote moved by the base: CP10 +30, RBD +30, stearin +10, PFAD 0). UP: CP10 olein +22.6 to +23.2 on all 33 packings (20L yellow jerry can 1,224.42 vs projection 1,201.56), CP6 +22.9 to +23.3, vegetable ghee +23.0 to +24.5, RBD Palm Oil 36-39 +22.6 / +22.7, butter oil substitute +22.9, shortening 33-36 +22.9, 36-39 +16.6. DOWN: RBD Palm Stearin about -82 (20kg carton 1,095.18 vs 1,177.45), PFAD about -92 (200L drum 1,082.63 vs 1,174.70), shortening 52-56 -102, 46-48 -52, 42-46 -27, 48-52 and 40-42 -2, margarine all purpose -11, pastry -17.
+- Stearin and PFAD are back at the low level: 20kg stearin was 1,082 (7 Dec), 1,170 (8 Dec), 1,167 (14 Dec), now 1,095; KLK Alami has swung between about 1,080 and 1,170 since 19 Nov. The hard shortenings follow stearin; the softer shortenings (33-36, 36-39) went up. Pushed as quoted on Joel's instruction (21:44).
+- Joel: hard-refresh and press Save & Log Reference on the KLK tab.
+
+---
+
 ## V16DEC2026C — Apical list 16 Dec 2026 (March shipment)
 - Apical 16 Dec (FOB Jakarta / Port Klang), ETD MARCH 2027, validity EOD today: same 22 SKUs, all 22 rows verified against the e-mail at admin and staff. Read 17:26 MY, after the 16:03 base-oil save (CP10 1,070; PK olein 1,675, PK oil 1,885), so no market move. SHT 40/42 (1,155) goes on the '38/40 & 40/42' SKU.
 - Gap vs projection (15 Dec quote moved by the base: CP10 +15, PK olein +25, PK oil +30): UP Spread Fat +10, HPS Flakes 20ft and 40ft +10. DOWN jerry can CP10/CP8 -5, shortening (all, regular and Low GE) -5, HPKO 38/40 and 40/42 -20, HPKL -25, CBR -15, HCNO -30, RCNO -55; HPKS 0.
