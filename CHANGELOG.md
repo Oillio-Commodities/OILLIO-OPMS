@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V16DEC2026C — Apical list 16 Dec 2026 (March shipment)
+- Apical 16 Dec (FOB Jakarta / Port Klang), ETD MARCH 2027, validity EOD today: same 22 SKUs, all 22 rows verified against the e-mail at admin and staff. Read 17:26 MY, after the 16:03 base-oil save (CP10 1,070; PK olein 1,675, PK oil 1,885), so no market move. SHT 40/42 (1,155) goes on the '38/40 & 40/42' SKU.
+- Gap vs projection (15 Dec quote moved by the base: CP10 +15, PK olein +25, PK oil +30): UP Spread Fat +10, HPS Flakes 20ft and 40ft +10. DOWN jerry can CP10/CP8 -5, shortening (all, regular and Low GE) -5, HPKO 38/40 and 40/42 -20, HPKL -25, CBR -15, HCNO -30, RCNO -55; HPKS 0.
+- Pushed as quoted; RCNO and HCNO are well below the projection (the PK oil base rose 30 today).
+- Joel: hard-refresh and press Save & Log Reference on the Apical tab.
+
+---
+
 ## V16DEC2026B — IOI list 16 Dec 2026 (new prices), IOI and KLK Pasir Gudang set at CP10 1,070
 - IOI 16 Dec (e-mail 15:43 MY, FOB, Jan'27 shipment, subject to IOI reconfirmation): the first change since 3 Dec. Flexibag CP10 1,100 / CP8 1,110 / CP6 1,190 (heating pad +5); jerry cans / bottle / BIB per unit up by 0.20 to 0.45 (20L white 21.50, 20L yellow 21.05, 25L yellow 26.25, 18L yellow 19.15, 5L x 4 white 22.45, 5L x 4 pet 21.80, 20kg BIB 22.55 for CP10). 27 of 27 rows verified at admin and staff.
 - Joel: the daily base oil should be CP10 1,070. The IOI list and the KLK Pasir Gudang list of today are both set as quoted at CP10 1,070 (list base = 1,070), so no market move is added once 1,070 is saved. Until Joel saves 1,070 (CP10 is still 1,055 in the saved base), the tabs show the "market moved" note and prices are held at the supplier quote, never below.
