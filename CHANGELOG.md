@@ -5,6 +5,15 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V16DEC2026A — KLK (Pasir Gudang) list 16 Dec 2026
+- KLK Pasir Gudang 16 Dec: FOB Pasir Gudang flexibag (no heating pad; pad +10), JAN 2027, 20ft, MOQ 5 FCL, valid till 18:00 16 Dec. CP10 1,120 / CP8 1,140 / CP6 1,180 / RBD Palm Oil 1,115 / RBD Palm Stearin 1,058. Prices include surveyor fees and Health Certificate; any other certificates are for the buyer's account. 26 rows verified for admin and staff. Received after the 13:16 base-oil save (CP10 1,055), so no market move.
+- Gap vs projection (9 Dec quote moved by the base, CP10 1,025 to 1,055): all UP: CP10 +18, RBD Palm Oil +18, CP8 +20, CP6 +20, RBD Palm Stearin +23.
+- Low 3MCPD & GE NOT quoted: estimated as before (regular + average Low premium CP10 +71, CP8 +62, CP6 +54, RBD Palm Oil +67, Stearin +141): 1,191 / 1,202 / 1,234 / 1,182 / 1,199, pad / rail / double pad add-ons unchanged. The estimate note on the KLK tab covers 16 Dec.
+- Shortening 36/39 was not quoted today: it keeps its 9 Dec premium and only follows the base oil (1,166 now vs KLK's 9 Dec quote 1,136).
+- Joel: hard-refresh and press Save & Log Reference on the KLK tab.
+
+---
+
 ## V15DEC2026B — IOI list 15 Dec 2026 (prices unchanged from 3 Dec)
 - IOI 15 Dec ("Current price", FOB, Jan'27 shipment, subject to IOI reconfirmation): e-mail forwarded 15 Dec 2026, 15:41 MY. All 27 prices (flexibag CP10/CP8/CP6, jerry cans, 5L x 4 pet bottle, 20kg BIB) are identical to the 3 Dec list, checked row by row against the screenshot. 27 of 27 rows verified for admin and staff.
 - Gap vs projection (3 Dec price moved by the base: CP10 1,040 on 3 Dec, 1,055 now): every row is DOWN 15 (flexibag CP10 projection 1,095 vs quote 1,080; 20L yellow jerry can 1,165 vs 1,150). IOI did not move with the market. Prices staff see drop 15 on every IOI row. No market move on load (CP10 1,055 unchanged at the 13:44 and 15:54 base saves).
