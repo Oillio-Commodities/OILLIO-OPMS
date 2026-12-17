@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V17DEC2026C — Apical list 17 Dec 2026 (ETD MARCH 2027)
+- Apical 17 Dec list (FOB Jakarta / Port Klang, 22 rows, validity EOD today) loaded as list id 17DEC26. Received 15:20 MY; base oil last saved 14:09 (CP10 1,095), so no market move.
+- Gap vs projection (16 Dec quote moved by the base, CP10 +25): palm jerry can CP10/CP8 -20 (1,285/1,295); shortening 36/39 -20, 38/40 & 40/42 -25, 43/47 -20, 46/48 -25, 48/52 -15; Spread Fat -40; HPS flakes 20ft -40, 40ft -35; HPKS -70; Low GE shortening -25 (48/52 -20). UP: HPKO +20, HPKL +25, CBR +15, RCNO +45, HCNO +75.
+- Anomaly flagged to Joel before pushing: HCNO +75, RCNO +45 (coconut base fell, Apical raised) and HPKS -70. Pushed as quoted on Joel's instruction (15:28).
+
+---
+
 ## V17DEC2026B — Wing Agro list 17 Dec 2026
 - Wing Agro 20L yellow jerry can CP10 = USD 1,215/MT (Joel, 14:42 MY); 25L the same; CP8 +15, Low MCPD & GE +40 by the existing rule (CP8 1,230, Low CP10 1,255, Low CP8 1,270). List id 17DEC26. Base oil saved 14:09 MY: CP10 1,095 (before the quote), so no market move.
 - Gap vs projection (10 Dec list 1,155 at base 1,045, moved to 1,095 = 1,205): all 8 lines +10. Shipment kept at JANUARY 2027 (Joel did not state it).
