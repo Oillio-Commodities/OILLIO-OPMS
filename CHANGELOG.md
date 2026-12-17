@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V17DEC2026B — Wing Agro list 17 Dec 2026
+- Wing Agro 20L yellow jerry can CP10 = USD 1,215/MT (Joel, 14:42 MY); 25L the same; CP8 +15, Low MCPD & GE +40 by the existing rule (CP8 1,230, Low CP10 1,255, Low CP8 1,270). List id 17DEC26. Base oil saved 14:09 MY: CP10 1,095 (before the quote), so no market move.
+- Gap vs projection (10 Dec list 1,155 at base 1,045, moved to 1,095 = 1,205): all 8 lines +10. Shipment kept at JANUARY 2027 (Joel did not state it).
+
+---
+
 ## V17DEC2026A — One Terms & Conditions wording everywhere (17 Dec 2026)
 - Joel's instruction: follow the T&C format of the 14 Dec quote (Incoterms line, External Documents (indicative pricing) 1-5, Special Clauses 6-10 incl. GRI/PSS/PCS, liner, BL to order, documents, risk-of-loss/insurance) in both PDF and WhatsApp copy.
 - WhatsApp/copy text (FOB and FOB-with-freight), the on-screen T&C, the print preview and the PDF report now all use that same wording from one place (buildTcText). PDF now also shows the Incoterms line and the same document/clause wording.
