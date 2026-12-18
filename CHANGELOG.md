@@ -5,6 +5,14 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V18DEC2026D — KLK Alami list 18 Dec 2026 + new SKU 15L yellow jerry can (shipment JAN 2027)
+- KLK Alami 18 Dec list (93 rows, JAN 2027) loaded as list id 18DEC26, received 16:17 MY; base oil CP10 1,115 (saved 12:55, re-saved 23:15 unchanged), so no market move.
+- Gap vs projection (16 Dec quote moved by base: CP10 +45, stearin +15, PFAD +20): CP10 / CP6 / flexibag / ghee / butter oil / shortening 33-36 about -29 to -30; stearin -25; PFAD -32; shortening 36-39 -29, 40-42 -26, 48-52 -26, 42-46 -22, 46-48 -18, 52-56 -10; margarine -28 / -27. RBD Palm Oil 36-39 flexibag rows -64 to -66 and carton -6: the 16 Dec list had these values shifted by one row (carton price on FLEXIBAG, etc.); fixed from this list. No line rose against the projection - KLK raised every line by only about +15 on the 16 Dec quote while the base rose +45.
+- NEW SKU: RBD Palm Olein CP10 15L Yellow Jerry Can, 1,720 cans / 23.22 MT per 20ft (13.5 kg net), FOB 1,266.63 per MT (USD 17.10 per can). Packaging cost set at USD 1.60 per can (118.5 per MT) on Joel's estimate of 1.5-1.6 (can size interpolated between the 10L 1.22 and 18L 1.83 cans by loading/volume = about 1.60); the premium adjusts at load so the FOB is exactly the quote. The 16L (18) can is an 18L can filled to 14.4 kg, so its per-MT cost is not a valid anchor for the true 15L can.
+- Pushed as quoted on Joel's instruction (23:43); Joel: "whatever it is...just push it".
+
+---
+
 ## V18DEC2026B — KLK (Pasir Gudang) list 18 Dec 2026 (Jan-27 shipment)
 - KLK Pasir Gudang list loaded as 18 Dec 2026 on Joel's instruction (list id 18DEC26): flexibag without heating pad, CP10 1,143 / CP8 1,163 / CP6 1,203 / RBD Palm Oil 1,137 / RBD Palm Stearin 1,079 (pad +10), MOQ 5 FCL, 20ft. Anomaly noted: the sheet itself says "valid till 6pm 17/12/2026" and the image file was dated 17 Dec; Joel chose to load it as 18 Dec (base CP10 1,115 saved 12:55, quote logged 16:25, so no market move).
 - Gap vs projection (16 Dec quote moved by the base): CP10 / CP8 / CP6 -22, RBD Palm Oil -23, RBD Palm Stearin -39.
