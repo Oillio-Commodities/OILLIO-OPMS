@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V18DEC2026A — Apical list 18 Dec 2026 (ETD MARCH 2027)
+- Apical 18 Dec list (FOB Jakarta / Port Klang, 22 rows, validity EOD today) loaded as list id 18DEC26. Received 16:20 MY; base oil last saved 12:55 (CP10 1,115), so no market move.
+- Gap vs projection (17 Dec quote moved by the base, CP10 +20): jerry can CP10/CP8 0 (1,305/1,315); shortening 36/39 0, other shortenings +5; Spread Fat +5; HPS flakes 20ft +5, 40ft +10; HCNO 0; Low GE shortening +5 to +10. DOWN: HPKS -30, HPKL -30, RCNO -30, HPKO -10, CBR -5. No anomaly, pushed.
+
+---
+
 ## V17DEC2026D — IOI list 17 Dec 2026 (Jan'27 shipment)
 - IOI list 17 Dec (27 rows, e-mail seen 20:31 MY, subject to IOI reconfirmation) loaded as list id 17DEC26. Flexibag CP10 1,145 (heating pad +5, CP8 +10, CP6 +90); jerry cans/cartons/BIB per unit (20L white 22.30, 5L white 23.30, 25L yellow 27.30, 20L yellow 21.90, 20L green 22.10, 18L yellow 19.90, 5L x4 PET 22.60, 20kg BIB 23.45). Base oil last saved 18:05 MY (CP10 1,110) before the list, applied at that base; no market move.
 - Gap vs projection (16 Dec quote moved by base, CP10 +40): flexibag all +5; jerry cans/cartons/BIB +4.4 to +7.2 (18L yellow +6.3). No anomaly.
