@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V18DEC2026F';
+  var _v='V18DEC2026G';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -2727,7 +2727,12 @@ function updItemFcl(id,v){
   rQuote();}
 function rmItem(id){QITEMS=QITEMS.filter(function(x){return x.id!==id;});rQuote();rSum();}
 function clearQuote(){if(QITEMS.length>0&&!confirm('Clear all quote items?'))return;QITEMS=[];rQuote();rSum();}
+/* quote items: same product together (first-added product first), inside it smallest -> biggest can/bottle/pack-unit; display order only */
+function _qSortItems(){try{var gi={},n=0,rows=QITEMS.map(function(it,i){var k=it.oilName||'';if(gi[k]==null)gi[k]=n++;var s=it.sku||{};return {it:it,i:i,g:gi[k],p:{packing:(s.name||'')+' '+(s.type||''),net_wt:s.net_wt,load_ctn:s.sku_fcl,cat:''}};});
+  rows.sort(function(a,b){var sa=_skuSize(a.p),sb=_skuSize(b.p);return a.g-b.g||(Math.abs(sa-sb)>0.005?sa-sb:0)||_skuCount(a.p)-_skuCount(b.p)||a.i-b.i;});
+  var out=rows.map(function(r){return r.it;});for(var i=0;i<out.length;i++)QITEMS[i]=out[i];}catch(e){}}
 function rQuote(){
+  _qSortItems();
   try{if(SV_SUP==='compare')_cmpPortsList();_cmpPill();}catch(e){}
   var sec=el('quoteSection');
   if(!QITEMS.length){sec.style.display='none';var ub=el('btnUpdatePrices');if(ub)ub.style.display='none';return;}
@@ -6772,10 +6777,10 @@ var WA_DATA=[
 ]
 var KLK_DATA=[
 {cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'900ML X 12 PET BOTTLES PER CARTON',load_ctn:1830.0,net_wt:9.72,fob_mt:1457.83,fcpo_default:1220.0,premium:19.0368,pkg_cost:218.7932,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
-{cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'1.5L X 12 PET BOTTLES PER CARTON',load_ctn:1830.0,net_wt:10.8,fob_mt:1431.47,fcpo_default:1220.0,premium:11.7867,pkg_cost:199.6833,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
+{cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'1.5L X 12 PET BOTTLES PER CARTON',load_ctn:990.0,net_wt:16.2,fob_mt:1431.47,fcpo_default:1220.0,premium:11.7867,pkg_cost:199.6833,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
 {cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'1.5L X 6 PET BOTTLES PER CARTON',load_ctn:1628.0,net_wt:8.1,fob_mt:1507.15,fcpo_default:1220.0,premium:65.8022,pkg_cost:221.3478,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
 {cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'2L X 6 PET BOTTLES PER CARTON',load_ctn:1450.0,net_wt:10.8,fob_mt:1445.26,fcpo_default:1220.0,premium:19.0248,pkg_cost:206.2352,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
-{cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'4.5L X 6 PET BOTTLES PER CARTON',load_ctn:990.0,net_wt:16.2,fob_mt:1414.2,fcpo_default:1220.0,premium:11.355,pkg_cost:182.845,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
+{cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'4.5L X 6 PET BOTTLES PER CARTON',load_ctn:660.0,net_wt:24.3,fob_mt:1414.2,fcpo_default:1220.0,premium:11.355,pkg_cost:182.845,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
 {cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'4L X 4 PET BOTTLES PER CARTON',load_ctn:1120.0,net_wt:14.4,fob_mt:1387.82,fcpo_default:1220.0,premium:10.7345,pkg_cost:157.0855,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
 {cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'5L X 4 PET BOTTLES PER CARTON',load_ctn:1034.0,net_wt:18.0,fob_mt:1359.65,fcpo_default:1220.0,premium:6.1107,pkg_cost:133.5393,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
 {cat:'BOTTLE',name:'RBD PALM OLEIN CP6',packing:'1L X 12 PET BOTTLES PER CARTON',load_ctn:1830.0,net_wt:10.8,fob_mt:1435.71,fcpo_default:1220.0,premium:-42.29,pkg_cost:258.0,fcpo_ref:'cp6',fcpo_delta:0,fob_delta:0,upd:'20Aug26'},
@@ -7173,7 +7178,7 @@ function _cmpMap(sup,p){var N=(p.name||'').toUpperCase(),K=(p.packing||'').toUpp
   else return null;
   var key=_ablePack(prod,N,K);if(!key)return {none:true};
   var sk=ABLE_SKUS[key];if(!sk)return {none:true};var pkg=_ablePkg(sk,prod);if(pkg==null)return {none:true};if(prod==='short'&&!(deg in ABLE_SHORT_OFF))return {none:true};
-  var tag=(prod==='cp6'&&/^1\.5L X 12/.test(K))?'= 2 x Able 6x1.5L (same kg per MT) \u2013 KLK list shows 10.8 kg / 1,830 ctn (same as 1L x12), please confirm':(role!=='ref'&&!isFlex(p.packing)&&p.net_wt&&Math.abs(p.net_wt-sk.net)>0.5)?('closest match (Able net '+sk.net+' kg)'):(sk.t==='PET'&&!/^4 x [45]ltr/.test(key)?'Able 1-pc cap pack - confirm cap type':'');
+  var tag=(prod==='cp6'&&/^1\.5L X 12/.test(K))?'= 2 x Able 6x1.5L (same kg per MT)':(role!=='ref'&&!isFlex(p.packing)&&p.net_wt&&Math.abs(p.net_wt-sk.net)>0.5)?('closest match (Able net '+sk.net+' kg)'):(sk.t==='PET'&&!/^4 x [45]ltr/.test(key)?'Able 1-pc cap pack - confirm cap type':'');
   var title=_ableDisp(key)+' \u2013 '+(prod==='short'?'Shortening '+ABLE_SHORT_LBL[deg]:ABLE_PROD_LBL[prod]);
   return {gid:key+'|'+prod+'|'+(deg||''),title:title,able:{key:key,prod:prod,deg:deg,pkg:pkg,net:sk.net},role:role,tag:tag};}
 function ableFob(a){if(!a)return null;var b=ableBase(a.prod,a.deg);return b==null?null:b+a.pkg;}
@@ -7186,7 +7191,9 @@ function _cmpBuild(){var G={},order=[],none=[];
     if(mp.none){mp=_cmpSolo(sup,p);}
     var g=G[mp.gid];if(!g){g=G[mp.gid]={id:mp.gid,title:mp.title,able:mp.able,items:[]};order.push(g);}
     g.items.push({sup:sup,p:p,idx:pi,role:mp.role,tag:mp.tag||(p.fob_port?'FOB '+p.fob_port+' \u2013 check freight':'')});});});
-  order.sort(function(a,b){return a.title<b.title?-1:a.title>b.title?1:0;});
+  order.forEach(function(g){var m=null,n=null;g.items.forEach(function(x){var s=_skuSize(x.p);if(m==null||s<m)m=s;});g._sz=m==null?1e8:m;g._cnt=g.items.length?_skuCount(g.items[0].p):1;g._fam=(g.able?(g.able.prod==='short'?'SHORTENING '+ABLE_SHORT_LBL[g.able.deg]:ABLE_PNAME[g.able.prod]):((g.items[0]&&g.items[0].p.name)||'')).toUpperCase();});
+  /* same product family together (A-Z), inside it smallest -> biggest can/bottle/pack-unit, flexibags last */
+  order.sort(function(a,b){return a._fam<b._fam?-1:a._fam>b._fam?1:(Math.abs(a._sz-b._sz)>0.005?a._sz-b._sz:0)||a._cnt-b._cnt||(a.title<b.title?-1:a.title>b.title?1:0);});
   return {groups:order,none:none};}
 /* ===== ABLE PERFECT tab: same build-up as every supplier = daily base oil + packaging cost (no premium/discount: direct OPMS access) ===== */
 function ableAllRows(){var out=[];Object.keys(ABLE_SKUS).forEach(function(key){var sk=ABLE_SKUS[key];
@@ -7269,7 +7276,7 @@ function _cmpSummary(out,q){var B=_cmpBuild(),rows=[];B.groups.forEach(function(
   var TH='style="padding:8px 10px;text-align:right"',THL='style="padding:8px 10px;text-align:left"';
   var h='<div style="font-size:.8rem;font-weight:800;color:var(--brand);margin-bottom:6px">Who is cheapest right now (like-for-like SKUs, live FOB per MT) \u2014 contested SKUs first</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+Object.keys(wins).map(function(k){return '<div style="background:#f3f0fa;border-radius:7px;padding:5px 10px;font-size:.74rem"><b>'+_SN[k]+'</b>: best on '+wins[k]+' of '+rows.length+'</div>';}).join('')+'</div>'
    +'<table style="width:100%;border-collapse:collapse;font-size:.77rem;background:var(--card)"><thead><tr style="background:#4a1a7a;color:#fff"><th '+THL+'>Product group</th>'+_ks.map(function(k){return '<th '+TH+'>'+_SN[k]+'</th>';}).join('')+'<th '+THL+'>BEST supplier</th><th '+TH+'>Best FOB /MT</th><th '+TH+'>Cheaper than next best by</th><th '+THL+'>Next best</th>'+(window.IS_ADMIN?'<th '+TH+'>vs Able baseline</th>':'')+'<th '+TH+'>Quote</th></tr></thead><tbody>';
-  rows.sort(function(a,b){var ca=a.BG.next?0:1,cb=b.BG.next?0:1;return ca!==cb?ca-cb:(a.g.title<b.g.title?-1:1);}).forEach(function(r){var b=r.BG.best,n=r.BG.next;
+  rows.sort(function(a,b){var ca=a.BG.next?0:1,cb=b.BG.next?0:1;return ca!==cb?ca-cb:(B.groups.indexOf(a.g)-B.groups.indexOf(b.g));}).forEach(function(r){var b=r.BG.best,n=r.BG.next;
    h+='<tr style="border-bottom:1px solid #eee"><td style="padding:7px 10px;font-weight:600;color:var(--brand)">'+r.g.title+'</td>'+_ks.map(function(k){var m=null;r.BG.L.forEach(function(x){if(x.it.sup===k&&(m==null||x.fob<m))m=x.fob;});return '<td style="padding:7px 10px;text-align:right;white-space:nowrap;'+(m!=null&&b.it.sup===k?'font-weight:800;color:#1a7a4a;background:#edfaf1':'color:#555')+'">'+(m==null?'\u2014':fmt(m,2))+'</td>';}).join('')+'<td style="padding:7px 10px;font-weight:800;color:#1a7a4a">\u2B50 '+_SN[b.it.sup]+'</td><td style="padding:7px 10px;text-align:right;font-weight:700;white-space:nowrap">USD '+fmt(b.fob,2)+'</td><td style="padding:7px 10px;text-align:right;white-space:nowrap">'+(n?'<b style="color:#1a7a4a">USD '+fmt(r.BG.save,2)+' ('+fmt(r.BG.savePct,2)+'%)</b>':'<span style="color:var(--mut)">only supplier</span>')+'</td><td style="padding:7px 10px;color:var(--mut)">'+(n?_SN[n.it.sup]+' USD '+fmt(n.fob,2):'\u2014')+'</td>'+(window.IS_ADMIN?'<td style="padding:7px 10px;text-align:right">'+(r.ab==null?'\u2014':_cmpDelta(b.fob-r.ab,(b.fob-r.ab)/r.ab*100))+'</td>':'')+'<td style="padding:7px 10px;text-align:right"><button onclick="cmpQuote(\''+b.it.sup+'\','+b.it.idx+')" style="background:#1a7a4a;color:#fff;border:0;border-radius:6px;padding:4px 9px;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap">Quote at '+_SN[b.it.sup]+' \u2192</button> <button onclick="cmpAdd(\''+b.it.sup+'\','+b.it.idx+')" style="background:#fff;color:#4a1a7a;border:1.5px solid #4a1a7a;border-radius:6px;padding:3px 8px;font-size:.72rem;font-weight:700;cursor:pointer;white-space:nowrap">+ Combined</button></td></tr>';});
   out.style.textAlign="left";out.innerHTML=h+'</tbody></table><div style="font-size:.71rem;color:var(--mut);margin-top:8px">Pick a product group above for the full side-by-side'+(window.IS_ADMIN?' with Able Perfect':'')+'. Variants (Low MCPD / Low GE) and different-product references are not counted as best.</div>';}
 function svRenderCmp(){var gid=(document.getElementById("cmpSel")||{}).value||"";var q=((document.getElementById("cmpQ")||{}).value||"").toLowerCase();var out=document.getElementById("cmpOut");if(!out)return;

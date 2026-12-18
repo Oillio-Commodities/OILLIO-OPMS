@@ -5,6 +5,16 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V18DEC2026G — KLK data fix, Compare tab and Quote screen in SKU order (Joel, 19 Dec 00:02)
+- KLK Alami data fixed (both are older 20Aug26 SKUs, not on the 18 Dec list, so no quote price was touched; FOB/MT is unchanged, only kg per carton and loading):
+  - CP6 1.5L x 12 PET: net 10.8 -> 16.2 kg per carton (12 x 1.5L). Loading 1,830 -> 990 ctns (same 18L carton as 3L x 6, ~16 MT). FOB per carton rises from about 15 to about 23.
+  - CP6 4.5L x 6 PET: net 16.2 -> 24.3 kg per carton (6 x 4.5L). Loading 990 -> 660 ctns (~16 MT). FOB per carton rises from about 23 to about 34.
+  - The loading counts are estimates by carton volume (the old counts were copied from 1L x 12 and 3L x 6). Packaging cost per MT was left as it was. To confirm with KLK.
+- Compare tab: product groups are now in SKU order: same product together (CP10, CP6...), then smallest -> biggest can/bottle/pack-unit, flexibags last (before: A-Z by name, so 20L came before 3L). The "who is cheapest" summary follows the same order within contested/not contested. The supplier rows inside each group stay sorted by price on purpose.
+- Quote screen: items are shown product by product (in the order the product was first added), smallest -> biggest SKU inside each. Display order only; prices, margins, freight and PDF/WhatsApp content are unchanged, but the PDF/WhatsApp item order now follows the same order.
+
+---
+
 ## V18DEC2026F — SKU order redone: by the size of ONE can/bottle (Joel: "bad, recheck and redo")
 - V18DEC2026E ordered by net kg of the whole pack, so a 4L x 4 carton (14.4 kg) sat between 16L cans and an 8L x 2 carton sat after the 15L can. Now the order is by the size of one can/bottle/pack-unit: 3L x 6, 4L x 4, 4.5L x 4, 5L x 4 cartons first, then 8L, 8L x 2, 9L, 10L, 10L BM, 15L, 16L, 17L, 18L, 20L, 25L, drums; flexibags last. Same size: a single can before a multi-pack, then more cans per 20ft first. Works the same for all 8 suppliers and the packaging cost editor, display only, nothing else changed. Staff see the same SKUs and prices in the new order.
 - Not changed, for Joel to check: KLK data shows 1.5L x 12 PET at 10.8 kg and 4.5L x 6 PET at 16.2 kg (same as 1L x 12 and 3L x 6) - the net kg per carton looks too low for those two, so they sort by the data.
