@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V18DEC2026B — KLK (Pasir Gudang) list 18 Dec 2026 (Jan-27 shipment)
+- KLK Pasir Gudang list loaded as 18 Dec 2026 on Joel's instruction (list id 18DEC26): flexibag without heating pad, CP10 1,143 / CP8 1,163 / CP6 1,203 / RBD Palm Oil 1,137 / RBD Palm Stearin 1,079 (pad +10), MOQ 5 FCL, 20ft. Anomaly noted: the sheet itself says "valid till 6pm 17/12/2026" and the image file was dated 17 Dec; Joel chose to load it as 18 Dec (base CP10 1,115 saved 12:55, quote logged 16:25, so no market move).
+- Gap vs projection (16 Dec quote moved by the base): CP10 / CP8 / CP6 -22, RBD Palm Oil -23, RBD Palm Stearin -39.
+- Low 3MCPD & GE rows are ESTIMATES (today's regular + average Low premium CP10 +71, CP8 +62, CP6 +54, Oil +67, Stearin +141) - confirm with KLK before quoting.
+
+---
+
 ## V18DEC2026A — Apical list 18 Dec 2026 (ETD MARCH 2027)
 - Apical 18 Dec list (FOB Jakarta / Port Klang, 22 rows, validity EOD today) loaded as list id 18DEC26. Received 16:20 MY; base oil last saved 12:55 (CP10 1,115), so no market move.
 - Gap vs projection (17 Dec quote moved by the base, CP10 +20): jerry can CP10/CP8 0 (1,305/1,315); shortening 36/39 0, other shortenings +5; Spread Fat +5; HPS flakes 20ft +5, 40ft +10; HCNO 0; Low GE shortening +5 to +10. DOWN: HPKS -30, HPKL -30, RCNO -30, HPKO -10, CBR -5. No anomaly, pushed.
