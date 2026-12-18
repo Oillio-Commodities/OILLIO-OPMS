@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V18DEC2026F — SKU order redone: by the size of ONE can/bottle (Joel: "bad, recheck and redo")
+- V18DEC2026E ordered by net kg of the whole pack, so a 4L x 4 carton (14.4 kg) sat between 16L cans and an 8L x 2 carton sat after the 15L can. Now the order is by the size of one can/bottle/pack-unit: 3L x 6, 4L x 4, 4.5L x 4, 5L x 4 cartons first, then 8L, 8L x 2, 9L, 10L, 10L BM, 15L, 16L, 17L, 18L, 20L, 25L, drums; flexibags last. Same size: a single can before a multi-pack, then more cans per 20ft first. Works the same for all 8 suppliers and the packaging cost editor, display only, nothing else changed. Staff see the same SKUs and prices in the new order.
+- Not changed, for Joel to check: KLK data shows 1.5L x 12 PET at 10.8 kg and 4.5L x 6 PET at 16.2 kg (same as 1L x 12 and 3L x 6) - the net kg per carton looks too low for those two, so they sort by the data.
+
+---
+
 ## V18DEC2026E — SKUs listed smallest to biggest, every supplier (Joel's request, 18 Dec 2026)
 - Supplier SKU lists (all 8 suppliers: Apical, KLK Alami, Wing Agro, IOI, FGV, Continental, KLK Pasir Gudang, Able Perfect) and the packaging cost editor now show the packs from the smallest to the biggest. Display only: no price, premium, formula or stored data changed, and the data order/indexes are untouched.
 - Rule (automatic for any new SKU): products stay grouped as before (same product name + category block); inside each group packs run by net kg per pack ascending (8L, 9L, 10L, 15L, 16L, 18L, 20L, 25L, drums), flexibags last (without pad, pad, rail, double pad as before). Equal net kg: more cans per 20ft first (= smaller can), then the old order. The new 15L yellow jerry can therefore sits before the 16L cans.
