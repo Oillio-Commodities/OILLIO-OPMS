@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V18DEC2026E — SKUs listed smallest to biggest, every supplier (Joel's request, 18 Dec 2026)
+- Supplier SKU lists (all 8 suppliers: Apical, KLK Alami, Wing Agro, IOI, FGV, Continental, KLK Pasir Gudang, Able Perfect) and the packaging cost editor now show the packs from the smallest to the biggest. Display only: no price, premium, formula or stored data changed, and the data order/indexes are untouched.
+- Rule (automatic for any new SKU): products stay grouped as before (same product name + category block); inside each group packs run by net kg per pack ascending (8L, 9L, 10L, 15L, 16L, 18L, 20L, 25L, drums), flexibags last (without pad, pad, rail, double pad as before). Equal net kg: more cans per 20ft first (= smaller can), then the old order. The new 15L yellow jerry can therefore sits before the 16L cans.
+- Staff see the same SKUs and prices, only in this order.
+
+---
+
 ## V18DEC2026D — KLK Alami list 18 Dec 2026 + new SKU 15L yellow jerry can (shipment JAN 2027)
 - KLK Alami 18 Dec list (93 rows, JAN 2027) loaded as list id 18DEC26, received 16:17 MY; base oil CP10 1,115 (saved 12:55, re-saved 23:15 unchanged), so no market move.
 - Gap vs projection (16 Dec quote moved by base: CP10 +45, stearin +15, PFAD +20): CP10 / CP6 / flexibag / ghee / butter oil / shortening 33-36 about -29 to -30; stearin -25; PFAD -32; shortening 36-39 -29, 40-42 -26, 48-52 -26, 42-46 -22, 46-48 -18, 52-56 -10; margarine -28 / -27. RBD Palm Oil 36-39 flexibag rows -64 to -66 and carton -6: the 16 Dec list had these values shifted by one row (carton price on FLEXIBAG, etc.); fixed from this list. No line rose against the projection - KLK raised every line by only about +15 on the 16 Dec quote while the base rose +45.
