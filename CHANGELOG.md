@@ -5,10 +5,10 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
-## V21DEC2026C — KLK Alami 21 Dec list (base oil CP10 1,130) — HELD, NOT PUSHED YET (waiting for Joel)
+## V21DEC2026C — KLK Alami 21 Dec list (base oil CP10 1,130) 
 - KLK Alami 21 Dec sheet loaded locally: 92 rows. The 15L yellow jerry can is NOT on this sheet (it keeps its saved price, shows "not on list"). Sheet says shipment "JAN 2026", read as JAN 2027. Quote time set 19:40 MY (after the 15:33 base save), so quote base CP10 = 1,130. Loadings all match the data.
 - Gap vs projection (18 Dec list moved by the base oil: CP10/CP6/palm oil +15, stearin +10, PFAD +10): CP10/CP6/flexibag/BIB/tin/drum -0.4 to -2; Palm Oil 36-39 about -0.5; ghee -1.3 to -5; stearin +26 to +27; PFAD +48 to +50; shortening 52-56 +21.6, 46-48 +12.6, 42-46 +8.1, 48-52 and 40-42 +3.6, 36-39 +0.2, 33-36 -0.9; margarine all purpose -4.3, pastry +1.0, butter oil substitute -1.0.
-- Held because of the stearin / PFAD / shortening 52-56 moves (KLK up much more than the saved base).
+- Held first because of the stearin / PFAD / shortening 52-56 moves (KLK up much more than the saved base). Pushed as quoted on Joel's instruction (19:48 MY, 21 Dec).
 
 ---
 
