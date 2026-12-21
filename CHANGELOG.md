@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V21DEC2026C — KLK Alami 21 Dec list (base oil CP10 1,130) — HELD, NOT PUSHED YET (waiting for Joel)
+- KLK Alami 21 Dec sheet loaded locally: 92 rows. The 15L yellow jerry can is NOT on this sheet (it keeps its saved price, shows "not on list"). Sheet says shipment "JAN 2026", read as JAN 2027. Quote time set 19:40 MY (after the 15:33 base save), so quote base CP10 = 1,130. Loadings all match the data.
+- Gap vs projection (18 Dec list moved by the base oil: CP10/CP6/palm oil +15, stearin +10, PFAD +10): CP10/CP6/flexibag/BIB/tin/drum -0.4 to -2; Palm Oil 36-39 about -0.5; ghee -1.3 to -5; stearin +26 to +27; PFAD +48 to +50; shortening 52-56 +21.6, 46-48 +12.6, 42-46 +8.1, 48-52 and 40-42 +3.6, 36-39 +0.2, 33-36 -0.9; margarine all purpose -4.3, pastry +1.0, butter oil substitute -1.0.
+- Held because of the stearin / PFAD / shortening 52-56 moves (KLK up much more than the saved base).
+
+---
+
 ## V21DEC2026B — IOI 21 Dec list (base oil CP10 1,130)
 - IOI list of 21 Dec loaded (27/27 rows; Jan'27 shipment, subject to IOI reconfirmation). Flexibag CP10 1,175 w/o pad (+5 with pad), CP8 +10, CP6 +90 as before. Unit prices: 20L white 22.85, 5L x 4 white 23.80, 25L yellow 27.95, 20L yellow 22.40, 20L green 22.65, 18L yellow 20.35, 5L x 4 PET 23.15, 20kg BIB 24.05 (CP8 / CP6 per the e-mail). Loadability in the e-mail matches the data. Quote time set 15:10 MY (e-mail seen 15:14), after the 13:59 base save, so the quote base is 1,130.
 - Gap vs projection (17 Dec IOI list moved by the base oil, 1,110 -> 1,130): about +8 to +11 on every line (flexibag +10, BIB +10, cans +7.8 to +11.1). Flat, no anomaly, pushed without holding.
