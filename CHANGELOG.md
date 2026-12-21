@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V21DEC2026A — Apical 21 Dec list (base oil CP10 1,130)
+- Apical 21 Dec list loaded, 22/22 SKUs, mapped as 16-18 Dec (Low GE 43/48 goes on 43/48 and 46/48; 38/42 on 38/40 & 40/42). Base oil saved 13:59 MY: CP10 1,130 / CP6 1,190 / PFAD 1,030 / stearin 1,075 / Indonesia CP10 1,010. List seen 14:45 MY, after the base save, so the quote base is 1,130. No market-move banner.
+- Gap vs projection (18 Dec list moved by the base oil): jerry can CP10/CP8 0; shortening 36-52 0; Spread Fat +5; RCNO +15; HCNO +15; HPS +5; HPKS/HPKO/HPKL 0; CBR +5; Low GE 36/39, 38/42, 48/52 0; Low GE 43/48 and 46/48 -5. No anomaly, pushed without holding.
+- Shipment period kept as ETD MARCH 2027 (the screenshot does not show an ETD) - to confirm.
+
+---
+
 ## V18DEC2026G — KLK data fix, Compare tab and Quote screen in SKU order (Joel, 19 Dec 00:02)
 - KLK Alami data fixed (both are older 20Aug26 SKUs, not on the 18 Dec list, so no quote price was touched; FOB/MT is unchanged, only kg per carton and loading):
   - CP6 1.5L x 12 PET: net 10.8 -> 16.2 kg per carton (12 x 1.5L). Loading 1,830 -> 990 ctns (same 18L carton as 3L x 6, ~16 MT). FOB per carton rises from about 15 to about 23.
