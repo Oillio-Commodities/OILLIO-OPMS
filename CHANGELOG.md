@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V21DEC2026B — IOI 21 Dec list (base oil CP10 1,130)
+- IOI list of 21 Dec loaded (27/27 rows; Jan'27 shipment, subject to IOI reconfirmation). Flexibag CP10 1,175 w/o pad (+5 with pad), CP8 +10, CP6 +90 as before. Unit prices: 20L white 22.85, 5L x 4 white 23.80, 25L yellow 27.95, 20L yellow 22.40, 20L green 22.65, 18L yellow 20.35, 5L x 4 PET 23.15, 20kg BIB 24.05 (CP8 / CP6 per the e-mail). Loadability in the e-mail matches the data. Quote time set 15:10 MY (e-mail seen 15:14), after the 13:59 base save, so the quote base is 1,130.
+- Gap vs projection (17 Dec IOI list moved by the base oil, 1,110 -> 1,130): about +8 to +11 on every line (flexibag +10, BIB +10, cans +7.8 to +11.1). Flat, no anomaly, pushed without holding.
+
+---
+
 ## V21DEC2026A — Apical 21 Dec list (base oil CP10 1,130)
 - Apical 21 Dec list loaded, 22/22 SKUs, mapped as 16-18 Dec (Low GE 43/48 goes on 43/48 and 46/48; 38/42 on 38/40 & 40/42). Base oil saved 13:59 MY: CP10 1,130 / CP6 1,190 / PFAD 1,030 / stearin 1,075 / Indonesia CP10 1,010. List seen 14:45 MY, after the base save, so the quote base is 1,130. No market-move banner.
 - Gap vs projection (18 Dec list moved by the base oil): jerry can CP10/CP8 0; shortening 36-52 0; Spread Fat +5; RCNO +15; HCNO +15; HPS +5; HPKS/HPKO/HPKL 0; CBR +5; Low GE 36/39, 38/42, 48/52 0; Low GE 43/48 and 46/48 -5. No anomaly, pushed without holding.
