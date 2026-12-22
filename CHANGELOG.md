@@ -5,6 +5,13 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V22DEC2026B — KLK Pasir Gudang 22 Dec: Shortening 36/39 only (USD 1,245)
+- KLK (Pasir Gudang) sent one price: Shortening 36/39, 20kg carton, 1,090 ctns / 21.8 MT per 20ft, FOB, USD 1,245/MT (Joel, 15:10 MY; no shipment month in the table). Loaded as a partial list: all other KLK PG SKUs keep their 18 Dec quote (premium unchanged, moved only by the base oil, CP10 1,130 saved 13:31 MY). The loading in the data (1,090 ctns) already matched.
+- Gap vs projection: system 1,241 (base rbd_my 1,120 + premium 39 + packaging 82) vs quote 1,245 = +4. No anomaly, pushed without holding.
+- The tab header now shows "22 Dec 2026 list" because the list id is the latest load; only shortening 36/39 is from 22 Dec. The Low 3MCPD & GE ESTIMATES note is kept (still 18 Dec estimates).
+
+---
+
 ## V22DEC2026A — Apical 22 Dec list (same prices as 21 Dec, base oil CP10 1,130)
 - Apical 22 Dec e-mail (seen 15:05 MY): all 22 prices identical to the 21 Dec list (checked line by line). Base oil saved 13:31 MY is unchanged (CP10 1,130 / CP6 1,190 / stearin 1,075 / PFAD 1,030 / Indonesia CP10 1,010), so no market move and the gap against the projection is 0 on all 22 lines. List id set to 22DEC26 (dated), shipment kept as ETD MARCH 2027 (not shown in the e-mail). Pushed without holding.
 
