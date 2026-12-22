@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V22DEC2026A — Apical 22 Dec list (same prices as 21 Dec, base oil CP10 1,130)
+- Apical 22 Dec e-mail (seen 15:05 MY): all 22 prices identical to the 21 Dec list (checked line by line). Base oil saved 13:31 MY is unchanged (CP10 1,130 / CP6 1,190 / stearin 1,075 / PFAD 1,030 / Indonesia CP10 1,010), so no market move and the gap against the projection is 0 on all 22 lines. List id set to 22DEC26 (dated), shipment kept as ETD MARCH 2027 (not shown in the e-mail). Pushed without holding.
+
+---
+
 ## V21DEC2026C — KLK Alami 21 Dec list (base oil CP10 1,130) 
 - KLK Alami 21 Dec sheet loaded locally: 92 rows. The 15L yellow jerry can is NOT on this sheet (it keeps its saved price, shows "not on list"). Sheet says shipment "JAN 2026", read as JAN 2027. Quote time set 19:40 MY (after the 15:33 base save), so quote base CP10 = 1,130. Loadings all match the data.
 - Gap vs projection (18 Dec list moved by the base oil: CP10/CP6/palm oil +15, stearin +10, PFAD +10): CP10/CP6/flexibag/BIB/tin/drum -0.4 to -2; Palm Oil 36-39 about -0.5; ghee -1.3 to -5; stearin +26 to +27; PFAD +48 to +50; shortening 52-56 +21.6, 46-48 +12.6, 42-46 +8.1, 48-52 and 40-42 +3.6, 36-39 +0.2, 33-36 -0.9; margarine all purpose -4.3, pastry +1.0, butter oil substitute -1.0.
