@@ -5,6 +5,11 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V23DEC2026A — IOI 22 Dec list (all prices unchanged from 21 Dec)
+- IOI e-mail for 22 Dec (screenshot 23 Dec 07:34 MY): all 27 prices identical to the 21 Dec list (flexibag CP10 1,175 / +5 with pad, CP8 +10, CP6 +90; unit prices and loadability as before; Jan'27 shipment, subject to reconfirmation). Base oil unchanged all day (CP10 1,130, last saved 22 Dec 15:39 MY), so the gap vs projection is 0 on all 27 lines. List dated 22 Dec (quote time set 15:00 MY, e-mail arrival time not known), so it no longer shows as the 21 Dec list. Pushed without holding.
+
+---
+
 ## V22DEC2026C — Wing Agro 22 Dec (20L CP10 JC USD 1,270, base oil CP10 1,130)
 - Wing Agro 20L CP10 jerry can USD 1,270/MT (Joel, 15:30 MY). The rest by the Wing rule: CP8 = CP10 + 15, Low MCPD & GE CP10 = CP10 + 40, Low CP8 = CP10 + 55; 25L same as 20L. Base oil saved 13:31 MY (CP10 1,130), list time 15:28 so quote base 1,130.
 - Gap vs projection (17 Dec list 1,215 at base 1,095, moved to 1,130 = 1,250): +20 on all 8 lines (CP10 1,270, CP8 1,285, Low CP10 1,310, Low CP8 1,325, 20L and 25L). Wing raised more than the base oil. Pushed without holding.

@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V22DEC2026C';
+  var _v='V23DEC2026A';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -9301,7 +9301,7 @@ var SUP_LISTS={
   klkpg:{id:'22DEC26',day:'2026-12-22',at:'2026-12-22T15:05:00+08:00',label:'22 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_22DEC26,name:'KLK'},
   apical:{id:'22DEC26',day:'2026-12-22',label:'22 Dec 2026',uplift:0,at:'2026-12-22T15:00:00+08:00',rows:APC_LIST_22DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
-  ioi:{id:'21DEC26',day:'2026-12-21',at:'2026-12-21T15:10:00+08:00',label:'21 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
+  ioi:{id:'22DEC26',day:'2026-12-22',at:'2026-12-22T15:00:00+08:00',label:'22 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
 
   cont:{id:'09DEC26',day:'2026-12-09',at:'2026-12-09T14:57:00+08:00',label:'9 Dec 2026',uplift:0,partial:true,rows:contRows(),name:'Continental'},
   fgv:{id:'19NOV26',day:'2026-11-19',label:'19 Nov 2026',uplift:0,base:FGV_LIST_BASE,rows:fgvRows(),name:'FGV'},
@@ -11075,7 +11075,7 @@ var SUP_SHIP={
   apical:{nm:'Apical',id:'22DEC26',per:'ETD MARCH 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'21DEC26',per:'JANUARY 2027',extra:''},
   klkpg:{nm:'KLK (Pasir Gudang)',id:'22DEC26',per:'JANUARY 2027',lowper:'TBA',extra:'FOB Pasir Gudang, 20ft.'},
-  ioi:{nm:'IOI',id:'21DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
+  ioi:{nm:'IOI',id:'22DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},
   abp:{nm:'Able Perfect',id:null,per:'DECEMBER 2026',extra:''},
   wingagro:{nm:'Wing Agro',id:'22DEC26',per:'JANUARY 2027',extra:''},
   cont:{nm:'Continental Resources',id:'09DEC26',per:'JANUARY 2027',extra:'FOB Port Klang. Only the 20L jerry can CP10 is quoted.'},
