@@ -4,7 +4,7 @@
 <script>
 // Force fresh JS load on every version change
 (function(){
-  var _v='V23DEC2026A';
+  var _v='V23DEC2026B';
   var COOLDOWN_KEY='oillio_last_autoreload';
   var lastReload=parseInt(sessionStorage.getItem(COOLDOWN_KEY)||'0');
   var now=Date.now();
@@ -8746,6 +8746,30 @@ var APC_LIST_27NOV26=[
   ['LOW GE & MCPDE 20kg Shortening 48/52','20kg carton',1165]
 ];
 var APC_LIST_22DEC26=null; /* set below: the 22 Dec list is identical to 21 Dec (all 22 prices checked line by line) */
+var APC_LIST_23DEC26=[
+  ['20kg Shortening 36/39','20kg carton',1205],
+  ['20kg Shortening 38/40 & 40/42','20kg carton',1200],
+  ['20kg Shortening 43/47','20kg carton',1200],
+  ['20kg Shortening 46/48','20kg carton',1200],
+  ['20kg Shortening 48/52','20kg carton',1165],
+  ['18kg BIB Spread Fat','18kg BIB',1285],
+  ['18kg RCNO','18kg BIB',2100],
+  ['20kg HCNO','20kg carton',2165],
+  ['HPS Flakes','25kg polywoven bag',1250],
+  ['HPS Flakes','25kg polywoven bag - 40ft FCL (960 bags)',1245],
+  ['20L Yellow Jerry Can \u2013 CP10','20L Jerry Can',1315],
+  ['20L Yellow Jerry Can \u2013 CP8','20L Jerry Can',1325],
+  ['20kg Hpks 33.5/35.5','20kg carton',2585],
+  ['20kg Hpko 38/40','20kg carton',2105],
+  ['20kg Hpko 40/42','20kg carton',2145],
+  ['20kg Hpkl 41/43','20kg carton',1880],
+  ['20kg CBR 37/40','20kg carton',1835],
+  ['LOW GE & MCPDE 20kg Shortening 36/39','20kg carton',1255],
+  ['LOW GE & MCPDE 20kg Shortening 38/40 & 40/42','20kg carton',1255],
+  ['LOW GE & MCPDE 20kg Shortening 43/48','20kg carton',1255],
+  ['LOW GE & MCPDE 20kg Shortening 46/48','20kg carton',1255],
+  ['LOW GE & MCPDE 20kg Shortening 48/52','20kg carton',1255]
+]; /* Apical 23 Dec 2026 e-mail (screenshot 16:29 MY), after the 23 Dec base save (CP10 1,140 at 13:45 MY). Same 22 SKUs and mapping; all four Low GE & 3MCPD lines are 1,255 today. ETD not shown. */
 var APC_LIST_21DEC26=[
   ['20kg Shortening 36/39','20kg carton',1195],
   ['20kg Shortening 38/40 & 40/42','20kg carton',1195],
@@ -9299,7 +9323,7 @@ var KLKPG_LIST_23NOV26=[
 var SUP_LISTS={
   klk:{id:'21DEC26',day:'2026-12-21',at:'2026-12-21T19:40:00+08:00',label:'21 Dec 2026',uplift:0,rows:KLK_LIST_21DEC26,name:'KLK Alami'},
   klkpg:{id:'22DEC26',day:'2026-12-22',at:'2026-12-22T15:05:00+08:00',label:'22 Dec 2026',uplift:0,partial:true,rows:KLKPG_LIST_22DEC26,name:'KLK'},
-  apical:{id:'22DEC26',day:'2026-12-22',label:'22 Dec 2026',uplift:0,at:'2026-12-22T15:00:00+08:00',rows:APC_LIST_22DEC26,name:'Apical'},
+  apical:{id:'23DEC26',day:'2026-12-23',label:'23 Dec 2026',uplift:0,at:'2026-12-23T16:25:00+08:00',rows:APC_LIST_23DEC26,name:'Apical'},
   // Wing Agro quotes ad hoc (single SKUs): partial list, so unlisted SKUs are not tagged orange and simply keep their saved price
   ioi:{id:'22DEC26',day:'2026-12-22',at:'2026-12-22T15:00:00+08:00',label:'22 Dec 2026',uplift:0,rows:ioiRows(),name:'IOI'}, // IOI 3 Dec list, e-mail 16:40 MY (Jan'27 shipment, subject to reconfirmation), received after the 3 Dec base-oil save (CP10 1,040): applied at today's base oil
 
@@ -11072,7 +11096,7 @@ var SUP_NOTES={cont:'<b>Loading per 20ft not confirmed by Continental.</b> 1,342
 /* Shipment period per supplier (shown on the supplier tab and on the confirm screen before a quote is copied / saved as PDF).
    id = the list this period was recorded for; when a newer list is loaded the note turns into a "check again" warning, so update it with every list. id:null = always shown (TBA). */
 var SUP_SHIP={
-  apical:{nm:'Apical',id:'22DEC26',per:'ETD MARCH 2027',extra:'FOB Jakarta / Port Klang.'},
+  apical:{nm:'Apical',id:'23DEC26',per:'ETD MARCH 2027',extra:'FOB Jakarta / Port Klang.'},
   klk:{nm:'KLK Alami',id:'21DEC26',per:'JANUARY 2027',extra:''},
   klkpg:{nm:'KLK (Pasir Gudang)',id:'22DEC26',per:'JANUARY 2027',lowper:'TBA',extra:'FOB Pasir Gudang, 20ft.'},
   ioi:{nm:'IOI',id:'22DEC26',per:'JANUARY 2027',extra:'IOI states: subject to reconfirmation.'},

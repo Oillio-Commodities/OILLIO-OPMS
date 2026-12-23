@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V23DEC2026B — Apical 23 Dec list (base oil CP10 1,140)
+- Apical 23 Dec list loaded, 22/22 SKUs, same mapping as before. Base oil saved 13:45 MY: CP10 1,140 / CP6 1,200 / stearin 1,085 / PFAD 1,040 / Palm oil 1,130 / Indonesia CP10 1,020. List seen 16:29 MY (quote time 16:25), after the base save, so the quote base is 1,140. ETD not shown, kept as ETD MARCH 2027.
+- Gap vs projection (22 Dec prices moved by the base oil, +10): jerry can CP10 1,315 / CP8 1,325 -15; shortening 36/39 0, 38/40 & 40/42 -5, 43/47 -5, 46/48 0, 48/52 -15; Spread Fat -15; RCNO, HCNO, HPKS, HPKO, HPKL, CBR 0; HPS flakes -15; Low GE 36/39 to 46/48 0 (all four 1,255), Low GE 48/52 -15 (1,255 against 1,270). No anomaly, pushed without holding.
+
+---
+
 ## V23DEC2026A — IOI 22 Dec list (all prices unchanged from 21 Dec)
 - IOI e-mail for 22 Dec (screenshot 23 Dec 07:34 MY): all 27 prices identical to the 21 Dec list (flexibag CP10 1,175 / +5 with pad, CP8 +10, CP6 +90; unit prices and loadability as before; Jan'27 shipment, subject to reconfirmation). Base oil unchanged all day (CP10 1,130, last saved 22 Dec 15:39 MY), so the gap vs projection is 0 on all 27 lines. List dated 22 Dec (quote time set 15:00 MY, e-mail arrival time not known), so it no longer shows as the 21 Dec list. Pushed without holding.
 
