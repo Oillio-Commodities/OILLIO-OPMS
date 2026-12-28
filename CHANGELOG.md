@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V28DEC2026A — Wing Agro 28 Dec (20L CP10 JC USD 1,260, base oil CP10 1,130)
+- Wing Agro 20L CP10 jerry can USD 1,260/MT (Joel, 14:47 MY). The rest by the Wing rule: CP8 +15 (1,275), Low MCPD & GE CP10 +40 (1,300), Low CP8 +55 (1,315); 25L same as 20L. Base oil saved 13:36 MY: CP10 1,130 / CP6 1,190 / stearin 1,075 / PFAD 1,015 / palm oil 1,120; list time 14:45 so quote base 1,130.
+- Gap vs projection (22 Dec list 1,270 at base 1,130, base unchanged since = 1,270): -10 on all 8 lines. Pushed without holding.
+
+---
+
 ## V23DEC2026B — Apical 23 Dec list (base oil CP10 1,140)
 - Apical 23 Dec list loaded, 22/22 SKUs, same mapping as before. Base oil saved 13:45 MY: CP10 1,140 / CP6 1,200 / stearin 1,085 / PFAD 1,040 / Palm oil 1,130 / Indonesia CP10 1,020. List seen 16:29 MY (quote time 16:25), after the base save, so the quote base is 1,140. ETD not shown, kept as ETD MARCH 2027.
 - Gap vs projection (22 Dec prices moved by the base oil, +10): jerry can CP10 1,315 / CP8 1,325 -15; shortening 36/39 0, 38/40 & 40/42 -5, 43/47 -5, 46/48 0, 48/52 -15; Spread Fat -15; RCNO, HCNO, HPKS, HPKO, HPKL, CBR 0; HPS flakes -15; Low GE 36/39 to 46/48 0 (all four 1,255), Low GE 48/52 -15 (1,255 against 1,270). No anomaly, pushed without holding.
