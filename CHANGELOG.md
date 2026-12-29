@@ -5,6 +5,12 @@ All changes to the GitHub Pages app are recorded here.
 
 ---
 
+## V29DEC2026A — IOI 28 Dec list (base oil CP10 1,130)
+- IOI list of 28 Dec loaded (27/27 rows, e-mail seen 29 Dec 11:51 MY, Jan'27 shipment, subject to reconfirmation). Flexibag CP10 1,172.50 w/o pad (+5 with pad), CP8 1,182.50, CP6 1,262.50. Unit prices (CP10 / CP8 / CP6): 20L white 22.80 / 23.00 / 24.45; 5L x 4 white 23.80 / 23.95 / 25.40; 25L yellow 27.90 / 28.10 / 29.90; 20L yellow 22.40 / 22.55 / 24.00; 20L green 22.60 / 22.75; 18L yellow 20.35 / 20.50; 5L x 4 PET 23.10 / 23.30 / 24.70; 20kg BIB 24.00 / 24.20. Loadability unchanged. Base oil CP10 1,130 all week (last save 28 Dec 14:51 MY); quote time set 28 Dec 15:00 MY (e-mail arrival time not known).
+- Gap vs projection (22 Dec list, base unchanged): 0 to -4.4 on every line (flexibag -2.5, BIB -2.5, 20L yellow CP10 0, 18L yellow CP10 0, 25L CP8/CP6 -4.4, the rest about -2.8). No anomaly, pushed without holding.
+
+---
+
 ## V28DEC2026A — Wing Agro 28 Dec (20L CP10 JC USD 1,260, base oil CP10 1,130)
 - Wing Agro 20L CP10 jerry can USD 1,260/MT (Joel, 14:47 MY). The rest by the Wing rule: CP8 +15 (1,275), Low MCPD & GE CP10 +40 (1,300), Low CP8 +55 (1,315); 25L same as 20L. Base oil saved 13:36 MY: CP10 1,130 / CP6 1,190 / stearin 1,075 / PFAD 1,015 / palm oil 1,120; list time 14:45 so quote base 1,130.
 - Gap vs projection (22 Dec list 1,270 at base 1,130, base unchanged since = 1,270): -10 on all 8 lines. Pushed without holding.
